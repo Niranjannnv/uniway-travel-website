@@ -1,0 +1,731 @@
+{
+  "travinno_destinations": [
+    {
+      "id": "thailand",
+      "name": "Thailand",
+      "region": "Southeast Asia",
+      "tagline": "Tropical Islands, Golden Temples, Floating Markets & Coastal Sanctuaries.",
+      "image": "/images/destinations/thailand.webp",
+      "bestTime": "November – April",
+      "idealDuration": "Flexible Days & Dates (Customised)",
+      "rateNote": "Custom Quote on Request",
+      "description": "Discover Thailand’s vibrant contrast—Pattaya Floating Market rowing boats, the hand-carved seaside Sanctuary of Truth, Alcazar Cabaret, Safari World & Marine Park, Bangkok's Golden & Marble Buddhas, and Phuket's Andaman coastline. Uniway Travel crafts direct private B2C and group packages tailored to your exact travel dates, duration, and Indian or international dining preferences.",
+      "highlights": [
+        "Tiger Topia & Pattaya Floating Market with Rowing Boat",
+        "Sanctuary of Truth & Big Buddha Hill View Point",
+        "Alcazar Cabaret Show & Safari World Marine Park",
+        "Bangkok Royal Temples (Wat Trimit & Wat Ben)",
+        "Phuket City Tour, Krabi Islands & Tiger Kingdom"
+      ],
+      "inclusions": [
+        "Handpicked 3★, 4★ & 5★ Resorts in Pattaya, Bangkok & Phuket",
+        "BKK / DMK Arrival & HKT Departure Private Transfers",
+        "Daily Breakfast & Optional Indian Restaurant Dinners",
+        "Customised Days, Hotels & Sightseeing Pace"
+      ],
+      "services": {
+        "tours": true,
+        "hotels": true,
+        "transfers": true,
+        "corporate": true
+      }
+    },
+    {
+      "id": "kanyakumari",
+      "name": "All India & Kerala",
+      "region": "India",
+      "tagline": "Every Tourist Destination Across India — Kerala, Kanyakumari, Kashmir, Rajasthan, Goa & Beyond.",
+      "image": "/images/destinations/kanyakumari.jpg",
+      "bestTime": "Year-Round (Region-Based)",
+      "idealDuration": "Flexible Days & Dates (Customised)",
+      "rateNote": "Custom Quote on Request",
+      "description": "Travel seamlessly to any tourist destination across India with Uniway Travel—from Kerala backwaters, Munnar, Wayanad, and Haripad-to-Kanyakumari group tours to Kashmir, Ladakh, Himachal, Rajasthan, Goa, the Golden Triangle, Andaman Islands, and North-East India. Every itinerary, vehicle type, and stay duration is tailored to your schedule and group size.",
+      "highlights": [
+        "Kerala & Kanyakumari: Padmanabhapuram Palace, Rock Memorial & Glass Bridge",
+        "Munnar, Alleppey Houseboats, Wayanad & Kovalam Escapes",
+        "North India: Kashmir, Manali, Shimla, Leh-Ladakh & Golden Triangle",
+        "West & Islands: Goa Beaches, Udaipur, Jaipur & Andaman Islands",
+        "Private Sedans, Tempo Travellers & 45-Seater Luxury Coaches"
+      ],
+      "inclusions": [
+        "Customisable Pan-India Stays (Boutique Resorts to AC Group Hotels)",
+        "Private Cars, SUVs, Tempo Travellers or Luxury Coaches",
+        "Tailored Meal Plans & Guided Sightseeing",
+        "Dedicated Kerala Hub Support for B2C Families, Colleges & B2B Groups"
+      ],
+      "services": {
+        "tours": true,
+        "hotels": true,
+        "transfers": true,
+        "corporate": true
+      }
+    },
+    {
+      "id": "dubai",
+      "name": "Dubai & UAE",
+      "region": "Middle East",
+      "tagline": "Iconic Skylines, Private Desert Escapes & Five-Star Coastal Stays.",
+      "image": "/images/destinations/dubai.webp",
+      "bestTime": "October – April",
+      "idealDuration": "Flexible Days & Dates (Customised)",
+      "rateNote": "Custom Quote on Request",
+      "description": "Experience Dubai and the wider United Arab Emirates through Uniway Travel’s curated B2C holiday packages. From private yacht charters along Palm Jumeirah and desert dining under starlit skies to Louvre Abu Dhabi cultural tours and priority Burj Khalifa entry, every itinerary is tailored around your preferred dates and duration.",
+      "highlights": [
+        "Burj Khalifa At The Top & Dubai Mall Fountain Promenade",
+        "Premium Red Dunes Desert Safari with BBQ Dinner",
+        "Dubai Marina Yacht Cruise & Palm Jumeirah Monorail",
+        "Abu Dhabi Grand Mosque, Louvre & Ferrari World",
+        "30-Day / 60-Day UAE Tourist Visa Assistance"
+      ],
+      "inclusions": [
+        "4★ & 5★ Beachfront or Downtown Hotel Stays",
+        "Private DXB / AUH Chauffeur Airport Transfers",
+        "Sightseeing Tickets & Desert Safari Transfers",
+        "24/7 UAE WhatsApp Holiday Concierge"
+      ],
+      "services": {
+        "tours": true,
+        "hotels": true,
+        "transfers": true,
+        "corporate": true
+      }
+    },
+    {
+      "id": "vietnam",
+      "name": "Vietnam",
+      "region": "Southeast Asia",
+      "tagline": "Emerald Karst Bays, Ancient Lantern Towns & Culinary Heritage.",
+      "image": "/images/destinations/vietnam.webp",
+      "bestTime": "February – May & Sept – Nov",
+      "idealDuration": "Flexible Days & Dates (Customised)",
+      "rateNote": "Custom Quote on Request",
+      "description": "Journey seamlessly from Hanoi’s Old Quarter and luxury Ha Long Bay cruises to lantern-lit Hoi An evenings, Golden Bridge Ba Na Hills, and Phu Quoc island retreats. Uniway Travel designs direct B2C private holidays across northern, central, and southern Vietnam tailored to your dates.",
+      "highlights": [
+        "Ha Long Bay Luxury Overnight Cruise & Kayaking",
+        "Da Nang Golden Bridge & Ba Na Hills Cable Car",
+        "Hoi An Ancient Lantern Town & Basket Boat Ride",
+        "Hanoi Old Quarter Heritage & Train Street Walk",
+        "Phu Quoc Island Hopping & Sunset Cable Car"
+      ],
+      "inclusions": [
+        "Boutique 4★ Hotels + Ha Long Cruise Cabin Options",
+        "Domestic Flight & Private AC Van Coordination",
+        "Daily Breakfast & Select Vietnamese / Indian Meals",
+        "Vietnam E-Visa Processing Support"
+      ],
+      "services": {
+        "tours": true,
+        "hotels": true,
+        "transfers": true,
+        "corporate": true
+      }
+    },
+    {
+      "id": "maldives",
+      "name": "Maldives",
+      "region": "Indian Ocean",
+      "tagline": "Overwater Sanctuaries, Secluded Atolls & Turquoise Lagoons.",
+      "image": "/images/destinations/maldives.jpg",
+      "bestTime": "November – April",
+      "idealDuration": "Flexible Days & Dates (Customised)",
+      "rateNote": "Custom Quote on Request",
+      "description": "Wake up above crystal-clear Indian Ocean lagoons in private overwater or beachfront pool villas. Uniway Travel’s B2C Maldives specialists coordinate seaplane and speedboat transfers, bespoke honeymoon dining, manta-ray snorkeling excursions, and wellness island retreats for any number of nights.",
+      "highlights": [
+        "Private Overwater & Beachfront Pool Villa Stays",
+        "Floating Breakfast & Candlelit Beach Honeymoon Setup",
+        "Speedboat or Scenic Seaplane Atoll Transfers",
+        "Coral Reef Snorkeling, Dolphin Cruise & Sandbank Picnic",
+        "All-Inclusive Resort Dining & Sunset Water Sports"
+      ],
+      "inclusions": [
+        "Customisable Split-Stay or Full Water Villa Stays",
+        "Return Speedboat / Seaplane Airport Transfers",
+        "Half Board, Full Board or All-Inclusive Meal Plans",
+        "End-to-End Honeymoon & Family Resort Care"
+      ],
+      "services": {
+        "tours": true,
+        "hotels": true,
+        "transfers": true,
+        "corporate": true
+      }
+    },
+    {
+      "id": "indonesia",
+      "name": "Indonesia",
+      "region": "Southeast Asia",
+      "tagline": "Sacred Cliffside Temples, Ubud Rainforests & Island Serenity.",
+      "image": "/images/destinations/indonesia.jpg",
+      "bestTime": "April – October",
+      "idealDuration": "Flexible Days & Dates (Customised)",
+      "rateNote": "Custom Quote on Request",
+      "description": "From misty volcano sunrises and terraced valleys in Ubud to cliffside ocean resorts in Uluwatu and marine adventures around Nusa Penida, Uniway Travel curates direct B2C holidays infused with Balinese hospitality and effortless private transfers.",
+      "highlights": [
+        "Ubud Private Pool Villas & Tegalalang Rice Terraces",
+        "Nusa Penida Kelingking Cliff & Crystal Bay Speedboat",
+        "Uluwatu Cliffside Kecak Fire Dance at Sunset",
+        "Kintamani Volcano View, Bali Swing & Coffee Tasting",
+        "Tanah Lot Sea Temple & Jimbaran Seafood Dinner"
+      ],
+      "inclusions": [
+        "Kuta/Seminyak Beach Resort + Ubud Pool Villa Options",
+        "Private English-Speaking Chauffeur Guide Throughout",
+        "Nusa Penida Fast Boat + Island Car & Lunch",
+        "Daily Breakfast & Airport Meet-and-Greet"
+      ],
+      "services": {
+        "tours": true,
+        "hotels": true,
+        "transfers": true,
+        "corporate": true
+      }
+    },
+    {
+      "id": "malaysia",
+      "name": "Malaysia",
+      "region": "Southeast Asia",
+      "tagline": "Rainforest Skies, Heritage Streets & Skyline Metropolis.",
+      "image": "/images/destinations/malaysia.jpg",
+      "bestTime": "December – August",
+      "idealDuration": "Flexible Days & Dates (Customised)",
+      "rateNote": "Custom Quote on Request",
+      "description": "Blend Kuala Lumpur’s iconic cosmopolitan architecture and Genting Highlands retreats with Batu Caves cultural landmarks and Langkawi’s emerald archipelago. Crafted directly for B2C family vacations, couples, and private group travelers.",
+      "highlights": [
+        "Petronas Twin Towers & KL Tower Sky Deck Views",
+        "Genting Highlands Awana SkyWay Cable Car & Theme Park",
+        "Batu Caves Rainbow Steps & Putrajaya Mosque Tour",
+        "Langkawi SkyCab, Island Hopping & Mangrove Cruise",
+        "Sunway Lagoon Multi-Park Family Day Pass"
+      ],
+      "inclusions": [
+        "City Center Hotels in Kuala Lumpur & Langkawi Resorts",
+        "Private Intercity & Airport Chauffeur Transfers",
+        "Daily Breakfast & Attraction Admission Passes",
+        "Bespoke Family & Couple Customisation"
+      ],
+      "services": {
+        "tours": true,
+        "hotels": true,
+        "transfers": true,
+        "corporate": true
+      }
+    },
+    {
+      "id": "singapore",
+      "name": "Singapore",
+      "region": "Southeast Asia",
+      "tagline": "Futuristic Gardens, Waterfront Elegance & Family Icons.",
+      "image": "/images/destinations/singapore.jpg",
+      "bestTime": "Year-Round",
+      "idealDuration": "Flexible Days & Dates (Customised)",
+      "rateNote": "Custom Quote on Request",
+      "description": "Explore Gardens by the Bay, Marina Bay waterfront dining, Sentosa Island resorts, and curated neighborhood food trails. Uniway Travel builds direct B2C holiday itineraries pairing luxury city stays with private attraction access and seamless transfers.",
+      "highlights": [
+        "Gardens by the Bay Cloud Forest & Supertree Light Show",
+        "Universal Studios Singapore & S.E.A. Aquarium Sentosa",
+        "Night Safari Tram Experience & River Wonders",
+        "Marina Bay Sands SkyPark & Singapore Flyer",
+        "Twin-Country Singapore + Malaysia Cruise or Coach"
+      ],
+      "inclusions": [
+        "Orchard / Marina / Sentosa Handpicked Hotel Stays",
+        "Private Changi Airport Return Transfers",
+        "Confirmed Attraction E-Tickets & Skip-Queue Entry",
+        "Singapore Visa Documentation Support"
+      ],
+      "services": {
+        "tours": true,
+        "hotels": true,
+        "transfers": true,
+        "corporate": true
+      }
+    },
+    {
+      "id": "nepal",
+      "name": "Nepal",
+      "region": "South Asia",
+      "tagline": "Himalayan Peaks, Sacred Valley Courtyards & Alpine Retreats.",
+      "image": "/images/destinations/nepal.jpg",
+      "bestTime": "September – May",
+      "idealDuration": "Flexible Days & Dates (Customised)",
+      "rateNote": "Custom Quote on Request",
+      "description": "Take in golden Himalayan panoramas in Pokhara and Nagarkot, heritage stupas in Kathmandu Valley, private Everest mountain flights, and jungle lodge safaris in Chitwan. Personalized B2C cultural and nature holidays backed by attentive ground care.",
+      "highlights": [
+        "Sarangkot Sunrise Over Annapurna & Phewa Lake Boating",
+        "Kathmandu Pashupatinath, Boudhanath & Swayambhunath",
+        "Optional Scenic Everest Mountain Morning Flight",
+        "Chitwan National Park Jeep & Canoe Wildlife Safari",
+        "Nagarkot Himalayan Ridge Sunset Retreat"
+      ],
+      "inclusions": [
+        "Heritage & Lakeside Hotels in Kathmandu & Pokhara",
+        "Private Vehicle with Dedicated Mountain Driver",
+        "Daily Breakfast + Chitwan Full-Board Jungle Lodge",
+        "All Sightseeing Permits & Airport Assistance"
+      ],
+      "services": {
+        "tours": true,
+        "hotels": true,
+        "transfers": true,
+        "corporate": true
+      }
+    },
+    {
+      "id": "sri-lanka",
+      "name": "Sri Lanka",
+      "region": "South Asia",
+      "tagline": "Emerald Tea Hills, Ancient Fortresses & Golden Southern Shores.",
+      "image": "/images/destinations/sri-lanka.jpg",
+      "bestTime": "December – April (West/South)",
+      "idealDuration": "Flexible Days & Dates (Customised)",
+      "rateNote": "Custom Quote on Request",
+      "description": "Traverse Sigiriya Rock Fortress, scenic Kandy-to-Ella hill country rail vistas, Yala leopard safaris, and colonial boutique estates in Galle Fort. Curated B2C holidays offering private chauffeur-guides and warm island hospitality.",
+      "highlights": [
+        "Kandy Temple of the Sacred Tooth & Cultural Show",
+        "Nuwara Eliya Emerald Tea Estates & Nine Arch Bridge",
+        "Bentota River Safari, Turtle Hatchery & Water Sports",
+        "Galle Dutch Fort & Southern Coastal Beach Resorts",
+        "Yala / Udawalawe National Park Wildlife Jeep Safari"
+      ],
+      "inclusions": [
+        "Scenic Hill & Coastal Resort Stays",
+        "Private Air-Conditioned Car with Chauffeur-Guide",
+        "Colombo City Tour & Pinnawala / Cultural Stops",
+        "Sri Lanka ETA Visa Guidance & 24/7 Care"
+      ],
+      "services": {
+        "tours": true,
+        "hotels": true,
+        "transfers": true,
+        "corporate": true
+      }
+    }
+  ],
+  "travinno_packages": [
+    {
+      "id": "bangkok-pattaya-phuket-sample",
+      "destinationId": "thailand",
+      "title": "Bangkok, Pattaya & Phuket Escape",
+      "subtitle": "Thailand Coastal, Capital & Island Circuit",
+      "badge": "Customisable Private / Group Tour",
+      "duration": "Flexible Duration & Travel Dates",
+      "rateNote": "Live Seasonal Quote on Request",
+      "route": "BKK Arrival • Pattaya • Bangkok • Phuket (HKT Exit)",
+      "transport": "Private Van / Car Transfers (Customised by Group Size)",
+      "image": "/images/destinations/thailand.webp",
+      "hotels": [
+        { "name": "Mike Garden Resort / Equivalent", "stars": "4 Star", "city": "Pattaya", "room": "Superior / Custom Room" },
+        { "name": "Royal Benja Hotel / Equivalent", "stars": "4 Star", "city": "Bangkok", "room": "Deluxe / Custom Room" },
+        { "name": "Fishermen's Harbour / Equivalent", "stars": "4 Star", "city": "Phuket", "room": "Deluxe / Custom Room" }
+      ],
+      "itinerary": [
+        {
+          "day": "STAGE 01",
+          "title": "Arrival, Fresh-Up, Tiger Topia & Floating Market",
+          "route": "Suvarnabhumi Airport (BKK) → Pattaya",
+          "details": "Private airport arrival transfer with fresh-up & breakfast stop before heading toward Pattaya. Enroute stops at Tiger Topia and Pattaya Floating Market with rowing boat experience, followed by Indian dinner and hotel check-in."
+        },
+        {
+          "day": "STAGE 02",
+          "title": "Pattaya City Tour, Sanctuary of Truth & Alcazar Show",
+          "route": "Pattaya Sightseeing & Evening Entertainment",
+          "details": "Breakfast followed by Pattaya City Tour visiting Big Buddha Temple & Pattaya View Point. Afternoon visit to the hand-carved seaside Sanctuary of Truth and evening Alcazar Cabaret Show with Indian restaurant dinner."
+        },
+        {
+          "day": "STAGE 03",
+          "title": "Safari World & Marine Park with Lunch & Bangkok Transfer",
+          "route": "Pattaya → Safari World → Bangkok",
+          "details": "Check-out and travel via private van to Safari World for an open-savanna Safari Park drive, Marine Park shows, and lunch, continuing to your Bangkok hotel for check-in and dinner."
+        },
+        {
+          "day": "STAGE 04",
+          "title": "Bangkok Temple Tour & Transfer to Phuket",
+          "route": "Bangkok → Airport → Phuket",
+          "details": "Enroute Bangkok Temple Tour visiting Wat Trimit (Golden Buddha) and Wat Ben (Marble Buddha) on the way to the airport for your Phuket flight, followed by private Phuket hotel transfer."
+        },
+        {
+          "day": "STAGE 05",
+          "title": "Phuket City Tour, Tiger Kingdom & Island Leisure",
+          "route": "Full-Day Phuket Sightseeing",
+          "details": "Phuket City Tour and Tiger Kingdom experience with lunch stop, optional island hopping (Phi Phi / James Bond Island), and evening private transfer for Indian dinner."
+        },
+        {
+          "day": "STAGE 06",
+          "title": "Phuket Check-Out & HKT Airport Transfer",
+          "route": "Phuket → Phuket International Airport (HKT)",
+          "details": "Breakfast, relaxed check-out, and private chauffeur drop-off at Phuket International Airport (HKT) for your onward flight home."
+        }
+      ],
+      "inclusions": [
+        "100% Customisable Hotels, Room Categories & Number of Nights",
+        "Private Arrival, Intercity & Departure Transfers Tailored to Group Size",
+        "Tiger Topia, Pattaya Floating Market, Sanctuary of Truth & Alcazar Cabaret",
+        "Safari World + Marine Park with Lunch, Royal Temples & Phuket City Tour",
+        "Custom Meal Plans (Breakfast + Optional FIT Indian Dinners)"
+      ]
+    },
+    {
+      "id": "bangkok-pattaya-sample",
+      "destinationId": "thailand",
+      "title": "Bangkok & Pattaya Classic",
+      "subtitle": "Thailand Coastal & Capital Escape",
+      "badge": "Couples, Families & Small Groups",
+      "duration": "Flexible Duration & Travel Dates",
+      "rateNote": "Live Seasonal Quote on Request",
+      "route": "DMK / BKK Arrival • Pattaya • Bangkok Exit",
+      "transport": "Private Saloon Car or Van (As Needed)",
+      "image": "/images/cms/dest-thailand.webp",
+      "hotels": [
+        { "name": "The Seasons Pattaya / Equivalent", "stars": "3–4 Star", "city": "Pattaya", "room": "Superior / Custom Room" },
+        { "name": "Seasons Siam Hotel / Equivalent", "stars": "3–4 Star", "city": "Bangkok", "room": "Standard / Deluxe Room" }
+      ],
+      "itinerary": [
+        {
+          "day": "STAGE 01",
+          "title": "Arrival, Tiger Topia & Floating Market",
+          "route": "Bangkok Airport → Pattaya",
+          "details": "Warm airport welcome in a private vehicle and transfer toward Pattaya with enroute stops at Tiger Topia and Pattaya Floating Market (entry + rowing boat), followed by hotel check-in."
+        },
+        {
+          "day": "STAGE 02",
+          "title": "Pattaya City Tour, Sanctuary of Truth & Alcazar Show",
+          "route": "Pattaya Sightseeing & Evening Cabaret",
+          "details": "Breakfast followed by Pattaya City Tour visiting Big Buddha Temple & View Point. Afternoon exploration of Sanctuary of Truth and evening Alcazar Cabaret Show with two-way private transfers."
+        },
+        {
+          "day": "STAGE 03",
+          "title": "Pattaya to Bangkok Enroute Temple Tour",
+          "route": "Pattaya → Bangkok",
+          "details": "Private intercity transfer to Bangkok visiting two celebrated royal shrines enroute: Wat Trimit (Golden Buddha) and Wat Ben (Marble Buddha), followed by hotel check-in."
+        },
+        {
+          "day": "STAGE 04",
+          "title": "Safari World & Marine Park with Lunch",
+          "route": "Full-Day Bangkok Excursion",
+          "details": "Full-day Safari World + Marine Park excursion with two-way private transfer, open-savanna Safari Park drive, Marine Park shows, and buffet lunch."
+        },
+        {
+          "day": "STAGE 05",
+          "title": "Bangkok Check-Out & Airport Transfer",
+          "route": "Bangkok → International Airport",
+          "details": "Breakfast, leisure shopping time, and private chauffeur drop-off at the airport for your return flight."
+        }
+      ],
+      "inclusions": [
+        "Customisable Hotel Tier (3★ / 4★ / 5★) & Flexible Night Count",
+        "Private Arrival, Intercity & Departure Transfers",
+        "Tiger Topia, Pattaya Floating Market, Sanctuary of Truth & Alcazar Show",
+        "Wat Trimit & Wat Ben Temple Tour + Safari World & Marine Park with Lunch"
+      ]
+    },
+    {
+      "id": "pan-india-kanyakumari-sample",
+      "destinationId": "kanyakumari",
+      "title": "India & Kerala Custom Tours",
+      "subtitle": "Kanyakumari, Kerala & All-India Destinations",
+      "badge": "Every Tourist Destination in India",
+      "duration": "Flexible Days & Dates (On Request)",
+      "rateNote": "Custom Quote on Request",
+      "route": "Kerala • Kanyakumari • Kashmir • Rajasthan • Goa • North-East & More",
+      "transport": "Private Cars, Tempo Travellers & 45-Seater Luxury Coaches",
+      "image": "/images/destinations/kanyakumari.jpg",
+      "hotels": [
+        { "name": "K K Residency / Regional Partner Resorts", "stars": "AC / Boutique", "city": "Kanyakumari & Across India", "room": "Customised Room Categories" }
+      ],
+      "itinerary": [
+        {
+          "day": "ROUTE A",
+          "title": "Kerala & Kanyakumari Coastal Heritage",
+          "route": "Haripad / Kochi → Padmanabhapuram → Kanyakumari",
+          "details": "Escorted departures via NH 66 covering Padmanabhapuram Wooden Palace, Eco Park, View Tower, Kanyakumari Sunset Point, Water Dance Fountain, fresh coastal seafood, Vivekananda Rock Memorial & Glass Bridge ferry, and Mayapuri Wonder Wax Museum—adjusted to your chosen days."
+        },
+        {
+          "day": "ROUTE B",
+          "title": "Kerala Hills, Backwaters & Wildlife",
+          "route": "Munnar • Thekkady • Alleppey • Kovalam • Wayanad",
+          "details": "Customised tea-estate stays, spice plantation walks, private Alleppey houseboat cruises, and coastal beach retreats tailored for families, honeymoons, and college or corporate groups."
+        },
+        {
+          "day": "ROUTE C",
+          "title": "Pan-India Tourist Circuits (Customised)",
+          "route": "Kashmir • Ladakh • Himachal • Rajasthan • Goa • Golden Triangle • Andaman",
+          "details": "Every major tourist destination in India can be arranged as per your preferred dates, duration, hotel grade, and transport—whether a honeymoon, family holiday, pilgrimage, or large coach group."
+        }
+      ],
+      "inclusions": [
+        "Every Tourist Destination Across India Available on Custom Request",
+        "Flexible Travel Dates, Number of Days & Pickup Cities",
+        "Sedans, Innova Crysta, Tempo Travellers or 45-Seater Coaches",
+        "Rates Provided Live Based on Dates, Season & Group Size"
+      ]
+    },
+    {
+      "id": "dubai-signature-sample",
+      "destinationId": "dubai",
+      "title": "Dubai Skyline & Desert Escape",
+      "subtitle": "City Icons, Yacht Cruise & Abu Dhabi",
+      "badge": "B2C Private Holiday",
+      "duration": "Flexible Duration & Travel Dates",
+      "rateNote": "Live Seasonal Quote on Request",
+      "route": "DXB Arrival • Dubai • Abu Dhabi • DXB Exit",
+      "transport": "Private Chauffeur Sedan / SUV",
+      "image": "/images/dubai_hero.webp",
+      "hotels": [
+        { "name": "Downtown / Marina / Palm Partner Resorts", "stars": "4–5 Star", "city": "Dubai", "room": "Deluxe / Sea-View Suite" }
+      ],
+      "itinerary": [
+        {
+          "day": "STAGE 01",
+          "title": "DXB Arrival & Marina Dhow Cruise Dinner",
+          "route": "Dubai International Airport → Marina",
+          "details": "Private meet-and-greet arrival at DXB, hotel check-in, and evening Dubai Marina Dhow or Yacht Cruise with buffet dinner and skyline views."
+        },
+        {
+          "day": "STAGE 02",
+          "title": "Guided Dubai City Tour & Burj Khalifa",
+          "route": "Jumeirah • Palm • Burj Khalifa",
+          "details": "Guided sightseeing across Jumeirah Mosque, Burj Al Arab photo stop, Palm Jumeirah, and Dubai Frame, followed by Dubai Mall & Burj Khalifa At The Top."
+        },
+        {
+          "day": "STAGE 03",
+          "title": "Red Dunes Desert Safari & BBQ Dinner",
+          "route": "Lahbab Desert Reserve",
+          "details": "4x4 Land Cruiser dune bashing, camel ride, sunset photography, live entertainment, and Arabian BBQ buffet dinner."
+        },
+        {
+          "day": "STAGE 04",
+          "title": "Abu Dhabi Grand Mosque & Yas Island",
+          "route": "Dubai ↔ Abu Dhabi",
+          "details": "Private excursion to Sheikh Zayed Grand Mosque, Louvre Abu Dhabi, and optional Ferrari World / Warner Bros. World on Yas Island."
+        },
+        {
+          "day": "STAGE 05",
+          "title": "Leisure Shopping & DXB Departure",
+          "route": "Dubai → DXB Airport",
+          "details": "Breakfast, Gold & Spice Souk or Mall leisure, and private chauffeur drop-off at Dubai International Airport."
+        }
+      ],
+      "inclusions": [
+        "Customisable Hotel Tier & Flexible Number of Nights",
+        "Private Return DXB / AUH Airport Transfers",
+        "Dubai City Tour, Burj Khalifa, Marina Cruise & Desert Safari",
+        "Optional Abu Dhabi Excursion & UAE Tourist Visa"
+      ]
+    },
+    {
+      "id": "maldives-water-villa-sample",
+      "destinationId": "maldives",
+      "title": "Maldives Overwater Lagoon Retreat",
+      "subtitle": "Honeymoon & Luxury Island Escape",
+      "badge": "Honeymoon & Family Special",
+      "duration": "Flexible Duration & Travel Dates",
+      "rateNote": "Live Seasonal Quote on Request",
+      "route": "MLE Arrival • Private Atoll Resort • MLE Exit",
+      "transport": "Return Speedboat / Seaplane Transfer",
+      "image": "/images/destinations/maldives.jpg",
+      "hotels": [
+        { "name": "Handpicked Island Resorts", "stars": "4–5 Star", "city": "North / South Male & Baa Atolls", "room": "Beach Villa + Overwater Villa" }
+      ],
+      "itinerary": [
+        {
+          "day": "STAGE 01",
+          "title": "Malé Arrival & Speedboat / Seaplane Transfer",
+          "route": "Velana Airport (MLE) → Resort Atoll",
+          "details": "Welcome greeting at MLE airport, speedboat or seaplane transfer across turquoise waters, resort check-in, and sunset lagoon stroll."
+        },
+        {
+          "day": "STAGE 02",
+          "title": "Lagoon Snorkeling & Water Sports",
+          "route": "House Reef & Indian Ocean",
+          "details": "Morning floating breakfast option, non-motorized kayaking/paddleboarding, guided coral reef snorkeling, and spa leisure."
+        },
+        {
+          "day": "STAGE 03",
+          "title": "Overwater Villa Experience & Sunset Cruise",
+          "route": "Atoll Excursion",
+          "details": "Unwind in your private overwater villa with direct lagoon steps, followed by an evening sunset dolphin-spotting cruise and candlelit beach dinner."
+        },
+        {
+          "day": "STAGE 04",
+          "title": "Breakfast & Return Transfer to MLE",
+          "route": "Resort Atoll → Velana Airport (MLE)",
+          "details": "Relaxed morning by the infinity pool before your transfer back to Malé Airport."
+        }
+      ],
+      "inclusions": [
+        "Customisable Split Stay (Beach Villa + Overwater Villa)",
+        "Return Speedboat or Seaplane Transfers from Malé Airport",
+        "Half Board, Full Board or All-Inclusive Meal Plans",
+        "Flexible Dates & Duration Tailored to Flights"
+      ]
+    },
+    {
+      "id": "bali-ubud-kuta-sample",
+      "destinationId": "indonesia",
+      "title": "Bali Rainforest & Nusa Penida",
+      "subtitle": "Ubud Pool Villas, Temples & Island Cliffs",
+      "badge": "Couples & Families",
+      "duration": "Flexible Duration & Travel Dates",
+      "rateNote": "Live Seasonal Quote on Request",
+      "route": "DPS Arrival • Seminyak • Nusa Penida • Ubud",
+      "transport": "Private AC Car & Fast Boat",
+      "image": "/images/destinations/indonesia.jpg",
+      "hotels": [
+        { "name": "Beachside Resort", "stars": "4–5 Star", "city": "Seminyak / Kuta / Nusa Dua", "room": "Deluxe / Ocean Room" },
+        { "name": "Private Pool Villa", "stars": "4–5 Star", "city": "Ubud", "room": "1-Bedroom / Family Pool Villa" }
+      ],
+      "itinerary": [
+        {
+          "day": "STAGE 01",
+          "title": "Denpasar Arrival & Beachfront Check-In",
+          "route": "Ngurah Rai Airport (DPS) → Seminyak",
+          "details": "Private airport pickup with garland welcome and evening sunset stroll along Seminyak or Jimbaran Beach."
+        },
+        {
+          "day": "STAGE 02",
+          "title": "Nusa Penida West Island Excursion",
+          "route": "Sanur Harbour ↔ Nusa Penida",
+          "details": "Speedboat to Nusa Penida visiting Kelingking Cliff, Broken Beach, Angel's Billabong, and Crystal Bay with island lunch."
+        },
+        {
+          "day": "STAGE 03",
+          "title": "Water Sports & Uluwatu Sunset Kecak Dance",
+          "route": "Tanjung Benoa • Uluwatu",
+          "details": "Morning water sports at Tanjung Benoa, followed by Uluwatu cliff temple and sunset Kecak fire dance."
+        },
+        {
+          "day": "STAGE 04",
+          "title": "Kintamani Volcano, Bali Swing & Ubud Pool Villa",
+          "route": "Seminyak → Kintamani → Ubud",
+          "details": "Visit Tegenungan Waterfall, Mount Batur volcano viewpoint, Tegalalang Rice Terrace & Bali Swing before checking into your Ubud private pool villa."
+        },
+        {
+          "day": "STAGE 05",
+          "title": "Ubud Leisure, Spa & Tanah Lot Departure",
+          "route": "Ubud → DPS Airport",
+          "details": "Enjoy floating breakfast in your private pool, Balinese spa options, and private chauffeur transfer to Denpasar Airport."
+        }
+      ],
+      "inclusions": [
+        "Customisable Beach Resort + Ubud Private Pool Villa Stays",
+        "Private AC Car with English-Speaking Driver-Guide",
+        "Nusa Penida Return Fast Boat, Island Tour & Lunch",
+        "Bali Swing, Uluwatu Kecak Show & Flexible Trip Length"
+      ]
+    }
+  ],
+  "travinno_testimonials": [
+    {
+      "id": 1,
+      "name": "Arjun & Meera Nair",
+      "company": "B2C Maldives & Dubai Holiday",
+      "location": "Cochin, Kerala",
+      "rating": 5,
+      "text": "Uniway Travel arranged our Dubai city stay and Maldives overwater villa seamlessly. Every transfer, speedboat, and candlelit dinner felt effortless."
+    },
+    {
+      "id": 2,
+      "name": "Sophia Lorenza",
+      "company": "Bespoke Vietnam & Thailand",
+      "location": "Milan, Italy",
+      "rating": 5,
+      "text": "The custom Vietnam and Thailand family route Uniway Travel planned for us was extraordinary. Warm local guides and five-star hotels throughout."
+    },
+    {
+      "id": 3,
+      "name": "Rajesh Menon",
+      "company": "Kerala B2B Trade Partner",
+      "location": "Kozhikode, Kerala",
+      "rating": 5,
+      "text": "Working with Uniway Travel’s Kerala B2B desk gives our agency fast confirmations and trusted holiday packages for Bali, Thailand, and UAE travelers."
+    }
+  ],
+  "travinno_logos": [
+    "partners/partner-1.webp",
+    "partners/partner-2.webp",
+    "partners/partner-3.webp",
+    "partners/partner-4.webp",
+    "partners/partner-5.webp",
+    "partners/partner-6.webp",
+    "partners/partner-7.webp",
+    "partners/partner-8.webp",
+    "partners/partner-9.webp",
+    "partners/partner-10.webp",
+    "partners/partner-11.webp",
+    "partners/partner-12.webp",
+    "partners/partner-13.webp",
+    "partners/partner-14.webp",
+    "partners/partner-15.webp",
+    "partners/partner-16.webp",
+    "partners/partner-17.webp",
+    "partners/partner-18.webp",
+    "partners/partner-19.webp",
+    "partners/partner-20.webp",
+    "partners/partner-21.webp",
+    "partners/partner-22.webp",
+    "partners/partner-23.webp",
+    "partners/partner-24.webp",
+    "partners/partner-25.webp",
+    "partners/partner-26.webp",
+    "partners/partner-27.webp",
+    "partners/partner-28.webp",
+    "partners/partner-29.webp",
+    "partners/partner-30.webp",
+    "partners/partner-31.webp",
+    "partners/partner-32.webp",
+    "partners/partner-33.webp",
+    "partners/partner-34.webp",
+    "partners/partner-35.webp",
+    "partners/partner-36.webp",
+    "partners/partner-37.webp",
+    "partners/partner-38.webp",
+    "partners/partner-39.webp",
+    "partners/partner-40.webp",
+    "partners/partner-41.webp",
+    "partners/partner-42.webp",
+    "partners/partner-43.webp",
+    "partners/partner-44.webp",
+    "partners/partner-45.webp",
+    "partners/partner-46.webp",
+    "partners/partner-47.webp",
+    "partners/partner-48.webp",
+    "partners/partner-49.webp",
+    "partners/partner-50.webp",
+    "partners/partner-51.webp",
+    "partners/partner-52.webp"
+  ],
+  "travinno_seo": [
+    {
+      "page": "home",
+      "title": "Uniway Travel | Customised Holidays Across India & International Destinations",
+      "description": "Uniway Travel crafts bespoke B2C holiday experiences and flexible group tours across all tourist destinations in India, Thailand, Dubai & UAE, Vietnam, Maldives, Indonesia, Malaysia, Singapore, Nepal, and Sri Lanka.",
+      "url": "https://uniwaytravel.com/",
+      "canonical": "https://uniwaytravel.com/",
+      "indexable": true
+    },
+    {
+      "page": "about",
+      "title": "About Uniway Travel | B2C Holidays & Kerala B2B Hub",
+      "description": "Learn about Uniway Travel, our history from Kerala to pan-India and international destinations, and our commitment to seamless travel experiences.",
+      "url": "https://uniwaytravel.com/about/",
+      "canonical": "https://uniwaytravel.com/about/",
+      "indexable": true
+    },
+    {
+      "page": "destinations",
+      "title": "Destinations & Custom Tour Packages | Uniway Travel",
+      "description": "Explore Uniway Travel destinations and flexible customisable tour itineraries across all India tourist spots, Bangkok, Pattaya & Phuket, Dubai, Maldives, Bali, Vietnam, Singapore & more.",
+      "url": "https://uniwaytravel.com/destinations/",
+      "canonical": "https://uniwaytravel.com/destinations/",
+      "indexable": true
+    },
+    {
+      "page": "contact",
+      "title": "Contact Uniway Travel | +91 97452 52952",
+      "description": "Contact Uniway Travel in Kerala at +91 97452 52952 for custom holiday packages and live seasonal rates.",
+      "url": "https://uniwaytravel.com/contact/",
+      "canonical": "https://uniwaytravel.com/contact/",
+      "indexable": true
+    }
+  ]
+}

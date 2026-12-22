@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+/.pnp
+.pnp.*
+
+# Next.js build outputs
+/.next/
+/out/
+/build/
+
+# Secrets & local environment
+.env
+.env*.local
+.env.production
+
+# Runtime private data (enquiries & automatic backups)
+src/data/enquiries.json
+src/data/*.bak.json
+src/data/*.tmp.json
+
+# OS / Debug
+.DS_Store
+Thumbs.db
+npm-debug.log*
+tsconfig.tsbuildinfo

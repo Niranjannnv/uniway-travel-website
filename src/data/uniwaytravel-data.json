@@ -1,5 +1,457 @@
 {
-  "travinno_destinations": [
+  "siteSettings": {
+    "brandName": "Uniway Travel",
+    "brandTagline": "CURATING JOURNEYS, CREATING MEMORIES",
+    "phoneDisplay": "+91 97452 52952",
+    "phoneHref": "tel:+919745252952",
+    "whatsappNumber": "919745252952",
+    "email": "uniwaytravel@gmail.com",
+    "officeTitle": "Kerala Head Office",
+    "officeEntity": "Uniway Travel — Kerala, India",
+    "officeAddress": "Thalavady, Alappuzha, Kerala, India",
+    "officeHours": "Mon – Sat: 9:30 AM – 7:00 PM IST (24/7 Trip Support)",
+    "officeRegionNote": "Operating exclusively from our Kerala office, we plan custom holidays across all Indian tourist destinations as well as Thailand, Dubai & UAE, Vietnam, Maldives, Indonesia, Malaysia, Singapore, Nepal, and Sri Lanka.",
+    "footerDescription": "Crafting unforgettable B2C holidays & group packages across 10 curated destinations — with exclusive B2C & B2B partner operations in Kerala.",
+    "copyrightText": "© 2026 UNIWAY TRAVEL. All rights reserved.",
+    "maintenanceMode": false,
+    "maintenanceMessage": "We are curating fresh seasonal itineraries and resort exclusives. Reach our Kerala desk directly on +91 97452 52952.",
+    "showLoader": true,
+    "showGlobe": true,
+    "announcementBar": {
+      "enabled": false,
+      "text": "Custom All-India & International B2C Holiday Quotes — Live Seasonal Rates via Kerala Desk.",
+      "linkLabel": "Enquire Now",
+      "linkHref": "/contact/"
+    },
+    "socialLinks": [
+      {
+        "id": "instagram",
+        "label": "Follow Uniway Travel on Instagram",
+        "href": "https://instagram.com/uniwaytravel",
+        "enabled": true
+      },
+      {
+        "id": "linkedin",
+        "label": "Follow Uniway Travel on LinkedIn",
+        "href": "https://linkedin.com/company/uniwaytravel",
+        "enabled": true
+      },
+      {
+        "id": "facebook",
+        "label": "Follow Uniway Travel on Facebook",
+        "href": "https://facebook.com/uniwaytravel",
+        "enabled": true
+      },
+      {
+        "id": "youtube",
+        "label": "Subscribe to Uniway Travel on YouTube",
+        "href": "https://youtube.com/@uniwaytravel",
+        "enabled": true
+      }
+    ]
+  },
+  "homePage": {
+    "hero": {
+      "headline": "Discover the World, Effortlessly",
+      "badge": "UNIWAY TRAVEL • SIGNATURE HOLIDAYS & CURATED ESCAPES",
+      "primaryCtaLabel": "Explore Destinations",
+      "primaryCtaHref": "/destinations/",
+      "secondaryCtaLabel": "View Tour Packages",
+      "secondaryCtaHref": "/destinations/#packages",
+      "fallbackPoster": "/images/destinations/maldives.jpg",
+      "desktopVideos": [
+        {
+          "id": "uniway",
+          "src": "/videos/hero-uniway.mp4",
+          "type": "video/mp4",
+          "poster": "/images/destinations/maldives.jpg"
+        },
+        {
+          "id": "bali",
+          "src": "/videos/hero-bali.webm",
+          "type": "video/webm",
+          "poster": "/images/destinations/indonesia.jpg"
+        },
+        {
+          "id": "coastal",
+          "src": "/videos/hero-coastal.webm",
+          "type": "video/webm",
+          "poster": "/images/destinations/thailand.webp"
+        }
+      ],
+      "mobileVideos": [
+        {
+          "id": "mobile-1",
+          "src": "/videos/mobile-hero-1.mp4",
+          "type": "video/mp4",
+          "poster": "/images/destinations/maldives.jpg"
+        },
+        {
+          "id": "mobile-2",
+          "src": "/videos/mobile-hero-2.mp4",
+          "type": "video/mp4",
+          "poster": "/images/destinations/indonesia.jpg"
+        },
+        {
+          "id": "mobile-3",
+          "src": "/videos/mobile-hero-3.mp4",
+          "type": "video/mp4",
+          "poster": "/images/destinations/thailand.webp"
+        }
+      ]
+    },
+    "story": {
+      "badge": "Our Story",
+      "titlePrefix": "Crafted With",
+      "titleScript": "Purpose",
+      "stats": [
+        {
+          "target": 20,
+          "suffix": "+",
+          "line1": "Years of",
+          "line2": "Excellence"
+        },
+        {
+          "target": 200,
+          "suffix": "K+",
+          "line1": "Happy",
+          "line2": "Travellers"
+        },
+        {
+          "target": 10,
+          "suffix": "",
+          "line1": "Curated",
+          "line2": "Destinations"
+        }
+      ],
+      "paragraphs": [
+        "Uniway Travel was founded with a simple belief — that every journey should feel effortless, deeply personal, and unforgettable.",
+        "Operating exclusively from our Kerala office, we arrange bespoke holidays across every tourist destination in India alongside Thailand, Dubai & UAE, Vietnam, Maldives, Indonesia, Malaysia, Singapore, Nepal, and Sri Lanka.",
+        "Whether planning a custom Bangkok–Pattaya–Phuket escape, an All-India family or group coach tour, or a honeymoon overwater retreat, our specialists bring local insider access to every itinerary.",
+        "Our commitment is clear — to deliver extraordinary journeys rooted in warm hospitality, live transparent quotes, and 24/7 care at +91 97452 52952."
+      ]
+    },
+    "destinationsHeader": {
+      "badge": "10 Curated Destinations & Tour Packages",
+      "titlePrefix": "Beyond Every",
+      "titleScript": "Horizon",
+      "subtitle": "Direct B2C holidays & ready-to-book tour packages across Thailand, Kerala & Kanyakumari, Dubai & UAE, Vietnam, Maldives, Bali, Malaysia, Singapore, Nepal, and Sri Lanka.",
+      "ctaLabel": "View All Tour Packages",
+      "ctaHref": "/destinations/#packages"
+    },
+    "expertise": {
+      "badge": "Our Expertise",
+      "titlePrefix": "Travel Crafted",
+      "titleScript": "Your Way",
+      "cards": [
+        {
+          "code": "B2C • HOLIDAYS",
+          "title": "Bespoke Holiday Packages",
+          "desc": "Tailor-made B2C family vacations, Thailand island tours, island retreats, and city breaks crafted around your dates."
+        },
+        {
+          "code": "KERALA • B2B & B2C",
+          "title": "Kerala B2B & B2C Hub",
+          "desc": "Our exclusive dual-service desk in Kerala—supporting direct B2C holidaymakers, group buses, and B2B travel agencies."
+        },
+        {
+          "code": "ROMANCE • ISLANDS",
+          "title": "Honeymoon & Luxury Villas",
+          "desc": "Private Maldives water villas, Bali rainforest sanctuaries, and romantic sunset cruises with VIP amenities."
+        },
+        {
+          "code": "GROUPS • COACH & VAN",
+          "title": "Family & Group Departures",
+          "desc": "Smoothly coordinated multi-generational holidays, 45-seater Kerala coach tours, and private van Thailand tours."
+        },
+        {
+          "code": "TRANSFERS • CARE",
+          "title": "Flights, Visas & Transfers",
+          "desc": "End-to-end itinerary support including airport meet-and-greet, private chauffeurs, and 24/7 concierge care."
+        },
+        {
+          "code": "10 DESTINATIONS",
+          "title": "Dedicated Specialists",
+          "desc": "Local expertise across Thailand, Kerala & Kanyakumari, Dubai & UAE, Vietnam, Maldives, Indonesia, Malaysia, Singapore, Nepal & Sri Lanka."
+        }
+      ]
+    },
+    "journey": {
+      "badge": "Our Journey",
+      "titlePrefix": "Growing Across",
+      "titleScript": "Horizons",
+      "subtitle": "A visual timeline of Uniway Travel’s evolution from a boutique vision into a trusted travel name across 10 destinations and Kerala.",
+      "milestones": [
+        {
+          "code": "MILESTONE 01",
+          "year": "APR 2017",
+          "title": "UNIWAY FOUNDED",
+          "desc": "Launched with a clear vision: deeply personal, seamless holiday planning."
+        },
+        {
+          "code": "MILESTONE 02",
+          "year": "2020",
+          "title": "KERALA HUB LAUNCH",
+          "desc": "Built our dedicated B2C & B2B Kerala travel desk supporting agencies and travelers."
+        },
+        {
+          "code": "MILESTONE 03",
+          "year": "2021",
+          "title": "100K+ TRAVELLERS",
+          "desc": "Celebrated 100,000+ happy holidaymakers across UAE and Southeast Asia."
+        },
+        {
+          "code": "MILESTONE 04",
+          "year": "2022",
+          "title": "PRIVATE FLEET & VILLAS",
+          "desc": "Expanded curated resort partnerships and private chauffeur-guided transfers."
+        },
+        {
+          "code": "MILESTONE 05",
+          "year": "2024",
+          "title": "ISLAND & HIMALAYAS",
+          "desc": "Introduced bespoke B2C programs for Maldives, Indonesia, Nepal, and Sri Lanka."
+        },
+        {
+          "code": "MILESTONE 06",
+          "year": "2026",
+          "title": "10 CURATED DESTINATIONS",
+          "desc": "Serving B2C travelers across 9 international markets + Kerala & South India coach escapes."
+        }
+      ]
+    },
+    "testimonials": {
+      "badge": "LOVED BY TRAVELLERS",
+      "titlePrefix": "Stories That",
+      "titleScript": "Build Trust",
+      "subtitle": "Genuine stories from B2C holidaymakers worldwide and our valued B2B partner agencies in Kerala."
+    },
+    "whySection": {
+      "badge": "Why Uniway Travel",
+      "titlePrefix": "Experience Uniway",
+      "titleScript": "Excellence",
+      "subtitle": "Dedicated direct-to-traveller (B2C) craftsmanship across 10 destinations—paired with trusted B2B & B2C solutions exclusively in Kerala.",
+      "cards": [
+        {
+          "title": "10 Curated Destinations",
+          "desc": "Handpicked stays and local hosts across Thailand, Kerala & Kanyakumari, Dubai & UAE, Vietnam, Maldives, Indonesia, Malaysia, Singapore, Nepal & Sri Lanka."
+        },
+        {
+          "title": "B2C Worldwide · Kerala B2B",
+          "desc": "Direct bespoke holiday planning for B2C travelers everywhere, plus exclusive B2B agency support from our Kerala hub."
+        },
+        {
+          "title": "24/7 Holiday Concierge",
+          "desc": "Real-time traveler assistance ensuring seamless airport pickups, hotel check-ins, and excursion timing throughout your trip."
+        },
+        {
+          "title": "Tailor-Made Itineraries",
+          "desc": "From Bangkok–Pattaya–Phuket tours and Kanyakumari coastal escapes to Dubai penthouses and Maldives pool villas."
+        },
+        {
+          "title": "Seamless Ground Transfers",
+          "desc": "Trusted private sedans, 11-seater vans, 45-seater Kerala coaches, and island transfers curated for complete comfort."
+        },
+        {
+          "title": "Trusted Care & Value",
+          "desc": "Two decades of hospitality expertise delivering memorable B2C holidays and reliable Kerala B2B partnerships."
+        }
+      ]
+    },
+    "contactCta": {
+      "badge": "Let's plan your next escape",
+      "titlePrefix": "Journeys That Go",
+      "titleScript": "Beyond Ordinary.",
+      "description": "Call or WhatsApp our Kerala office on +91 97452 52952 for customised holidays across India and international destinations.",
+      "primaryLabel": "Contact Uniway",
+      "primaryHref": "/contact/",
+      "secondaryLabel": "Explore Packages",
+      "secondaryHref": "/destinations/"
+    }
+  },
+  "aboutPage": {
+    "heroBadge": "ABOUT UNIWAY TRAVEL",
+    "heroTitlePrefix": "Beyond Destinations, We Create",
+    "heroScriptWord": "Experiences",
+    "heroDescription": "Uniway Travel curates seamless B2C holidays and coach packages across Thailand, Kerala & Kanyakumari, Dubai & UAE, Vietnam, Maldives, Indonesia, Malaysia, Singapore, Nepal, and Sri Lanka—backed by our dual B2C & B2B partner operations exclusively in Kerala.",
+    "heroImage": "/images/about_hero.jpg",
+    "historyBadge": "Our History • Scroll to Explore",
+    "historyTitlePrefix": "Stories that",
+    "historyScriptWord": "Inspire",
+    "chapters": [
+      {
+        "year": "2017",
+        "date": "April 14, 2017",
+        "city": "Cochin · Kerala",
+        "country": "India Hub (B2C & B2B)",
+        "coordinates": "9.9312° N, 76.2673° E",
+        "title": "UNIWAY FOUNDED",
+        "action": "Kerala Travel Desk Launch",
+        "story": "Uniway Travel began with a personal conviction: to elevate holiday planning with heartfelt hospitality and transparent care. Starting in Kerala, we served both direct B2C families and regional travel partners.",
+        "quote": "\"Every great journey begins with trust, clarity, and genuine care.\"",
+        "photo": "/images/destinations/kanyakumari.jpg",
+        "stampColor": "#0F766E",
+        "stampText": "COK / KERALA HUB",
+        "noteLeft": "Day 1: Crafting personal B2C holidays and supporting local Kerala agencies.",
+        "noteRight": "First Kerala family departure & B2B agency partnership approved!"
+      },
+      {
+        "year": "2020",
+        "date": "September 22, 2020",
+        "city": "Dubai & UAE",
+        "country": "United Arab Emirates (B2C)",
+        "coordinates": "25.2048° N, 55.2708° E",
+        "title": "UAE EXPANSION",
+        "action": "B2C Dubai Holidays",
+        "story": "We expanded our curated direct-to-traveller B2C operations into Dubai and Abu Dhabi—pairing iconic coastal resorts, desert safaris, and private transfers into effortless family and honeymoon escapes.",
+        "quote": "\"Luxury in travel is when every border and transfer fades away.\"",
+        "photo": "/images/destinations/dubai.webp",
+        "stampColor": "#9D7527",
+        "stampText": "DXB / B2C ESCAPES",
+        "noteLeft": "Direct Dubai resort access for couples, families, and celebration groups.",
+        "noteRight": "Every itinerary reviewed by dedicated destination specialists."
+      },
+      {
+        "year": "2021",
+        "date": "December 18, 2021",
+        "city": "Maldives & Islands",
+        "country": "Indian Ocean (B2C)",
+        "coordinates": "4.1755° N, 73.5093° E",
+        "title": "100K+ TRAVELLERS",
+        "action": "B2C Island Sanctuaries",
+        "story": "Surpassing 100,000 happy travelers, Uniway Travel introduced dedicated Maldives honeymoon and island-villa curation alongside Thailand and Indonesia.",
+        "quote": "\"One hundred thousand stories, each tailored around real memories.\"",
+        "photo": "/images/destinations/maldives.jpg",
+        "stampColor": "#0F766E",
+        "stampText": "MLE / WATER VILLAS",
+        "noteLeft": "Speedboat & seaplane transfers coordinated door-to-door.",
+        "noteRight": "Honeymoon & family feedback scores exceed 99% satisfaction."
+      },
+      {
+        "year": "2022",
+        "date": "June 05, 2022",
+        "city": "Southeast Asia",
+        "country": "Singapore & Malaysia (B2C)",
+        "coordinates": "1.3521° N, 103.8198° E",
+        "title": "ASIA CORRIDOR",
+        "action": "Singapore, Malaysia & Bali",
+        "story": "We strengthened direct resort relationships across Singapore, Kuala Lumpur, Langkawi, and Bali—delivering signature twin-centre B2C family and leisure itineraries.",
+        "quote": "\"Thoughtful pacing turns multi-city travel into pure relaxation.\"",
+        "photo": "/images/destinations/singapore.jpg",
+        "stampColor": "#9D7527",
+        "stampText": "SIN · KUL / B2C",
+        "noteLeft": "Seamless city-to-island transitions with private local hosts.",
+        "noteRight": "Handpicked family attractions and priority tickets included."
+      },
+      {
+        "year": "2024",
+        "date": "October 30, 2024",
+        "city": "Bangkok & Hanoi",
+        "country": "Thailand & Vietnam (B2C)",
+        "coordinates": "13.7563° N, 100.5018° E",
+        "title": "MEKONG & THAI HUBS",
+        "action": "Southeast Asian Escapes",
+        "story": "From Ha Long Bay overnight cruises and Hoi An lantern towns to Phuket pool villas, Pattaya Floating Market, and Sanctuary of Truth, Uniway Travel expanded dedicated B2C experiences across Vietnam and Thailand.",
+        "quote": "\"Genuine local insight unlocks places most tourists rush past.\"",
+        "photo": "/images/destinations/thailand.webp",
+        "stampColor": "#0F766E",
+        "stampText": "BKK · HAN / 2024",
+        "noteLeft": "Curated boutique stays in Bangkok, Pattaya, Phuket, and Hanoi.",
+        "noteRight": "Blending heritage gastronomy with private four & five-star stays."
+      },
+      {
+        "year": "2026",
+        "date": "January 01, 2026",
+        "city": "Himalayas & Indian Ocean",
+        "country": "Nepal, Sri Lanka & Kanyakumari",
+        "coordinates": "27.7172° N, 85.3240° E",
+        "title": "10 SIGNATURES",
+        "action": "All 10 Destinations · Kerala Hub",
+        "story": "Today Uniway Travel unites 10 extraordinary destinations—Thailand, Kerala & Kanyakumari, Dubai & UAE, Vietnam, Maldives, Indonesia, Malaysia, Singapore, Nepal, and Sri Lanka—for direct B2C travelers and Kerala group tours, while serving both B2C and B2B partners from our Kerala hub.",
+        "quote": "\"Ten remarkable worlds, one warm Kerala hospitality promise.\"",
+        "photo": "/images/destinations/nepal.jpg",
+        "stampColor": "#9D7527",
+        "stampText": "UNIWAY TRAVEL / 2026",
+        "noteLeft": "B2C holidays worldwide; B2C & B2B operations anchored in Kerala.",
+        "noteRight": "Call +91 97452 52952 whenever you are ready to travel."
+      }
+    ],
+    "statsHeadline": "Direct B2C holidays across 10 destinations — with B2C & B2B excellence anchored in Kerala.",
+    "stats": [
+      {
+        "target": 200,
+        "suffix": "K+",
+        "label": "Happy travellers"
+      },
+      {
+        "target": 75,
+        "suffix": "+",
+        "label": "Travel specialists"
+      },
+      {
+        "target": 10,
+        "suffix": "",
+        "label": "Signature destinations"
+      },
+      {
+        "target": 20,
+        "suffix": "+",
+        "label": "Years of expertise"
+      }
+    ],
+    "purposeBadge": "Our Purpose",
+    "purposeHeadline": "To design joyful journeys built on clarity, warmth, and trusted expertise.",
+    "missionBadge": "Our Mission",
+    "missionTitle": "Driven by Excellence",
+    "missionText": "To deliver seamless direct-to-traveller B2C holidays and coach packages across Thailand, Kerala & Kanyakumari, Dubai & UAE, Vietnam, Maldives, Indonesia, Malaysia, Singapore, Nepal, and Sri Lanka—while empowering travel partners exclusively in Kerala through dedicated B2B and B2C support.",
+    "missionImage": "/images/destinations/vietnam.webp",
+    "visionBadge": "Our Vision",
+    "visionTitle": "Beyond Tomorrow",
+    "visionText": "To stand as the most trusted name for tailor-made holidays from Kerala to the Middle East, the Indian Ocean, and Asia—where every trip feels effortless from your first WhatsApp enquiry on +91 97452 52952 to your flight home.",
+    "visionImage": "/images/destinations/sri-lanka.jpg"
+  },
+  "contactPage": {
+    "heroBadge": "Contact Us",
+    "heroTitlePrefix": "Start Your Next",
+    "heroScriptWord": "Journey",
+    "heroDescription": "Connect with our Kerala office at +91 97452 52952 for tailor-made holiday packages across all India tourist spots and international destinations.",
+    "heroImage": "/images/contact_hero.jpg",
+    "officeCoverageNote": "Operating exclusively from our Kerala office, we plan custom holidays across all Indian tourist destinations as well as Thailand, Dubai & UAE, Vietnam, Maldives, Indonesia, Malaysia, Singapore, Nepal, and Sri Lanka.",
+    "formSubmitLabel": "Send Enquiry",
+    "faqsHeadline": "Your questions, answered",
+    "faqsSubtitle": "Everything about Uniway Travel’s Kerala office, Indian & international tours.",
+    "faqs": [
+      {
+        "q": "What travel services does Uniway Travel offer?",
+        "a": "Uniway Travel curates bespoke holiday packages, All-India & Kerala coach tours, honeymoon villa escapes, family tours, airport transfers, flights, and hotel stays across India and 9 international destinations from our Kerala office."
+      },
+      {
+        "q": "How can I book a holiday with Uniway Travel?",
+        "a": "Send us an enquiry on this page, call +91 97452 52952, or message us on WhatsApp with your destination, preferred dates, and traveller details. Our Kerala specialists craft a personalised itinerary with live seasonal rates."
+      },
+      {
+        "q": "Where is Uniway Travel’s office located?",
+        "a": "Our office is located exclusively in Kerala (Thalavady, Alappuzha, Kerala, India), from where our team manages all pan-India and international holiday bookings."
+      },
+      {
+        "q": "Which destinations does Uniway Travel specialize in?",
+        "a": "We arrange trips across every tourist destination in India (Kerala, Kanyakumari, Kashmir, Ladakh, Rajasthan, Goa, Andaman & more) alongside Thailand, Dubai & UAE, Vietnam, Maldives, Indonesia (Bali), Malaysia, Singapore, Nepal, and Sri Lanka."
+      },
+      {
+        "q": "Can Uniway Travel customize honeymoon or family group holidays?",
+        "a": "Absolutely! Every Thailand private van tour, India coach or family trip, Maldives water villa escape, or Bali pool villa stay is tailored around your preferred dates, number of days, and budget."
+      },
+      {
+        "q": "Why are fixed prices not listed on the website?",
+        "a": "Hotel tariffs, flight fares, and seasonal availability change continuously. Sharing your dates and group size lets us give you the most accurate, up-to-date live rate."
+      },
+      {
+        "q": "Do you provide assistance while travelling?",
+        "a": "Yes! Every traveler receives direct emergency and concierge WhatsApp support at +91 97452 52952 throughout their journey."
+      }
+    ]
+  },
+  "uniwaytravel_destinations": [
     {
       "id": "thailand",
       "name": "Thailand",
@@ -28,7 +480,17 @@
         "hotels": true,
         "transfers": true,
         "corporate": true
-      }
+      },
+      "headline": "Timeless Culture, Floating Markets & Tropical Islands.",
+      "tags": [
+        "Bangkok & Pattaya",
+        "Phuket Islands",
+        "Flexible Days",
+        "Private Transfers",
+        "Custom Quote"
+      ],
+      "showOnHome": true,
+      "published": true
     },
     {
       "id": "kanyakumari",
@@ -58,7 +520,17 @@
         "hotels": true,
         "transfers": true,
         "corporate": true
-      }
+      },
+      "headline": "Every Indian Destination — Tailored to Your Dates & Group.",
+      "tags": [
+        "All India Custom Tours",
+        "Kerala & Kanyakumari",
+        "Kashmir · Rajasthan · Goa",
+        "Private Cars & 45-Seaters",
+        "Live Rates on Request"
+      ],
+      "showOnHome": true,
+      "published": true
     },
     {
       "id": "dubai",
@@ -88,7 +560,17 @@
         "hotels": true,
         "transfers": true,
         "corporate": true
-      }
+      },
+      "headline": "Iconic Skylines, Golden Dunes & Coastal Resorts.",
+      "tags": [
+        "Private Holidays",
+        "Desert Safari",
+        "Burj Khalifa",
+        "Luxury Stays",
+        "Custom Days"
+      ],
+      "showOnHome": true,
+      "published": true
     },
     {
       "id": "vietnam",
@@ -118,7 +600,16 @@
         "hotels": true,
         "transfers": true,
         "corporate": true
-      }
+      },
+      "headline": "Limestone Karsts, Lantern Towns & Coastal Retreats.",
+      "tags": [
+        "Ha Long Cruises",
+        "Da Nang & Hoi An",
+        "Phu Quoc",
+        "Flexible Itinerary"
+      ],
+      "showOnHome": true,
+      "published": true
     },
     {
       "id": "maldives",
@@ -148,7 +639,16 @@
         "hotels": true,
         "transfers": true,
         "corporate": true
-      }
+      },
+      "headline": "Private Water Villas & Turquoise Atolls.",
+      "tags": [
+        "Honeymoon Villas",
+        "Seaplane & Speedboat",
+        "All-Inclusive Resorts",
+        "Custom Nights"
+      ],
+      "showOnHome": true,
+      "published": true
     },
     {
       "id": "indonesia",
@@ -178,7 +678,16 @@
         "hotels": true,
         "transfers": true,
         "corporate": true
-      }
+      },
+      "headline": "Bali Temples, Rainforests & Ocean Cliffs.",
+      "tags": [
+        "Private Pool Villas",
+        "Nusa Penida",
+        "Ubud Nature",
+        "Romantic Getaways"
+      ],
+      "showOnHome": true,
+      "published": true
     },
     {
       "id": "malaysia",
@@ -208,7 +717,16 @@
         "hotels": true,
         "transfers": true,
         "corporate": true
-      }
+      },
+      "headline": "Modern Skylines, Highlands & Rainforest Islands.",
+      "tags": [
+        "Family Vacations",
+        "City & Highlands",
+        "Island Stays",
+        "Guided Tours"
+      ],
+      "showOnHome": true,
+      "published": true
     },
     {
       "id": "singapore",
@@ -238,7 +756,16 @@
         "hotels": true,
         "transfers": true,
         "corporate": true
-      }
+      },
+      "headline": "Garden City Icons & Waterfront Luxury.",
+      "tags": [
+        "Family Fun",
+        "Sentosa Resorts",
+        "City Cruises",
+        "Custom Access"
+      ],
+      "showOnHome": true,
+      "published": true
     },
     {
       "id": "nepal",
@@ -268,7 +795,16 @@
         "hotels": true,
         "transfers": true,
         "corporate": true
-      }
+      },
+      "headline": "Himalayan Majesty & Sacred Valleys.",
+      "tags": [
+        "Mountain Views",
+        "Cultural Heritage",
+        "Scenic Flights",
+        "Chitwan Safari"
+      ],
+      "showOnHome": true,
+      "published": true
     },
     {
       "id": "sri-lanka",
@@ -298,10 +834,19 @@
         "hotels": true,
         "transfers": true,
         "corporate": true
-      }
+      },
+      "headline": "Emerald Tea Estates & Coastal Heritage.",
+      "tags": [
+        "Hill Country",
+        "Wildlife Safari",
+        "Southern Beaches",
+        "Private Chauffeur"
+      ],
+      "showOnHome": true,
+      "published": true
     }
   ],
-  "travinno_packages": [
+  "uniwaytravel_packages": [
     {
       "id": "bangkok-pattaya-phuket-sample",
       "destinationId": "thailand",
@@ -314,9 +859,24 @@
       "transport": "Private Van / Car Transfers (Customised by Group Size)",
       "image": "/images/destinations/thailand.webp",
       "hotels": [
-        { "name": "Mike Garden Resort / Equivalent", "stars": "4 Star", "city": "Pattaya", "room": "Superior / Custom Room" },
-        { "name": "Royal Benja Hotel / Equivalent", "stars": "4 Star", "city": "Bangkok", "room": "Deluxe / Custom Room" },
-        { "name": "Fishermen's Harbour / Equivalent", "stars": "4 Star", "city": "Phuket", "room": "Deluxe / Custom Room" }
+        {
+          "name": "Mike Garden Resort / Equivalent",
+          "stars": "4 Star",
+          "city": "Pattaya",
+          "room": "Superior / Custom Room"
+        },
+        {
+          "name": "Royal Benja Hotel / Equivalent",
+          "stars": "4 Star",
+          "city": "Bangkok",
+          "room": "Deluxe / Custom Room"
+        },
+        {
+          "name": "Fishermen's Harbour / Equivalent",
+          "stars": "4 Star",
+          "city": "Phuket",
+          "room": "Deluxe / Custom Room"
+        }
       ],
       "itinerary": [
         {
@@ -362,7 +922,8 @@
         "Tiger Topia, Pattaya Floating Market, Sanctuary of Truth & Alcazar Cabaret",
         "Safari World + Marine Park with Lunch, Royal Temples & Phuket City Tour",
         "Custom Meal Plans (Breakfast + Optional FIT Indian Dinners)"
-      ]
+      ],
+      "published": true
     },
     {
       "id": "bangkok-pattaya-sample",
@@ -376,8 +937,18 @@
       "transport": "Private Saloon Car or Van (As Needed)",
       "image": "/images/cms/dest-thailand.webp",
       "hotels": [
-        { "name": "The Seasons Pattaya / Equivalent", "stars": "3–4 Star", "city": "Pattaya", "room": "Superior / Custom Room" },
-        { "name": "Seasons Siam Hotel / Equivalent", "stars": "3–4 Star", "city": "Bangkok", "room": "Standard / Deluxe Room" }
+        {
+          "name": "The Seasons Pattaya / Equivalent",
+          "stars": "3–4 Star",
+          "city": "Pattaya",
+          "room": "Superior / Custom Room"
+        },
+        {
+          "name": "Seasons Siam Hotel / Equivalent",
+          "stars": "3–4 Star",
+          "city": "Bangkok",
+          "room": "Standard / Deluxe Room"
+        }
       ],
       "itinerary": [
         {
@@ -416,7 +987,8 @@
         "Private Arrival, Intercity & Departure Transfers",
         "Tiger Topia, Pattaya Floating Market, Sanctuary of Truth & Alcazar Show",
         "Wat Trimit & Wat Ben Temple Tour + Safari World & Marine Park with Lunch"
-      ]
+      ],
+      "published": true
     },
     {
       "id": "pan-india-kanyakumari-sample",
@@ -430,7 +1002,12 @@
       "transport": "Private Cars, Tempo Travellers & 45-Seater Luxury Coaches",
       "image": "/images/destinations/kanyakumari.jpg",
       "hotels": [
-        { "name": "K K Residency / Regional Partner Resorts", "stars": "AC / Boutique", "city": "Kanyakumari & Across India", "room": "Customised Room Categories" }
+        {
+          "name": "K K Residency / Regional Partner Resorts",
+          "stars": "AC / Boutique",
+          "city": "Kanyakumari & Across India",
+          "room": "Customised Room Categories"
+        }
       ],
       "itinerary": [
         {
@@ -457,7 +1034,8 @@
         "Flexible Travel Dates, Number of Days & Pickup Cities",
         "Sedans, Innova Crysta, Tempo Travellers or 45-Seater Coaches",
         "Rates Provided Live Based on Dates, Season & Group Size"
-      ]
+      ],
+      "published": true
     },
     {
       "id": "dubai-signature-sample",
@@ -471,7 +1049,12 @@
       "transport": "Private Chauffeur Sedan / SUV",
       "image": "/images/dubai_hero.webp",
       "hotels": [
-        { "name": "Downtown / Marina / Palm Partner Resorts", "stars": "4–5 Star", "city": "Dubai", "room": "Deluxe / Sea-View Suite" }
+        {
+          "name": "Downtown / Marina / Palm Partner Resorts",
+          "stars": "4–5 Star",
+          "city": "Dubai",
+          "room": "Deluxe / Sea-View Suite"
+        }
       ],
       "itinerary": [
         {
@@ -510,7 +1093,8 @@
         "Private Return DXB / AUH Airport Transfers",
         "Dubai City Tour, Burj Khalifa, Marina Cruise & Desert Safari",
         "Optional Abu Dhabi Excursion & UAE Tourist Visa"
-      ]
+      ],
+      "published": true
     },
     {
       "id": "maldives-water-villa-sample",
@@ -524,7 +1108,12 @@
       "transport": "Return Speedboat / Seaplane Transfer",
       "image": "/images/destinations/maldives.jpg",
       "hotels": [
-        { "name": "Handpicked Island Resorts", "stars": "4–5 Star", "city": "North / South Male & Baa Atolls", "room": "Beach Villa + Overwater Villa" }
+        {
+          "name": "Handpicked Island Resorts",
+          "stars": "4–5 Star",
+          "city": "North / South Male & Baa Atolls",
+          "room": "Beach Villa + Overwater Villa"
+        }
       ],
       "itinerary": [
         {
@@ -557,7 +1146,8 @@
         "Return Speedboat or Seaplane Transfers from Malé Airport",
         "Half Board, Full Board or All-Inclusive Meal Plans",
         "Flexible Dates & Duration Tailored to Flights"
-      ]
+      ],
+      "published": true
     },
     {
       "id": "bali-ubud-kuta-sample",
@@ -571,8 +1161,18 @@
       "transport": "Private AC Car & Fast Boat",
       "image": "/images/destinations/indonesia.jpg",
       "hotels": [
-        { "name": "Beachside Resort", "stars": "4–5 Star", "city": "Seminyak / Kuta / Nusa Dua", "room": "Deluxe / Ocean Room" },
-        { "name": "Private Pool Villa", "stars": "4–5 Star", "city": "Ubud", "room": "1-Bedroom / Family Pool Villa" }
+        {
+          "name": "Beachside Resort",
+          "stars": "4–5 Star",
+          "city": "Seminyak / Kuta / Nusa Dua",
+          "room": "Deluxe / Ocean Room"
+        },
+        {
+          "name": "Private Pool Villa",
+          "stars": "4–5 Star",
+          "city": "Ubud",
+          "room": "1-Bedroom / Family Pool Villa"
+        }
       ],
       "itinerary": [
         {
@@ -611,17 +1211,19 @@
         "Private AC Car with English-Speaking Driver-Guide",
         "Nusa Penida Return Fast Boat, Island Tour & Lunch",
         "Bali Swing, Uluwatu Kecak Show & Flexible Trip Length"
-      ]
+      ],
+      "published": true
     }
   ],
-  "travinno_testimonials": [
+  "uniwaytravel_testimonials": [
     {
       "id": 1,
       "name": "Arjun & Meera Nair",
       "company": "B2C Maldives & Dubai Holiday",
       "location": "Cochin, Kerala",
       "rating": 5,
-      "text": "Uniway Travel arranged our Dubai city stay and Maldives overwater villa seamlessly. Every transfer, speedboat, and candlelit dinner felt effortless."
+      "text": "Uniway Travel arranged our Dubai city stay and Maldives overwater villa seamlessly. Every transfer, speedboat, and candlelit dinner felt effortless.",
+      "published": true
     },
     {
       "id": 2,
@@ -629,7 +1231,8 @@
       "company": "Bespoke Vietnam & Thailand",
       "location": "Milan, Italy",
       "rating": 5,
-      "text": "The custom Vietnam and Thailand family route Uniway Travel planned for us was extraordinary. Warm local guides and five-star hotels throughout."
+      "text": "The custom Vietnam and Thailand family route Uniway Travel planned for us was extraordinary. Warm local guides and five-star hotels throughout.",
+      "published": true
     },
     {
       "id": 3,
@@ -637,10 +1240,11 @@
       "company": "Kerala B2B Trade Partner",
       "location": "Kozhikode, Kerala",
       "rating": 5,
-      "text": "Working with Uniway Travel’s Kerala B2B desk gives our agency fast confirmations and trusted holiday packages for Bali, Thailand, and UAE travelers."
+      "text": "Working with Uniway Travel’s Kerala B2B desk gives our agency fast confirmations and trusted holiday packages for Bali, Thailand, and UAE travelers.",
+      "published": true
     }
   ],
-  "travinno_logos": [
+  "uniwaytravel_logos": [
     "partners/partner-1.webp",
     "partners/partner-2.webp",
     "partners/partner-3.webp",
@@ -694,37 +1298,37 @@
     "partners/partner-51.webp",
     "partners/partner-52.webp"
   ],
-  "travinno_seo": [
+  "uniwaytravel_seo": [
     {
       "page": "home",
       "title": "Uniway Travel | Customised Holidays Across India & International Destinations",
       "description": "Uniway Travel crafts bespoke B2C holiday experiences and flexible group tours across all tourist destinations in India, Thailand, Dubai & UAE, Vietnam, Maldives, Indonesia, Malaysia, Singapore, Nepal, and Sri Lanka.",
-      "url": "https://uniwaytravel.com/",
-      "canonical": "https://uniwaytravel.com/",
+      "url": "https://uniwaytravel.in/",
+      "canonical": "https://uniwaytravel.in/",
       "indexable": true
     },
     {
       "page": "about",
       "title": "About Uniway Travel | B2C Holidays & Kerala B2B Hub",
       "description": "Learn about Uniway Travel, our history from Kerala to pan-India and international destinations, and our commitment to seamless travel experiences.",
-      "url": "https://uniwaytravel.com/about/",
-      "canonical": "https://uniwaytravel.com/about/",
+      "url": "https://uniwaytravel.in/about/",
+      "canonical": "https://uniwaytravel.in/about/",
       "indexable": true
     },
     {
       "page": "destinations",
       "title": "Destinations & Custom Tour Packages | Uniway Travel",
       "description": "Explore Uniway Travel destinations and flexible customisable tour itineraries across all India tourist spots, Bangkok, Pattaya & Phuket, Dubai, Maldives, Bali, Vietnam, Singapore & more.",
-      "url": "https://uniwaytravel.com/destinations/",
-      "canonical": "https://uniwaytravel.com/destinations/",
+      "url": "https://uniwaytravel.in/destinations/",
+      "canonical": "https://uniwaytravel.in/destinations/",
       "indexable": true
     },
     {
       "page": "contact",
       "title": "Contact Uniway Travel | +91 97452 52952",
       "description": "Contact Uniway Travel in Kerala at +91 97452 52952 for custom holiday packages and live seasonal rates.",
-      "url": "https://uniwaytravel.com/contact/",
-      "canonical": "https://uniwaytravel.com/contact/",
+      "url": "https://uniwaytravel.in/contact/",
+      "canonical": "https://uniwaytravel.in/contact/",
       "indexable": true
     }
   ]

@@ -202,8 +202,8 @@ function BrandLoader({ onComplete }: { onComplete: () => void }) {
 
 function Header() {
   const pathname = usePathname();
-  const { siteSettings, travinno_destinations } = useSiteContent();
-  const navDestinations = travinno_destinations
+  const { siteSettings, uniwaytravel_destinations } = useSiteContent();
+  const navDestinations = uniwaytravel_destinations
     .filter((d) => d.published !== false)
     .map((d) => ({ id: d.id, label: d.name }));
   const isDubaiDmc = pathname === "/dubaidmc" || pathname === "/dubaidmc/";
@@ -837,8 +837,8 @@ function Header() {
 
 function Footer({ onOpenCookies }: { onOpenCookies: () => void }) {
   const pathname = usePathname();
-  const { siteSettings, travinno_destinations } = useSiteContent();
-  const navDestinations = travinno_destinations
+  const { siteSettings, uniwaytravel_destinations } = useSiteContent();
+  const navDestinations = uniwaytravel_destinations
     .filter((d) => d.published !== false)
     .map((d) => ({ id: d.id, label: d.name }));
   const enabledSocials = SOCIAL_LINKS.map((base) => {

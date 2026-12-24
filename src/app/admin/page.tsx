@@ -38,6 +38,12 @@ import {
   SiteSettingsEditor,
   TestimonialsEditor,
 } from "@/components/admin/AdminContentEditors";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 type AdminTab =
   | "overview"
@@ -52,7 +58,11 @@ type AdminTab =
   | "seo"
   | "security";
 
-const TABS: { id: AdminTab; label: string; icon: React.ComponentType<{ size?: number }> }[] = [
+const TABS: {
+  id: AdminTab;
+  label: string;
+  icon: React.ComponentType<{ className?: string }>;
+}[] = [
   { id: "overview", label: "Overview", icon: LayoutDashboard },
   { id: "enquiries", label: "Enquiries", icon: Inbox },
   { id: "settings", label: "Site & Contact", icon: Settings },
@@ -100,9 +110,18 @@ export default function AdminDashboardPage() {
         return;
       }
 
-      const contentJson = (await contentRes.json()) as { ok?: boolean; data?: SiteCmsData };
-      const enqJson = (await enqRes.json()) as { ok?: boolean; enquiries?: CustomerEnquiry[] };
-      const mediaJson = (await mediaRes.json()) as { ok?: boolean; images?: string[] };
+      const contentJson = (await contentRes.json()) as {
+        ok?: boolean;
+        data?: SiteCmsData;
+      };
+      const enqJson = (await enqRes.json()) as {
+        ok?: boolean;
+        enquiries?: CustomerEnquiry[];
+      };
+      const mediaJson = (await mediaRes.json()) as {
+        ok?: boolean;
+        images?: string[];
+      };
 
       if (contentJson.ok && contentJson.data) {
         setCms(contentJson.data);
@@ -126,7 +145,10 @@ export default function AdminDashboardPage() {
     (async () => {
       try {
         const res = await fetch("/api/admin/auth/", { cache: "no-store" });
-        const json = (await res.json()) as { authenticated?: boolean; username?: string };
+        const json = (await res.json()) as {
+          authenticated?: boolean;
+          username?: string;
+        };
         if (!active) return;
         if (json.authenticated) {
           setAuthenticated(true);
@@ -161,7 +183,11 @@ export default function AdminDashboardPage() {
         setAuthenticated(false);
         return;
       }
-      const json = (await res.json()) as { ok?: boolean; data?: SiteCmsData; error?: string };
+      const json = (await res.json()) as {
+        ok?: boolean;
+        data?: SiteCmsData;
+        error?: string;
+      };
       if (!res.ok || !json.ok || !json.data) {
         showToast(false, json.error || "Failed to publish changes.");
         return;
@@ -193,7 +219,10 @@ export default function AdminDashboardPage() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ id, ...patch }),
     });
-    const json = (await res.json()) as { ok?: boolean; enquiry?: CustomerEnquiry };
+    const json = (await res.json()) as {
+      ok?: boolean;
+      enquiry?: CustomerEnquiry;
+    };
     if (res.ok && json.ok && json.enquiry) {
       setEnquiries((prev) => prev.map((e) => (e.id === id ? json.enquiry! : e)));
       showToast(true, "Enquiry updated.");
@@ -203,9 +232,10 @@ export default function AdminDashboardPage() {
   };
 
   const handleEnquiryDelete = async (id: string) => {
-    const res = await fetch(`/api/admin/enquiries/?id=${encodeURIComponent(id)}`, {
-      method: "DELETE",
-    });
+    const res = await fetch(
+      `/api/admin/enquiries/?id=${encodeURIComponent(id)}`,
+      { method: "DELETE" }
+    );
     if (res.ok) {
       setEnquiries((prev) => prev.filter((e) => e.id !== id));
       showToast(true, "Enquiry removed.");
@@ -221,9 +251,9 @@ export default function AdminDashboardPage() {
 
   if (!authChecked) {
     return (
-      <div style={{ minHeight: "100dvh", display: "flex", alignItems: "center", justifyContent: "center", backgroundColor: "#070B12", color: "#F7F5EF", gap: "10px" }}>
-        <Loader2 size={20} className="animate-spin" style={{ color: "#5EEAD4" }} />
-        <span style={{ fontSize: "0.9rem" }}>Verifying admin session...</span>
+      <div className="flex min-h-dvh items-center justify-center gap-2.5 bg-background text-foreground">
+        <Loader2 className="size-5 animate-spin text-teal-300" />
+        <span className="text-sm">Verifying admin session...</span>
       </div>
     );
   }
@@ -240,327 +270,282 @@ export default function AdminDashboardPage() {
   }
 
   const newEnqCount = enquiries.filter((e) => e.status === "new").length;
-  const activeDestCount = cms ? cms.travinno_destinations.filter((d) => d.published !== false).length : 0;
-  const activePkgCount = cms ? cms.travinno_packages.filter((p) => p.published !== false).length : 0;
+  const activeDestCount = cms
+    ? cms.uniwaytravel_destinations.filter((d) => d.published !== false).length
+    : 0;
+  const activePkgCount = cms
+    ? cms.uniwaytravel_packages.filter((p) => p.published !== false).length
+    : 0;
 
   return (
-    <div style={{ minHeight: "100dvh", backgroundColor: "#070B12", color: "#F7F5EF", paddingBottom: "64px" }}>
-      <style>{`
-        @media (max-width: 900px) {
-          .admin-split-grid,
-          .admin-hotel-row,
-          .admin-stage-row,
-          .admin-3col-row {
-            grid-template-columns: 1fr !important;
-          }
-        }
-      `}</style>
-
-      {/* Top Sticky Admin Bar */}
-      <header
-        style={{
-          position: "sticky",
-          top: 0,
-          zIndex: 50,
-          background: "rgba(10, 16, 28, 0.92)",
-          backdropFilter: "blur(20px)",
-          borderBottom: "1px solid rgba(255, 255, 255, 0.12)",
-          padding: "12px 20px",
-        }}
-      >
-        <div style={{ maxWidth: "1320px", margin: "0 auto", display: "flex", justifyContent: "space-between", alignItems: "center", gap: "12px", flexWrap: "wrap" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-            <div style={{ width: "36px", height: "36px", borderRadius: "10px", background: "linear-gradient(135deg, #F3D98B, #D4A94B)", color: "#070B12", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800 }}>
+    <div className="min-h-dvh bg-background pb-16 text-foreground">
+      {/* Top Sticky Admin Header */}
+      <header className="sticky top-0 z-40 border-b border-white/12 bg-background/90 px-4 py-3 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <div className="flex size-9 items-center justify-center rounded-xl bg-gradient-to-br from-amber-200 to-amber-500 font-bold text-slate-950">
               U
             </div>
             <div>
-              <div style={{ fontFamily: "var(--font-heading)", fontSize: "1.15rem", color: "#FFFFFF" }}>
-                Uniway CMS &amp; Control Panel
+              <div
+                className="text-lg font-medium text-white"
+                style={{ fontFamily: "var(--font-heading)" }}
+              >
+                Uniway Travel Admin CMS
               </div>
-              <div style={{ fontSize: "0.72rem", color: "rgba(247,245,239,0.62)", fontFamily: "var(--font-mono)" }}>
-                Signed in as {username} {cms?.siteSettings.maintenanceMode ? "• MAINTENANCE MODE ON" : "• LIVE"}
+              <div className="flex items-center gap-2 font-mono text-[11px] text-muted-foreground">
+                <span>Signed in as {username}</span>
+                <span>•</span>
+                <Badge
+                  variant={
+                    cms?.siteSettings.maintenanceMode ? "destructive" : "accent"
+                  }
+                  className="px-2 py-0 text-[10px]"
+                >
+                  {cms?.siteSettings.maintenanceMode
+                    ? "MAINTENANCE MODE"
+                    : "PUBLIC LIVE"}
+                </Badge>
               </div>
             </div>
           </div>
 
-          <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
-            <Link
-              href="/"
-              target="_blank"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "6px",
-                padding: "8px 13px",
-                borderRadius: "10px",
-                border: "1px solid rgba(255,255,255,0.16)",
-                background: "rgba(255,255,255,0.05)",
-                color: "#F7F5EF",
-                fontSize: "0.78rem",
-                textDecoration: "none",
-              }}
-            >
-              <ExternalLink size={14} /> View Site
-            </Link>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button variant="outline" size="sm" asChild>
+              <Link href="/" target="_blank">
+                <ExternalLink className="size-3.5" /> View Site
+              </Link>
+            </Button>
 
-            <button
-              type="button"
-              onClick={loadWorkspace}
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "6px",
-                padding: "8px 13px",
-                borderRadius: "10px",
-                border: "1px solid rgba(255,255,255,0.16)",
-                background: "rgba(255,255,255,0.05)",
-                color: "#F7F5EF",
-                fontSize: "0.78rem",
-              }}
-            >
-              <RefreshCw size={14} /> Reload
-            </button>
+            <Button variant="outline" size="sm" onClick={loadWorkspace}>
+              <RefreshCw className="size-3.5" /> Reload
+            </Button>
 
-            <button
-              type="button"
+            <Button
+              size="sm"
+              variant={dirty ? "default" : "accent"}
               disabled={!cms || saving}
               onClick={() => handleSave()}
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "6px",
-                padding: "8px 16px",
-                borderRadius: "10px",
-                border: "none",
-                background: dirty
-                  ? "linear-gradient(135deg, #F3D98B, #D4A94B)"
-                  : "rgba(20, 184, 166, 0.25)",
-                color: dirty ? "#070B12" : "#5EEAD4",
-                fontWeight: 700,
-                fontSize: "0.8rem",
-              }}
             >
-              {saving ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} />}
-              {saving ? "Publishing..." : dirty ? "Save & Publish Live" : "Saved Live"}
-            </button>
+              {saving ? (
+                <Loader2 className="size-3.5 animate-spin" />
+              ) : (
+                <Save className="size-3.5" />
+              )}
+              {saving
+                ? "Publishing..."
+                : dirty
+                ? "Save & Publish Live"
+                : "Saved Live"}
+            </Button>
 
-            <button
-              type="button"
-              onClick={handleLogout}
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "6px",
-                padding: "8px 13px",
-                borderRadius: "10px",
-                border: "1px solid rgba(239, 68, 68, 0.35)",
-                background: "rgba(239, 68, 68, 0.12)",
-                color: "#FCA5A5",
-                fontSize: "0.78rem",
-              }}
-            >
-              <LogOut size={14} /> Sign Out
-            </button>
+            <Button variant="destructive" size="sm" onClick={handleLogout}>
+              <LogOut className="size-3.5" /> Sign Out
+            </Button>
           </div>
         </div>
       </header>
 
-      <div style={{ maxWidth: "1320px", margin: "20px auto 0", padding: "0 16px", display: "flex", flexDirection: "column", gap: "20px" }}>
+      <div className="mx-auto mt-5 flex max-w-7xl flex-col gap-5 px-4">
         {toast && (
-          <div
-            role="status"
-            style={{
-              padding: "11px 16px",
-              borderRadius: "12px",
-              border: `1px solid ${toast.ok ? "rgba(94,234,212,0.5)" : "rgba(239,68,68,0.5)"}`,
-              background: toast.ok ? "rgba(20, 184, 166, 0.16)" : "rgba(239, 68, 68, 0.16)",
-              color: toast.ok ? "#5EEAD4" : "#FCA5A5",
-              fontSize: "0.84rem",
-              fontWeight: 500,
-            }}
-          >
-            {toast.msg}
-          </div>
+          <Alert variant={toast.ok ? "success" : "destructive"}>
+            <AlertDescription>{toast.msg}</AlertDescription>
+          </Alert>
         )}
 
-        {/* Navigation Tabs */}
-        <nav
-          aria-label="Admin Sections"
-          style={{
-            display: "flex",
-            flexWrap: "wrap",
-            gap: "8px",
-            padding: "8px",
-            borderRadius: "16px",
-            background: "rgba(16, 26, 42, 0.55)",
-            border: "1px solid rgba(255, 255, 255, 0.1)",
-          }}
+        <Tabs
+          value={tab}
+          onValueChange={(val) => setTab(val as AdminTab)}
+          className="gap-5"
         >
-          {TABS.map((t) => {
-            const Icon = t.icon;
-            const active = tab === t.id;
-            return (
-              <button
-                key={t.id}
-                type="button"
-                onClick={() => setTab(t.id)}
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "7px",
-                  padding: "8px 13px",
-                  borderRadius: "10px",
-                  border: active ? "1px solid rgba(94, 234, 212, 0.6)" : "1px solid transparent",
-                  background: active ? "rgba(94, 234, 212, 0.16)" : "transparent",
-                  color: active ? "#FFFFFF" : "rgba(247, 245, 239, 0.72)",
-                  fontSize: "0.8rem",
-                  fontWeight: active ? 600 : 500,
-                }}
-              >
-                <Icon size={14} />
-                <span>{t.label}</span>
-                {t.id === "enquiries" && newEnqCount > 0 && (
-                  <span style={{ padding: "1px 6px", borderRadius: "100px", background: "#F3D98B", color: "#070B12", fontSize: "0.68rem", fontWeight: 700 }}>
-                    {newEnqCount}
-                  </span>
-                )}
-              </button>
-            );
-          })}
-        </nav>
+          <TabsList>
+            {TABS.map((t) => {
+              const Icon = t.icon;
+              return (
+                <TabsTrigger key={t.id} value={t.id}>
+                  <Icon className="size-3.5" />
+                  <span>{t.label}</span>
+                  {t.id === "enquiries" && newEnqCount > 0 && (
+                    <Badge className="ml-0.5 px-1.5 py-0 text-[10px]">
+                      {newEnqCount}
+                    </Badge>
+                  )}
+                </TabsTrigger>
+              );
+            })}
+          </TabsList>
 
-        {loadingData || !cms ? (
-          <div style={{ padding: "60px 20px", textAlign: "center", color: "rgba(247,245,239,0.7)", display: "flex", alignItems: "center", justifyContent: "center", gap: "10px" }}>
-            <Loader2 size={18} className="animate-spin" style={{ color: "#5EEAD4" }} />
-            Loading website configuration...
-          </div>
-        ) : (
-          <>
-            {tab === "overview" && (
-              <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", gap: "14px" }}>
-                  <div style={{ padding: "18px", borderRadius: "16px", background: "rgba(16,26,42,0.72)", border: "1px solid rgba(255,255,255,0.12)" }}>
-                    <div style={{ fontSize: "0.72rem", color: "#5EEAD4", fontFamily: "var(--font-mono)", textTransform: "uppercase" }}>Active Destinations</div>
-                    <div style={{ fontFamily: "var(--font-heading)", fontSize: "2.1rem", color: "#FFFFFF", marginTop: "6px" }}>{activeDestCount} / {cms.travinno_destinations.length}</div>
-                  </div>
-                  <div style={{ padding: "18px", borderRadius: "16px", background: "rgba(16,26,42,0.72)", border: "1px solid rgba(255,255,255,0.12)" }}>
-                    <div style={{ fontSize: "0.72rem", color: "#F3D98B", fontFamily: "var(--font-mono)", textTransform: "uppercase" }}>Live Sample Packages</div>
-                    <div style={{ fontFamily: "var(--font-heading)", fontSize: "2.1rem", color: "#FFFFFF", marginTop: "6px" }}>{activePkgCount} / {cms.travinno_packages.length}</div>
-                  </div>
-                  <div style={{ padding: "18px", borderRadius: "16px", background: "rgba(16,26,42,0.72)", border: "1px solid rgba(255,255,255,0.12)" }}>
-                    <div style={{ fontSize: "0.72rem", color: "#5EEAD4", fontFamily: "var(--font-mono)", textTransform: "uppercase" }}>New Customer Enquiries</div>
-                    <div style={{ fontFamily: "var(--font-heading)", fontSize: "2.1rem", color: "#FFFFFF", marginTop: "6px" }}>{newEnqCount} ({enquiries.length} total)</div>
-                  </div>
-                  <div style={{ padding: "18px", borderRadius: "16px", background: "rgba(16,26,42,0.72)", border: "1px solid rgba(255,255,255,0.12)" }}>
-                    <div style={{ fontSize: "0.72rem", color: "#F3D98B", fontFamily: "var(--font-mono)", textTransform: "uppercase" }}>Site Visibility</div>
-                    <div style={{ fontFamily: "var(--font-heading)", fontSize: "2.1rem", color: cms.siteSettings.maintenanceMode ? "#FCA5A5" : "#5EEAD4", marginTop: "6px" }}>
-                      {cms.siteSettings.maintenanceMode ? "Maintenance" : "Public Live"}
-                    </div>
-                  </div>
+          {loadingData || !cms ? (
+            <div className="flex items-center justify-center gap-2.5 py-16 text-sm text-muted-foreground">
+              <Loader2 className="size-5 animate-spin text-teal-300" />
+              <span>Loading website configuration...</span>
+            </div>
+          ) : (
+            <>
+              <TabsContent value="overview" className="flex flex-col gap-5">
+                <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+                  <Card className="border-white/12 bg-card/75">
+                    <CardHeader className="pb-1">
+                      <span className="font-mono text-[11px] uppercase tracking-wider text-teal-300">
+                        Active Destinations
+                      </span>
+                    </CardHeader>
+                    <CardContent>
+                      <CardTitle className="text-3xl text-white">
+                        {activeDestCount} / {cms.uniwaytravel_destinations.length}
+                      </CardTitle>
+                    </CardContent>
+                  </Card>
+
+                  <Card className="border-white/12 bg-card/75">
+                    <CardHeader className="pb-1">
+                      <span className="font-mono text-[11px] uppercase tracking-wider text-primary">
+                        Live Sample Packages
+                      </span>
+                    </CardHeader>
+                    <CardContent>
+                      <CardTitle className="text-3xl text-white">
+                        {activePkgCount} / {cms.uniwaytravel_packages.length}
+                      </CardTitle>
+                    </CardContent>
+                  </Card>
+
+                  <Card className="border-white/12 bg-card/75">
+                    <CardHeader className="pb-1">
+                      <span className="font-mono text-[11px] uppercase tracking-wider text-teal-300">
+                        New Enquiries
+                      </span>
+                    </CardHeader>
+                    <CardContent>
+                      <CardTitle className="text-3xl text-white">
+                        {newEnqCount}{" "}
+                        <span className="text-base font-normal text-muted-foreground">
+                          ({enquiries.length} total)
+                        </span>
+                      </CardTitle>
+                    </CardContent>
+                  </Card>
+
+                  <Card className="border-white/12 bg-card/75">
+                    <CardHeader className="pb-1">
+                      <span className="font-mono text-[11px] uppercase tracking-wider text-primary">
+                        Site Visibility
+                      </span>
+                    </CardHeader>
+                    <CardContent>
+                      <CardTitle
+                        className={`text-3xl ${
+                          cms.siteSettings.maintenanceMode
+                            ? "text-red-300"
+                            : "text-teal-300"
+                        }`}
+                      >
+                        {cms.siteSettings.maintenanceMode
+                          ? "Maintenance"
+                          : "Public Live"}
+                      </CardTitle>
+                    </CardContent>
+                  </Card>
                 </div>
 
                 <AdminCard
-                  title="Everything Editable from Admin"
-                  subtitle="Click any section below to edit content, upload photos, toggle visibility, inspect customer leads, or rotate admin credentials"
+                  title="Quick Controls"
+                  subtitle="Jump directly to any section to edit content, upload photos, review leads, or rotate admin credentials"
                 >
-                  <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "10px" }}>
+                  <Separator />
+                  <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
                     {TABS.filter((t) => t.id !== "overview").map((t) => {
                       const Icon = t.icon;
                       return (
-                        <button
+                        <Button
                           key={t.id}
                           type="button"
+                          variant="outline"
                           onClick={() => setTab(t.id)}
-                          style={{
-                            textAlign: "left",
-                            padding: "14px",
-                            borderRadius: "12px",
-                            border: "1px solid rgba(255,255,255,0.1)",
-                            background: "rgba(7,11,18,0.65)",
-                            color: "#F7F5EF",
-                            display: "flex",
-                            alignItems: "center",
-                            gap: "10px",
-                            fontSize: "0.86rem",
-                            fontWeight: 500,
-                          }}
+                          className="h-auto justify-start gap-2.5 px-4 py-3 text-left"
                         >
-                          <span style={{ color: "#5EEAD4" }}><Icon size={16} /></span>
-                          <span>Manage {t.label}</span>
-                        </button>
+                          <Icon className="size-4 text-teal-300" />
+                          <span>{t.label}</span>
+                        </Button>
                       );
                     })}
                   </div>
                 </AdminCard>
-              </div>
-            )}
+              </TabsContent>
 
-            {tab === "enquiries" && (
-              <AdminEnquiriesPanel
-                enquiries={enquiries}
-                onUpdate={handleEnquiryUpdate}
-                onDelete={handleEnquiryDelete}
-              />
-            )}
+              <TabsContent value="enquiries">
+                <AdminEnquiriesPanel
+                  enquiries={enquiries}
+                  onUpdate={handleEnquiryUpdate}
+                  onDelete={handleEnquiryDelete}
+                />
+              </TabsContent>
 
-            {tab === "settings" && <SiteSettingsEditor cms={cms} onChange={updateCms} />}
+              <TabsContent value="settings">
+                <SiteSettingsEditor cms={cms} onChange={updateCms} />
+              </TabsContent>
 
-            {tab === "home" && (
-              <HomePageEditor
-                cms={cms}
-                onChange={updateCms}
-                mediaList={mediaList}
-                onMediaUploaded={(url) => setMediaList((prev) => [url, ...prev])}
-              />
-            )}
+              <TabsContent value="home">
+                <HomePageEditor
+                  cms={cms}
+                  onChange={updateCms}
+                  mediaList={mediaList}
+                  onMediaUploaded={(url) => setMediaList((prev) => [url, ...prev])}
+                />
+              </TabsContent>
 
-            {tab === "destinations" && (
-              <DestinationsEditor
-                cms={cms}
-                onChange={updateCms}
-                mediaList={mediaList}
-                onMediaUploaded={(url) => setMediaList((prev) => [url, ...prev])}
-              />
-            )}
+              <TabsContent value="destinations">
+                <DestinationsEditor
+                  cms={cms}
+                  onChange={updateCms}
+                  mediaList={mediaList}
+                  onMediaUploaded={(url) => setMediaList((prev) => [url, ...prev])}
+                />
+              </TabsContent>
 
-            {tab === "packages" && (
-              <PackagesEditor
-                cms={cms}
-                onChange={updateCms}
-                mediaList={mediaList}
-                onMediaUploaded={(url) => setMediaList((prev) => [url, ...prev])}
-              />
-            )}
+              <TabsContent value="packages">
+                <PackagesEditor
+                  cms={cms}
+                  onChange={updateCms}
+                  mediaList={mediaList}
+                  onMediaUploaded={(url) => setMediaList((prev) => [url, ...prev])}
+                />
+              </TabsContent>
 
-            {tab === "about-contact" && (
-              <AboutContactEditor
-                cms={cms}
-                onChange={updateCms}
-                mediaList={mediaList}
-                onMediaUploaded={(url) => setMediaList((prev) => [url, ...prev])}
-              />
-            )}
+              <TabsContent value="about-contact">
+                <AboutContactEditor
+                  cms={cms}
+                  onChange={updateCms}
+                  mediaList={mediaList}
+                  onMediaUploaded={(url) => setMediaList((prev) => [url, ...prev])}
+                />
+              </TabsContent>
 
-            {tab === "testimonials" && <TestimonialsEditor cms={cms} onChange={updateCms} />}
+              <TabsContent value="testimonials">
+                <TestimonialsEditor cms={cms} onChange={updateCms} />
+              </TabsContent>
 
-            {tab === "media" && (
-              <MediaLibraryPanel
-                mediaList={mediaList}
-                onMediaUploaded={(url) => setMediaList((prev) => [url, ...prev])}
-              />
-            )}
+              <TabsContent value="media">
+                <MediaLibraryPanel
+                  mediaList={mediaList}
+                  onMediaUploaded={(url) => setMediaList((prev) => [url, ...prev])}
+                />
+              </TabsContent>
 
-            {tab === "seo" && (
-              <SeoAndBackupPanel
-                cms={cms}
-                onChange={updateCms}
-                onSaveImmediate={handleSave}
-              />
-            )}
+              <TabsContent value="seo">
+                <SeoAndBackupPanel
+                  cms={cms}
+                  onChange={updateCms}
+                  onSaveImmediate={handleSave}
+                />
+              </TabsContent>
 
-            {tab === "security" && <AdminSecurityPanel currentUsername={username} />}
-          </>
-        )}
+              <TabsContent value="security">
+                <AdminSecurityPanel currentUsername={username} />
+              </TabsContent>
+            </>
+          )}
+        </Tabs>
       </div>
     </div>
   );

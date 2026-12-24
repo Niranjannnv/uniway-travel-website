@@ -257,11 +257,11 @@ export interface SiteCmsData {
   homePage: HomePageContent;
   aboutPage: AboutPageContent;
   contactPage: ContactPageContent;
-  travinno_destinations: DestinationItem[];
-  travinno_packages: PackageItem[];
-  travinno_testimonials: TestimonialItem[];
-  travinno_logos: string[];
-  travinno_seo: SeoEntry[];
+  uniwaytravel_destinations: DestinationItem[];
+  uniwaytravel_packages: PackageItem[];
+  uniwaytravel_testimonials: TestimonialItem[];
+  uniwaytravel_logos: string[];
+  uniwaytravel_seo: SeoEntry[];
 }
 
 export interface CustomerEnquiry {
@@ -683,7 +683,7 @@ export const HOME_DEST_DEFAULTS: Record<string, { headline: string; tags: string
 };
 
 export function normalizeCmsData(raw: Partial<SiteCmsData>): SiteCmsData {
-  const destinations = (raw.travinno_destinations || []).map((d) => {
+  const destinations = (raw.uniwaytravel_destinations || []).map((d) => {
     const homeDef = HOME_DEST_DEFAULTS[d.id];
     return {
       ...d,
@@ -694,12 +694,12 @@ export function normalizeCmsData(raw: Partial<SiteCmsData>): SiteCmsData {
     };
   });
 
-  const packages = (raw.travinno_packages || []).map((p) => ({
+  const packages = (raw.uniwaytravel_packages || []).map((p) => ({
     ...p,
     published: p.published !== false,
   }));
 
-  const testimonials = (raw.travinno_testimonials || []).map((t) => ({
+  const testimonials = (raw.uniwaytravel_testimonials || []).map((t) => ({
     ...t,
     published: t.published !== false,
   }));
@@ -755,10 +755,10 @@ export function normalizeCmsData(raw: Partial<SiteCmsData>): SiteCmsData {
     homePage,
     aboutPage,
     contactPage,
-    travinno_destinations: destinations,
-    travinno_packages: packages,
-    travinno_testimonials: testimonials,
-    travinno_logos: raw.travinno_logos || [],
-    travinno_seo: raw.travinno_seo || [],
+    uniwaytravel_destinations: destinations,
+    uniwaytravel_packages: packages,
+    uniwaytravel_testimonials: testimonials,
+    uniwaytravel_logos: raw.uniwaytravel_logos || [],
+    uniwaytravel_seo: raw.uniwaytravel_seo || [],
   };
 }

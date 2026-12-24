@@ -9,7 +9,7 @@ Official web platform for **Uniway Travel** (Kerala Head Office — custom B2C h
 - **Styling:** Tailwind CSS v4 & custom CSS design system (`General Sans`, `Canela`, `Alex Brush`, `Allura`, `JetBrains Mono`)
 - **Smooth Scrolling:** Lenis
 - **Icons:** Lucide React
-- **Persistence & Auth:** File-backed JSON CMS (`src/data/travinno-data.json`), image uploads (`public/images/uploads/`), and salted `scrypt` + HMAC-SHA256 `HttpOnly` session cookies (`.env.local`)
+- **Persistence & Auth:** File-backed JSON CMS (`src/data/uniwaytravel-data.json`), image uploads (`public/images/uploads/`), and salted `scrypt` + HMAC-SHA256 `HttpOnly` session cookies (`.env.local`)
 
 ---
 
@@ -98,7 +98,7 @@ Health check endpoint: `GET /api/health/`
 │   │   ├── layout.tsx             # Root layout loading live CMS data
 │   │   └── page.tsx               # Home page
 │   ├── components/                # SiteShell, Context provider, Home & Admin UI
-│   ├── data/                      # travinno-data.json (+ gitignored enquiries.json)
+│   ├── data/                      # uniwaytravel-data.json (+ gitignored enquiries.json)
 │   ├── lib/                       # admin-auth.ts, cms.ts, site-schema.ts
 │   └── middleware.ts              # Strict noindex / no-store headers for /admin routes
 ├── .env.example                   # Required server environment variable keys

@@ -7,11 +7,11 @@ import { useSiteContent } from "@/components/SiteContentContext";
 import { HOME_DEST_DEFAULTS } from "@/lib/site-schema";
 
 export function DestinationsShowcaseSection() {
-  const { homePage, travinno_destinations } = useSiteContent();
+  const { homePage, uniwaytravel_destinations } = useSiteContent();
   const { destinationsHeader } = homePage;
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
 
-  const storyDestinations = travinno_destinations.filter(
+  const storyDestinations = uniwaytravel_destinations.filter(
     (d) => d.published !== false && d.showOnHome !== false
   );
 

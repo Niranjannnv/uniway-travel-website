@@ -66,8 +66,9 @@ const reenieBeanie = Reenie_Beanie({
 
 export async function generateMetadata(): Promise<Metadata> {
   const cms = await getCmsData();
-  const homeSeo = cms.travinno_seo.find((s) => s.page === "home");
+  const homeSeo = cms.uniwaytravel_seo.find((s) => s.page === "home");
   return {
+    metadataBase: new URL("https://uniwaytravel.in"),
     title:
       homeSeo?.title ||
       `${cms.siteSettings.brandName} | Curated B2C Holidays & Kerala B2B Partner`,

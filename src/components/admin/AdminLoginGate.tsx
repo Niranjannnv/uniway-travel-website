@@ -3,7 +3,18 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Eye, EyeOff, Lock, ShieldCheck } from "lucide-react";
-import { adminInputStyle } from "@/components/admin/AdminUiPrimitives";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 
 export function AdminLoginGate({
   onAuthenticated,
@@ -31,7 +42,11 @@ export function AdminLoginGate({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ username: username.trim(), password }),
       });
-      const json = (await res.json()) as { ok?: boolean; error?: string; username?: string };
+      const json = (await res.json()) as {
+        ok?: boolean;
+        error?: string;
+        username?: string;
+      };
       if (!res.ok || !json.ok) {
         setError(json.error || "Invalid credentials.");
         return;
@@ -46,162 +61,82 @@ export function AdminLoginGate({
   };
 
   return (
-    <div
-      style={{
-        minHeight: "100dvh",
-        backgroundColor: "#070B12",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        padding: "24px 16px",
-        position: "relative",
-      }}
-    >
+    <div className="relative flex min-h-dvh items-center justify-center bg-background px-4 py-8">
       <div className="editorial-grid-bg" />
-      <div
-        style={{
-          position: "relative",
-          zIndex: 2,
-          width: "100%",
-          maxWidth: "430px",
-          borderRadius: "24px",
-          border: "1px solid rgba(255, 255, 255, 0.16)",
-          background: "linear-gradient(145deg, rgba(16, 26, 42, 0.86), rgba(8, 13, 22, 0.97))",
-          backdropFilter: "blur(24px)",
-          boxShadow: "0 28px 80px rgba(0, 0, 0, 0.72)",
-          padding: "32px 26px",
-        }}
-      >
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "22px" }}>
-          <Link
-            href="/"
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "6px",
-              fontSize: "0.78rem",
-              color: "rgba(247, 245, 239, 0.7)",
-              textDecoration: "none",
-            }}
-          >
-            <ArrowLeft size={14} /> Back to Website
-          </Link>
-          <span
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "6px",
-              fontSize: "0.68rem",
-              fontFamily: "var(--font-mono)",
-              color: "#5EEAD4",
-              textTransform: "uppercase",
-              letterSpacing: "0.1em",
-            }}
-          >
-            <ShieldCheck size={14} /> Scrypt Protected
-          </span>
-        </div>
-
-        <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "18px" }}>
-          <div
-            style={{
-              width: "44px",
-              height: "44px",
-              borderRadius: "12px",
-              background: "linear-gradient(135deg, rgba(94, 234, 212, 0.2), rgba(243, 217, 139, 0.15))",
-              border: "1px solid rgba(94, 234, 212, 0.45)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              color: "#F3D98B",
-            }}
-          >
-            <Lock size={20} />
+      <Card className="relative z-10 w-full max-w-md border-white/15 bg-card/90 shadow-2xl">
+        <CardHeader className="gap-4 pb-2">
+          <div className="flex items-center justify-between gap-2">
+            <Button variant="ghost" size="sm" asChild className="-ml-2 h-8 text-muted-foreground">
+              <Link href="/">
+                <ArrowLeft className="size-3.5" /> Back to Website
+              </Link>
+            </Button>
+            <Badge variant="accent" className="gap-1.5 font-mono text-[11px] uppercase tracking-wider">
+              <ShieldCheck className="size-3.5" /> Scrypt Protected
+            </Badge>
           </div>
-          <div>
-            <h1 style={{ fontFamily: "var(--font-heading)", fontSize: "1.65rem", color: "#FFFFFF", margin: 0 }}>
-              Uniway Admin
-            </h1>
-            <p style={{ fontSize: "0.8rem", color: "rgba(247, 245, 239, 0.65)", margin: 0 }}>
-              Authorized control panel sign-in
-            </p>
-          </div>
-        </div>
 
-        {error && (
-          <div
-            role="alert"
-            style={{
-              marginBottom: "16px",
-              padding: "10px 12px",
-              borderRadius: "10px",
-              background: "rgba(239, 68, 68, 0.14)",
-              border: "1px solid rgba(239, 68, 68, 0.4)",
-              color: "#FCA5A5",
-              fontSize: "0.82rem",
-            }}
-          >
-            {error}
-          </div>
-        )}
-
-        <form onSubmit={handleLogin} style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-          <label style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
-            <span style={{ fontSize: "0.7rem", fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", color: "#5EEAD4" }}>
-              Admin Username
-            </span>
-            <input
-              type="text"
-              autoComplete="username"
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
-              style={adminInputStyle}
-            />
-          </label>
-
-          <label style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
-            <span style={{ fontSize: "0.7rem", fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", color: "#5EEAD4" }}>
-              Admin Password
-            </span>
-            <div style={{ position: "relative" }}>
-              <input
-                type={showPass ? "text" : "password"}
-                autoComplete="current-password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="Enter admin password"
-                style={{ ...adminInputStyle, paddingRight: "42px" }}
-              />
-              <button
-                type="button"
-                aria-label={showPass ? "Hide password" : "Show password"}
-                onClick={() => setShowPass((v) => !v)}
-                style={{
-                  position: "absolute",
-                  right: "8px",
-                  top: "50%",
-                  transform: "translateY(-50%)",
-                  background: "none",
-                  border: "none",
-                  color: "rgba(247, 245, 239, 0.68)",
-                  padding: "4px",
-                }}
-              >
-                {showPass ? <EyeOff size={16} /> : <Eye size={16} />}
-              </button>
+          <div className="flex items-center gap-3.5 pt-1">
+            <div className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-teal-400/40 bg-gradient-to-br from-teal-500/20 to-primary/15 text-primary">
+              <Lock className="size-5" />
             </div>
-          </label>
+            <div>
+              <CardTitle className="text-2xl text-white">Uniway Admin</CardTitle>
+              <CardDescription>Authorized control panel sign-in</CardDescription>
+            </div>
+          </div>
+        </CardHeader>
 
-          <button
-            type="submit"
-            disabled={loading}
-            className="uniway-btn"
-            style={{ width: "100%", justifyContent: "center", padding: "12px 18px", marginTop: "4px" }}
-          >
-            <span>{loading ? "Verifying..." : "Unlock Admin Console"}</span>
-          </button>
-        </form>
-      </div>
+        <CardContent className="pt-2">
+          {error && (
+            <Alert variant="destructive" className="mb-4">
+              <AlertDescription>{error}</AlertDescription>
+            </Alert>
+          )}
+
+          <form onSubmit={handleLogin} className="flex flex-col gap-4">
+            <div className="flex flex-col gap-1.5">
+              <Label htmlFor="admin-user">Admin Username</Label>
+              <Input
+                id="admin-user"
+                type="text"
+                autoComplete="username"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+              />
+            </div>
+
+            <div className="flex flex-col gap-1.5">
+              <Label htmlFor="admin-pass">Admin Password</Label>
+              <div className="relative">
+                <Input
+                  id="admin-pass"
+                  type={showPass ? "text" : "password"}
+                  autoComplete="current-password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Enter admin password"
+                  className="pr-10"
+                />
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon-sm"
+                  aria-label={showPass ? "Hide password" : "Show password"}
+                  onClick={() => setShowPass((v) => !v)}
+                  className="absolute top-1/2 right-1 -translate-y-1/2 text-muted-foreground hover:text-white"
+                >
+                  {showPass ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+                </Button>
+              </div>
+            </div>
+
+            <Button type="submit" size="lg" disabled={loading} className="mt-1 w-full">
+              {loading ? "Verifying..." : "Unlock Admin Console"}
+            </Button>
+          </form>
+        </CardContent>
+      </Card>
     </div>
   );
 }

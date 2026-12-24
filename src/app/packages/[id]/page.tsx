@@ -17,7 +17,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const data = await getCmsData();
-  const pkg = data.travinno_packages.find((p) => p.id === id && p.published !== false);
+  const pkg = data.uniwaytravel_packages.find((p) => p.id === id && p.published !== false);
   if (!pkg) {
     return { title: `Package Not Found | ${data.siteSettings.brandName}` };
   }
@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 export default async function PackageDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const data = await getCmsData();
-  const pkg = data.travinno_packages.find((p) => p.id === id && p.published !== false);
+  const pkg = data.uniwaytravel_packages.find((p) => p.id === id && p.published !== false);
 
   if (!pkg) {
     notFound();

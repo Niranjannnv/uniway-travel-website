@@ -7,7 +7,8 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
     remotePatterns: [
-      { protocol: "https", hostname: "travinno.com" },
+      { protocol: "https", hostname: "uniwaytravel.in" },
+      { protocol: "https", hostname: "www.uniwaytravel.in" },
       { protocol: "https", hostname: "res.cloudinary.com" },
       { protocol: "https", hostname: "images.unsplash.com" },
     ],

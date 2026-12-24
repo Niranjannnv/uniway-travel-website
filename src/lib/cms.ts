@@ -1,11 +1,11 @@
 import fs from "fs/promises";
 import path from "path";
 import crypto from "crypto";
-import seedData from "@/data/travinno-data.json";
+import seedData from "@/data/uniwaytravel-data.json";
 import { CustomerEnquiry, SiteCmsData, normalizeCmsData } from "@/lib/site-schema";
 
-const DATA_PATH = path.join(process.cwd(), "src", "data", "travinno-data.json");
-const BACKUP_PATH = path.join(process.cwd(), "src", "data", "travinno-data.bak.json");
+const DATA_PATH = path.join(process.cwd(), "src", "data", "uniwaytravel-data.json");
+const BACKUP_PATH = path.join(process.cwd(), "src", "data", "uniwaytravel-data.bak.json");
 const ENQUIRIES_PATH = path.join(process.cwd(), "src", "data", "enquiries.json");
 
 let writeChain: Promise<void> = Promise.resolve();
@@ -38,7 +38,7 @@ export async function saveCmsData(nextData: Partial<SiteCmsData>): Promise<SiteC
       // no previous backup required on first write
     }
 
-    const tmpPath = path.join(process.cwd(), "src", "data", `travinno-data.${Date.now()}.tmp.json`);
+    const tmpPath = path.join(process.cwd(), "src", "data", `uniwaytravel-data.${Date.now()}.tmp.json`);
     await fs.writeFile(tmpPath, serialized, "utf8");
     await fs.rename(tmpPath, DATA_PATH);
   });

@@ -5,10 +5,10 @@ export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const data = await getCmsData();
-  const baseUrl = "https://uniwaytravel.com";
+  const baseUrl = "https://uniwaytravel.in";
   const lastModified = new Date();
 
-  const packageEntries: MetadataRoute.Sitemap = data.travinno_packages
+  const packageEntries: MetadataRoute.Sitemap = data.uniwaytravel_packages
     .filter((pkg) => pkg.published !== false)
     .map((pkg) => ({
       url: `${baseUrl}/packages/${pkg.id}/`,

@@ -7,7 +7,7 @@ import { JourneySection } from "@/components/home/JourneyAndNetwork";
 import {
   ContactCtaSection,
   TestimonialsSection,
-  WhyTravinnoSection,
+  WhyUniwayTravelSection,
 } from "@/components/home/TestimonialsWhyCta";
 
 export default function HomePage() {
@@ -19,7 +19,7 @@ export default function HomePage() {
       <ExpertiseSection />
       <JourneySection />
       <TestimonialsSection />
-      <WhyTravinnoSection />
+      <WhyUniwayTravelSection />
       <ContactCtaSection />
     </>
   );

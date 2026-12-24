@@ -174,8 +174,8 @@ const PRIVACY_SECTIONS = [
           Thalavady, Alappuzha, Kerala, India
           <br />
           Email:{" "}
-          <a href="mailto:privacy@uniwaytravel.com" style={{ color: "#D4AF37", textDecoration: "none" }}>
-            privacy@uniwaytravel.com
+          <a href="mailto:privacy@uniwaytravel.in" style={{ color: "#D4AF37", textDecoration: "none" }}>
+            privacy@uniwaytravel.in
           </a>
           <br />
           Phone: +91 97452 52952

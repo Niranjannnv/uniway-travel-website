@@ -3,13 +3,26 @@
 import React, { useState } from "react";
 import { Download, MessageCircle, Search, Trash2 } from "lucide-react";
 import { CustomerEnquiry } from "@/lib/site-schema";
-import { AdminCard, adminInputStyle } from "@/components/admin/AdminUiPrimitives";
+import { AdminCard } from "@/components/admin/AdminUiPrimitives";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
-const STATUS_BADGE: Record<CustomerEnquiry["status"], { label: string; color: string; bg: string }> = {
-  new: { label: "New", color: "#5EEAD4", bg: "rgba(94, 234, 212, 0.16)" },
-  contacted: { label: "Contacted", color: "#F3D98B", bg: "rgba(243, 217, 139, 0.16)" },
-  quoted: { label: "Quoted", color: "#93C5FD", bg: "rgba(147, 197, 253, 0.16)" },
-  archived: { label: "Archived", color: "rgba(247, 245, 239, 0.55)", bg: "rgba(255, 255, 255, 0.08)" },
+const STATUS_META: Record<
+  CustomerEnquiry["status"],
+  { label: string; variant: "accent" | "default" | "secondary" | "outline" }
+> = {
+  new: { label: "New", variant: "accent" },
+  contacted: { label: "Contacted", variant: "default" },
+  quoted: { label: "Quoted", variant: "secondary" },
+  archived: { label: "Archived", variant: "outline" },
 };
 
 export function AdminEnquiriesPanel({
@@ -18,7 +31,10 @@ export function AdminEnquiriesPanel({
   onDelete,
 }: {
   enquiries: CustomerEnquiry[];
-  onUpdate: (id: string, patch: { status?: CustomerEnquiry["status"]; adminNotes?: string }) => Promise<void>;
+  onUpdate: (
+    id: string,
+    patch: { status?: CustomerEnquiry["status"]; adminNotes?: string }
+  ) => Promise<void>;
   onDelete: (id: string) => Promise<void>;
 }) {
   const [filter, setFilter] = useState<"all" | CustomerEnquiry["status"]>("all");
@@ -37,7 +53,18 @@ export function AdminEnquiriesPanel({
   });
 
   const exportCsv = () => {
-    const header = ["ID", "Date", "Source", "Status", "Name", "Email", "Phone", "City/Type", "Message", "Admin Notes"];
+    const header = [
+      "ID",
+      "Date",
+      "Source",
+      "Status",
+      "Name",
+      "Email",
+      "Phone",
+      "City/Type",
+      "Message",
+      "Admin Notes",
+    ];
     const rows = enquiries.map((e) => [
       e.id,
       e.createdAt,
@@ -67,150 +94,127 @@ export function AdminEnquiriesPanel({
       title={`Customer Enquiries (${enquiries.length})`}
       subtitle="Submissions from Contact & Dubai/UAE holiday forms"
       action={
-        <button
+        <Button
           type="button"
+          variant="accent"
+          size="sm"
           onClick={exportCsv}
           disabled={enquiries.length === 0}
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: "6px",
-            padding: "8px 14px",
-            borderRadius: "10px",
-            background: "rgba(94, 234, 212, 0.14)",
-            border: "1px solid rgba(94, 234, 212, 0.35)",
-            color: "#5EEAD4",
-            fontSize: "0.78rem",
-          }}
         >
-          <Download size={14} /> Export CSV
-        </button>
+          <Download className="size-4" /> Export CSV
+        </Button>
       }
     >
-      <div style={{ display: "flex", gap: "10px", flexWrap: "wrap", alignItems: "center" }}>
-        <div style={{ position: "relative", flex: "1 1 220px" }}>
-          <Search size={14} style={{ position: "absolute", left: "12px", top: "50%", transform: "translateY(-50%)", color: "rgba(247,245,239,0.45)" }} />
-          <input
+      <div className="flex flex-wrap items-center gap-2.5">
+        <div className="relative min-w-[220px] flex-1">
+          <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+          <Input
             type="text"
             placeholder="Search name, phone, destination..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            style={{ ...adminInputStyle, paddingLeft: "34px" }}
+            className="pl-9"
           />
         </div>
-        {(["all", "new", "contacted", "quoted", "archived"] as const).map((st) => (
-          <button
-            key={st}
-            type="button"
-            onClick={() => setFilter(st)}
-            style={{
-              padding: "7px 14px",
-              borderRadius: "100px",
-              border: filter === st ? "1px solid #5EEAD4" : "1px solid rgba(255,255,255,0.14)",
-              background: filter === st ? "rgba(94, 234, 212, 0.18)" : "rgba(255,255,255,0.04)",
-              color: "#F7F5EF",
-              fontSize: "0.76rem",
-              textTransform: "capitalize",
-            }}
-          >
-            {st}
-          </button>
-        ))}
+        <div className="flex flex-wrap gap-1.5">
+          {(["all", "new", "contacted", "quoted", "archived"] as const).map((st) => (
+            <Button
+              key={st}
+              type="button"
+              size="sm"
+              variant={filter === st ? "accent" : "outline"}
+              onClick={() => setFilter(st)}
+              className="rounded-full capitalize"
+            >
+              {st}
+            </Button>
+          ))}
+        </div>
       </div>
 
       {filtered.length === 0 ? (
-        <div style={{ padding: "32px 16px", textAlign: "center", color: "rgba(247, 245, 239, 0.58)", fontSize: "0.88rem" }}>
+        <div className="rounded-xl border border-dashed border-white/10 py-10 text-center text-sm text-muted-foreground">
           No enquiries match your current filter.
         </div>
       ) : (
-        <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+        <div className="flex flex-col gap-3">
           {filtered.map((item) => {
-            const st = STATUS_BADGE[item.status] || STATUS_BADGE.new;
+            const st = STATUS_META[item.status] || STATUS_META.new;
             const phoneDigits = item.phoneNumber.replace(/\D/g, "");
             return (
               <div
                 key={item.id}
-                style={{
-                  borderRadius: "14px",
-                  border: "1px solid rgba(255, 255, 255, 0.1)",
-                  backgroundColor: "rgba(7, 11, 18, 0.65)",
-                  padding: "16px",
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "12px",
-                }}
+                className="flex flex-col gap-3 rounded-xl border border-white/10 bg-background/70 p-4"
               >
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "10px" }}>
+                <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
-                      <strong style={{ fontSize: "1rem", color: "#FFFFFF" }}>{item.fullName}</strong>
-                      <span style={{ fontSize: "0.68rem", padding: "3px 9px", borderRadius: "100px", color: st.color, background: st.bg, fontWeight: 600 }}>
-                        {st.label}
-                      </span>
-                      <span style={{ fontSize: "0.68rem", fontFamily: "var(--font-mono)", color: "rgba(247,245,239,0.55)" }}>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <strong className="text-base text-white">{item.fullName}</strong>
+                      <Badge variant={st.variant}>{st.label}</Badge>
+                      <span className="font-mono text-[11px] text-muted-foreground">
                         {item.source.toUpperCase()} • {new Date(item.createdAt).toLocaleString()}
                       </span>
                     </div>
-                    <div style={{ fontSize: "0.82rem", color: "rgba(247, 245, 239, 0.78)", marginTop: "4px" }}>
+                    <div className="mt-1 text-xs text-foreground/80">
                       {item.phoneNumber} • {item.email}
                       {item.cityOrType ? ` • ${item.cityOrType}` : ""}
                     </div>
                   </div>
 
-                  <div style={{ display: "flex", gap: "8px", alignItems: "center", flexWrap: "wrap" }}>
+                  <div className="flex flex-wrap items-center gap-2">
                     {phoneDigits.length >= 7 && (
-                      <a
-                        href={`https://wa.me/${phoneDigits}?text=${encodeURIComponent(`Hello ${item.fullName}, thank you for contacting Uniway Travel! Regarding your enquiry:`)}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        style={{
-                          display: "inline-flex",
-                          alignItems: "center",
-                          gap: "5px",
-                          padding: "6px 11px",
-                          borderRadius: "8px",
-                          background: "rgba(37, 211, 102, 0.16)",
-                          border: "1px solid rgba(37, 211, 102, 0.4)",
-                          color: "#86EFAC",
-                          fontSize: "0.75rem",
-                          textDecoration: "none",
-                        }}
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        asChild
+                        className="border-emerald-400/40 bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25 hover:text-emerald-200"
                       >
-                        <MessageCircle size={13} /> Reply WA
-                      </a>
+                        <a
+                          href={`https://wa.me/${phoneDigits}?text=${encodeURIComponent(
+                            `Hello ${item.fullName}, thank you for contacting Uniway Travel! Regarding your enquiry:`
+                          )}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          <MessageCircle className="size-3.5" /> Reply WA
+                        </a>
+                      </Button>
                     )}
-                    <select
+
+                    <Select
                       value={item.status}
-                      onChange={(e) => onUpdate(item.id, { status: e.target.value as CustomerEnquiry["status"] })}
-                      style={{ ...adminInputStyle, width: "auto", padding: "6px 10px", fontSize: "0.76rem" }}
+                      onValueChange={(val) =>
+                        onUpdate(item.id, { status: val as CustomerEnquiry["status"] })
+                      }
                     >
-                      <option value="new" style={{ background: "#0B121F" }}>New</option>
-                      <option value="contacted" style={{ background: "#0B121F" }}>Contacted</option>
-                      <option value="quoted" style={{ background: "#0B121F" }}>Quoted</option>
-                      <option value="archived" style={{ background: "#0B121F" }}>Archived</option>
-                    </select>
-                    <button
+                      <SelectTrigger className="h-8 w-[125px] text-xs">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="new">New</SelectItem>
+                        <SelectItem value="contacted">Contacted</SelectItem>
+                        <SelectItem value="quoted">Quoted</SelectItem>
+                        <SelectItem value="archived">Archived</SelectItem>
+                      </SelectContent>
+                    </Select>
+
+                    <Button
                       type="button"
+                      variant="destructive"
+                      size="icon-sm"
                       aria-label="Delete enquiry"
                       onClick={() => onDelete(item.id)}
-                      style={{
-                        padding: "7px",
-                        borderRadius: "8px",
-                        background: "rgba(239, 68, 68, 0.14)",
-                        border: "1px solid rgba(239, 68, 68, 0.35)",
-                        color: "#FCA5A5",
-                      }}
                     >
-                      <Trash2 size={14} />
-                    </button>
+                      <Trash2 className="size-3.5" />
+                    </Button>
                   </div>
                 </div>
 
-                <p style={{ margin: 0, fontSize: "0.86rem", lineHeight: 1.55, color: "rgba(247, 245, 239, 0.88)", padding: "10px 12px", borderRadius: "10px", backgroundColor: "rgba(255,255,255,0.03)" }}>
+                <p className="rounded-lg bg-white/[0.03] px-3 py-2.5 text-sm leading-relaxed text-foreground/90">
                   {item.message}
                 </p>
 
-                <input
+                <Input
                   type="text"
                   defaultValue={item.adminNotes}
                   placeholder="Internal staff notes (blur to save)..."
@@ -219,7 +223,7 @@ export function AdminEnquiriesPanel({
                       onUpdate(item.id, { adminNotes: e.target.value });
                     }
                   }}
-                  style={{ ...adminInputStyle, fontSize: "0.78rem", padding: "8px 11px" }}
+                  className="h-8 text-xs"
                 />
               </div>
             );

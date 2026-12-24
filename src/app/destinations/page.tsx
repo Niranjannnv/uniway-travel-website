@@ -206,12 +206,12 @@ function PackageCard({ pkg, whatsappNumber }: { pkg: PackageItem; whatsappNumber
 }
 
 export default function DestinationsPage() {
-  const { travinno_destinations, travinno_packages, siteSettings } = useSiteContent();
+  const { uniwaytravel_destinations, uniwaytravel_packages, siteSettings } = useSiteContent();
   const [regionFilter, setRegionFilter] = useState("All");
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
-  const allDestinations = travinno_destinations.filter((d) => d.published !== false);
-  const allPackages = travinno_packages.filter((p) => p.published !== false);
+  const allDestinations = uniwaytravel_destinations.filter((d) => d.published !== false);
+  const allPackages = uniwaytravel_packages.filter((p) => p.published !== false);
   const waDigits = siteSettings.whatsappNumber.replace(/\D/g, "");
 
   useEffect(() => {

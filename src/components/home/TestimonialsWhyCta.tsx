@@ -6,9 +6,9 @@ import { ArrowRight, Star } from "lucide-react";
 import { useSiteContent } from "@/components/SiteContentContext";
 
 export function TestimonialsSection() {
-  const { homePage, travinno_testimonials } = useSiteContent();
+  const { homePage, uniwaytravel_testimonials } = useSiteContent();
   const { testimonials } = homePage;
-  const publishedTestimonials = travinno_testimonials.filter((t) => t.published !== false);
+  const publishedTestimonials = uniwaytravel_testimonials.filter((t) => t.published !== false);
   const doubled = [...publishedTestimonials, ...publishedTestimonials];
 
   if (publishedTestimonials.length === 0) return null;
@@ -57,7 +57,7 @@ export function TestimonialsSection() {
   );
 }
 
-export function WhyTravinnoSection() {
+export function WhyUniwayTravelSection() {
   const { homePage } = useSiteContent();
   const { whySection } = homePage;
   const c0 = whySection.cards[0] || { title: "10 Curated Destinations", desc: "" };

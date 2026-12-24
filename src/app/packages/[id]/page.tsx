@@ -24,6 +24,9 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   return {
     title: `${pkg.title} | ${data.siteSettings.brandName} Itinerary`,
     description: `${pkg.subtitle} — ${pkg.route}. Customisable dates, days, and live seasonal quotes from ${data.siteSettings.brandName}.`,
+    alternates: {
+      canonical: `https://www.uniwaytravel.in/packages/${pkg.id}/`,
+    },
   };
 }
 
@@ -64,7 +67,7 @@ export default async function PackageDetailPage({ params }: { params: Promise<{ 
 
         <div style={{ position: "relative", zIndex: 2, maxWidth: "1020px", width: "100%", margin: "0 auto" }}>
           <Link
-            href="/destinations/#packages"
+            href="/packages/"
             className="uniway-btn-glass"
             style={{ marginBottom: "24px", padding: "8px 18px 8px 14px" }}
           >

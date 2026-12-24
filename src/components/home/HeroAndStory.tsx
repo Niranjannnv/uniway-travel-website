@@ -668,7 +668,7 @@ export function HeroSection() {
             </span>
           </Link>
 
-          <Link href={hero.secondaryCtaHref || "/destinations/#packages"} className="uniway-btn-glass">
+          <Link href={hero.secondaryCtaHref || "/packages/"} className="uniway-btn-glass">
             <span>{hero.secondaryCtaLabel}</span>
             <span className="uniway-btn-orb">
               <ArrowRight size={15} />

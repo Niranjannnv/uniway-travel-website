@@ -316,6 +316,7 @@ function Header() {
 
   const isCompanyRoute = pathname.startsWith("/about");
   const isDestRoute = pathname.startsWith("/destinations");
+  const isPackagesRoute = pathname.startsWith("/packages");
   const isContactRoute = pathname.startsWith("/contact");
   const isHomeRoute = pathname === "/";
 
@@ -427,43 +428,44 @@ function Header() {
             </nav>
           ) : (
             <nav aria-label="Main Navigation" className="glass-nav-pill">
-              <Link
+              <a
                 href="/"
                 className={`glass-nav-item ${isHomeRoute ? "is-active" : ""}`}
                 style={{
                   fontFamily: "var(--font-sans)",
-                  fontSize: "0.74rem",
+                  fontSize: "0.73rem",
                   fontWeight: 600,
-                  letterSpacing: "1.8px",
+                  letterSpacing: "1.5px",
                   textTransform: "uppercase",
                   color: "#FFFFFF",
                   textDecoration: "none",
                   opacity: isHomeRoute ? 1 : 0.88,
                 }}
               >
-                HOME
-              </Link>
+                Home
+              </a>
 
               <div
                 onMouseEnter={() => setDropdown("company")}
                 onMouseLeave={() => setDropdown(null)}
                 style={{ position: "relative", paddingTop: "6px", paddingBottom: "6px" }}
               >
-                <button
-                  type="button"
-                  onClick={() => setDropdown((d) => (d === "company" ? null : "company"))}
+                <a
+                  href="/about/"
+                  onClick={() => setDropdown(null)}
                   className={`glass-nav-item ${isCompanyRoute || dropdown === "company" ? "is-active" : ""}`}
                   style={{
                     fontFamily: "var(--font-sans)",
-                    fontSize: "0.74rem",
+                    fontSize: "0.73rem",
                     fontWeight: 600,
-                    letterSpacing: "1.8px",
+                    letterSpacing: "1.5px",
                     textTransform: "uppercase",
                     color: "#FFFFFF",
+                    textDecoration: "none",
                     opacity: dropdown === "company" || isCompanyRoute ? 1 : 0.88,
                   }}
                 >
-                  COMPANY
+                  About
                   <span
                     style={{
                       fontSize: "0.55rem",
@@ -473,7 +475,7 @@ function Header() {
                   >
                     ▼
                   </span>
-                </button>
+                </a>
                 {dropdown === "company" && (
                   <div
                     className="glass-dropdown-menu"
@@ -490,7 +492,7 @@ function Header() {
                     }}
                   >
                     {COMPANY_MENU.map((item) => (
-                      <Link
+                      <a
                         key={item.name}
                         href={item.href}
                         onClick={(e) => handleHashLink(e, item.href)}
@@ -509,7 +511,7 @@ function Header() {
                         }}
                       >
                         {item.name}
-                      </Link>
+                      </a>
                     ))}
                   </div>
                 )}
@@ -520,22 +522,22 @@ function Header() {
                 onMouseLeave={() => setDropdown(null)}
                 style={{ position: "relative", paddingTop: "6px", paddingBottom: "6px" }}
               >
-                <Link
+                <a
                   href="/destinations/"
                   onClick={handleAllDestinationsLink}
                   className={`glass-nav-item ${isDestRoute || dropdown === "destinations" ? "is-active" : ""}`}
                   style={{
                     fontFamily: "var(--font-sans)",
-                    fontSize: "0.74rem",
+                    fontSize: "0.73rem",
                     fontWeight: 600,
-                    letterSpacing: "1.8px",
+                    letterSpacing: "1.5px",
                     textTransform: "uppercase",
                     color: "#FFFFFF",
                     textDecoration: "none",
                     opacity: dropdown === "destinations" || isDestRoute ? 1 : 0.88,
                   }}
                 >
-                  DESTINATIONS
+                  Destinations
                   <span
                     style={{
                       fontSize: "0.55rem",
@@ -545,7 +547,7 @@ function Header() {
                   >
                     ▼
                   </span>
-                </Link>
+                </a>
                 {dropdown === "destinations" && (
                   <div
                     className="glass-dropdown-menu"
@@ -561,7 +563,7 @@ function Header() {
                       zIndex: 1000,
                     }}
                   >
-                    <Link
+                    <a
                       href="/destinations/"
                       onClick={handleAllDestinationsLink}
                       className="hover:!text-[#5EEAD4] hover:bg-white/10 hover:!pl-7"
@@ -580,10 +582,10 @@ function Header() {
                         borderLeft: "2px solid transparent",
                       }}
                     >
-                      All Destinations &amp; Packages →
-                    </Link>
+                      All Destinations →
+                    </a>
                     {navDestinations.map((dest) => (
-                      <Link
+                      <a
                         key={dest.id}
                         href={`/destinations/#destination-${dest.id}`}
                         onClick={(e) => handleDestinationLink(e, dest.id)}
@@ -602,28 +604,45 @@ function Header() {
                         }}
                       >
                         {dest.label}
-                      </Link>
+                      </a>
                     ))}
                   </div>
                 )}
               </div>
 
-              <Link
+              <a
+                href="/packages/"
+                className={`glass-nav-item ${isPackagesRoute ? "is-active" : ""}`}
+                style={{
+                  fontFamily: "var(--font-sans)",
+                  fontSize: "0.73rem",
+                  fontWeight: 600,
+                  letterSpacing: "1.5px",
+                  textTransform: "uppercase",
+                  color: "#FFFFFF",
+                  textDecoration: "none",
+                  opacity: isPackagesRoute ? 1 : 0.88,
+                }}
+              >
+                Holiday Packages
+              </a>
+
+              <a
                 href="/contact/"
                 className={`glass-nav-item ${isContactRoute ? "is-active" : ""}`}
                 style={{
                   fontFamily: "var(--font-sans)",
-                  fontSize: "0.74rem",
+                  fontSize: "0.73rem",
                   fontWeight: 600,
-                  letterSpacing: "1.8px",
+                  letterSpacing: "1.5px",
                   textTransform: "uppercase",
                   color: "#FFFFFF",
                   textDecoration: "none",
                   opacity: isContactRoute ? 1 : 0.88,
                 }}
               >
-                CONTACT
-              </Link>
+                Contact
+              </a>
             </nav>
           )}
         </div>
@@ -735,7 +754,7 @@ function Header() {
                   </div>
                 ) : (
                   <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-                    <Link
+                    <a
                       href="/"
                       onClick={() => setMobileOpen(false)}
                       className={`mobile-drawer-item ${isHomeRoute ? "is-active" : ""}`}
@@ -745,45 +764,19 @@ function Header() {
                         <span>Home</span>
                       </span>
                       {isHomeRoute && <span style={{ width: "6px", height: "6px", borderRadius: "50%", backgroundColor: "#5EEAD4" }} />}
-                    </Link>
+                    </a>
 
-                    <div>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setMobileCompanyOpen((v) => !v);
-                          setMobileDestOpen(false);
-                        }}
-                        className={`mobile-drawer-item ${isCompanyRoute ? "is-active" : ""}`}
-                      >
-                        <span style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-                          <Users size={17} style={{ color: isCompanyRoute ? "#5EEAD4" : "rgba(247,245,239,0.72)" }} />
-                          <span>Company</span>
-                        </span>
-                        <span style={{ fontSize: "0.7rem", color: "#5EEAD4" }}>{mobileCompanyOpen ? "▲" : "▼"}</span>
-                      </button>
-                      {mobileCompanyOpen && (
-                        <div className="mobile-drawer-submenu" style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
-                          {COMPANY_MENU.map((c) => (
-                            <Link
-                              key={c.name}
-                              href={c.href}
-                              onClick={(e) => handleHashLink(e, c.href)}
-                              style={{
-                                padding: "8px 10px",
-                                borderRadius: "10px",
-                                color: pathname === c.href ? "#5EEAD4" : "rgba(247,245,239,0.82)",
-                                fontSize: "0.86rem",
-                                textDecoration: "none",
-                                backgroundColor: pathname === c.href ? "rgba(94, 234, 212, 0.1)" : "transparent",
-                              }}
-                            >
-                              {c.name}
-                            </Link>
-                          ))}
-                        </div>
-                      )}
-                    </div>
+                    <a
+                      href="/about/"
+                      onClick={() => setMobileOpen(false)}
+                      className={`mobile-drawer-item ${isCompanyRoute ? "is-active" : ""}`}
+                    >
+                      <span style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+                        <Users size={17} style={{ color: isCompanyRoute ? "#5EEAD4" : "rgba(247,245,239,0.72)" }} />
+                        <span>About</span>
+                      </span>
+                      {isCompanyRoute && <span style={{ width: "6px", height: "6px", borderRadius: "50%", backgroundColor: "#5EEAD4" }} />}
+                    </a>
 
                     <div>
                       <button
@@ -802,7 +795,7 @@ function Header() {
                       </button>
                       {mobileDestOpen && (
                         <div className="mobile-drawer-submenu">
-                          <Link
+                          <a
                             href="/destinations/"
                             onClick={handleAllDestinationsLink}
                             style={{
@@ -816,11 +809,11 @@ function Header() {
                               marginBottom: "8px",
                             }}
                           >
-                            All Destinations &amp; Packages →
-                          </Link>
+                            All Destinations →
+                          </a>
                           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "6px 10px" }}>
                             {navDestinations.map((dest) => (
-                              <Link
+                              <a
                                 key={dest.id}
                                 href={`/destinations/#destination-${dest.id}`}
                                 onClick={(e) => handleDestinationLink(e, dest.id)}
@@ -832,14 +825,26 @@ function Header() {
                                 }}
                               >
                                 {dest.label}
-                              </Link>
+                              </a>
                             ))}
                           </div>
                         </div>
                       )}
                     </div>
 
-                    <Link
+                    <a
+                      href="/packages/"
+                      onClick={() => setMobileOpen(false)}
+                      className={`mobile-drawer-item ${isPackagesRoute ? "is-active" : ""}`}
+                    >
+                      <span style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+                        <Briefcase size={17} style={{ color: isPackagesRoute ? "#5EEAD4" : "rgba(247,245,239,0.72)" }} />
+                        <span>Holiday Packages</span>
+                      </span>
+                      {isPackagesRoute && <span style={{ width: "6px", height: "6px", borderRadius: "50%", backgroundColor: "#5EEAD4" }} />}
+                    </a>
+
+                    <a
                       href="/contact/"
                       onClick={() => setMobileOpen(false)}
                       className={`mobile-drawer-item ${isContactRoute ? "is-active" : ""}`}
@@ -849,7 +854,7 @@ function Header() {
                         <span>Contact</span>
                       </span>
                       {isContactRoute && <span style={{ width: "6px", height: "6px", borderRadius: "50%", backgroundColor: "#5EEAD4" }} />}
-                    </Link>
+                    </a>
                   </div>
                 )}
               </div>
@@ -1237,15 +1242,15 @@ function Footer({ onOpenCookies }: { onOpenCookies: () => void }) {
             </h3>
             <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: "10px" }}>
               {[
-                { name: "About Us", href: "/about/" },
-                { name: "Tour Packages", href: "/destinations/#packages" },
+                { name: "Home", href: "/" },
+                { name: "About", href: "/about/" },
+                { name: "Destinations", href: "/destinations/" },
+                { name: "Holiday Packages", href: "/packages/" },
+                { name: "Contact", href: "/contact/" },
                 { name: "Our Expertise", href: "/#services" },
-                { name: "Our Journey", href: "/#journey" },
-                { name: "Why Uniway", href: "/#why" },
-                { name: "Get in Touch", href: "/contact/" },
               ].map((item) => (
                 <li key={item.name}>
-                  <Link
+                  <a
                     href={item.href}
                     onClick={(e) => handleHashNav(e, item.href)}
                     className="hover:!text-[#F3D98B] hover:translate-x-1"
@@ -1258,7 +1263,7 @@ function Footer({ onOpenCookies }: { onOpenCookies: () => void }) {
                     }}
                   >
                     {item.name}
-                  </Link>
+                  </a>
                 </li>
               ))}
             </ul>

@@ -318,8 +318,8 @@ export const DEFAULT_HOME_PAGE: HomePageContent = {
     badge: "UNIWAY TRAVEL • SIGNATURE HOLIDAYS & CURATED ESCAPES",
     primaryCtaLabel: "Explore Destinations",
     primaryCtaHref: "/destinations/",
-    secondaryCtaLabel: "View Tour Packages",
-    secondaryCtaHref: "/destinations/#packages",
+    secondaryCtaLabel: "View Holiday Packages",
+    secondaryCtaHref: "/packages/",
     fallbackPoster: "/images/destinations/maldives.jpg",
     desktopVideos: [
       { id: "uniway", src: "/videos/hero-uniway.mp4", type: "video/mp4", poster: "/images/destinations/maldives.jpg" },
@@ -355,7 +355,7 @@ export const DEFAULT_HOME_PAGE: HomePageContent = {
     subtitle:
       "Direct B2C holidays & ready-to-book tour packages across Thailand, Kerala & Kanyakumari, Dubai & UAE, Vietnam, Maldives, Bali, Malaysia, Singapore, Nepal, and Sri Lanka.",
     ctaLabel: "View All Tour Packages",
-    ctaHref: "/destinations/#packages",
+    ctaHref: "/packages/",
   },
   expertise: {
     badge: "Our Expertise",

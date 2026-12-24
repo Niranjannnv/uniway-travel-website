@@ -189,7 +189,6 @@ export default function PrivacyPolicyPage() {
   const [activeId, setActiveId] = useState("overview");
 
   useEffect(() => {
-    document.title = "Privacy Policy | Uniway Travel";
     window.scrollTo(0, 0);
   }, []);
 

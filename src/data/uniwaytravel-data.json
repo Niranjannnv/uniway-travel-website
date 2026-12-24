@@ -56,8 +56,8 @@
       "badge": "UNIWAY TRAVEL • SIGNATURE HOLIDAYS & CURATED ESCAPES",
       "primaryCtaLabel": "Explore Destinations",
       "primaryCtaHref": "/destinations/",
-      "secondaryCtaLabel": "View Tour Packages",
-      "secondaryCtaHref": "/destinations/#packages",
+      "secondaryCtaLabel": "View Holiday Packages",
+      "secondaryCtaHref": "/packages/",
       "fallbackPoster": "/images/destinations/maldives.jpg",
       "desktopVideos": [
         {
@@ -137,7 +137,7 @@
       "titleScript": "Horizon",
       "subtitle": "Direct B2C holidays & ready-to-book tour packages across Thailand, Kerala & Kanyakumari, Dubai & UAE, Vietnam, Maldives, Bali, Malaysia, Singapore, Nepal, and Sri Lanka.",
       "ctaLabel": "View All Tour Packages",
-      "ctaHref": "/destinations/#packages"
+      "ctaHref": "/packages/"
     },
     "expertise": {
       "badge": "Our Expertise",
@@ -1301,34 +1301,42 @@
   "uniwaytravel_seo": [
     {
       "page": "home",
-      "title": "Uniway Travel | Customised Holidays Across India & International Destinations",
-      "description": "Uniway Travel crafts bespoke B2C holiday experiences and flexible group tours across all tourist destinations in India, Thailand, Dubai & UAE, Vietnam, Maldives, Indonesia, Malaysia, Singapore, Nepal, and Sri Lanka.",
-      "url": "https://uniwaytravel.in/",
-      "canonical": "https://uniwaytravel.in/",
+      "title": "Uniway Travel | Customised Holidays Across India, Dubai, Thailand & More",
+      "description": "Uniway Travel plans customised holidays and group tours across India, Dubai, Thailand and Vietnam. Get a free quote today.",
+      "url": "https://www.uniwaytravel.in/",
+      "canonical": "https://www.uniwaytravel.in/",
       "indexable": true
     },
     {
       "page": "about",
-      "title": "About Uniway Travel | B2C Holidays & Kerala B2B Hub",
-      "description": "Learn about Uniway Travel, our history from Kerala to pan-India and international destinations, and our commitment to seamless travel experiences.",
-      "url": "https://uniwaytravel.in/about/",
-      "canonical": "https://uniwaytravel.in/about/",
+      "title": "About Uniway Travel | Bespoke Holidays Worldwide & Kerala Travel Hub",
+      "description": "Discover Uniway Travel's 20+ year journey crafting customised holidays across India and international destinations from our Kerala office.",
+      "url": "https://www.uniwaytravel.in/about/",
+      "canonical": "https://www.uniwaytravel.in/about/",
       "indexable": true
     },
     {
       "page": "destinations",
-      "title": "Destinations & Custom Tour Packages | Uniway Travel",
-      "description": "Explore Uniway Travel destinations and flexible customisable tour itineraries across all India tourist spots, Bangkok, Pattaya & Phuket, Dubai, Maldives, Bali, Vietnam, Singapore & more.",
-      "url": "https://uniwaytravel.in/destinations/",
-      "canonical": "https://uniwaytravel.in/destinations/",
+      "title": "Destinations We Serve | India, Dubai, Thailand, Vietnam & More | Uniway Travel",
+      "description": "Explore customisable holidays across all tourist destinations in India alongside Thailand, Dubai & UAE, Vietnam, Maldives, Bali, Malaysia, Singapore, Nepal and Sri Lanka.",
+      "url": "https://www.uniwaytravel.in/destinations/",
+      "canonical": "https://www.uniwaytravel.in/destinations/",
+      "indexable": true
+    },
+    {
+      "page": "packages",
+      "title": "Holiday Packages & Custom Tour Itineraries | Uniway Travel",
+      "description": "Browse flexible sample holiday packages across India, Thailand, Dubai, Maldives, and Bali. Customise dates, hotels, and days with live quotes from Uniway Travel.",
+      "url": "https://www.uniwaytravel.in/packages/",
+      "canonical": "https://www.uniwaytravel.in/packages/",
       "indexable": true
     },
     {
       "page": "contact",
-      "title": "Contact Uniway Travel | +91 97452 52952",
-      "description": "Contact Uniway Travel in Kerala at +91 97452 52952 for custom holiday packages and live seasonal rates.",
-      "url": "https://uniwaytravel.in/contact/",
-      "canonical": "https://uniwaytravel.in/contact/",
+      "title": "Contact Uniway Travel | Free Holiday Quotes | +91 97452 52952",
+      "description": "Call or WhatsApp Uniway Travel in Kerala on +91 97452 52952 or send an online enquiry for customised India and international holiday packages.",
+      "url": "https://www.uniwaytravel.in/contact/",
+      "canonical": "https://www.uniwaytravel.in/contact/",
       "indexable": true
     }
   ]

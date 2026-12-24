@@ -20,10 +20,6 @@ export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
-  useEffect(() => {
-    document.title = `Contact ${siteSettings.brandName} | ${siteSettings.phoneDisplay}`;
-  }, [siteSettings.brandName, siteSettings.phoneDisplay]);
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const errs: Record<string, string> = {};

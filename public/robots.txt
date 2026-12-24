@@ -1,6 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /admin
-Disallow: /api/
 
-Sitemap: https://uniwaytravel.in/sitemap.xml
+Sitemap: https://www.uniwaytravel.in/sitemap.xml

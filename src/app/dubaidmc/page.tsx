@@ -318,10 +318,6 @@ export default function DubaiDmcPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   useEffect(() => {
-    document.title = "Dubai & UAE Holidays | Uniway Travel B2C & Kerala Hub";
-  }, []);
-
-  useEffect(() => {
     const onDocClick = (e: MouseEvent) => {
       if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
         setCountryDropdownOpen(false);

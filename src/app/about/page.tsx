@@ -289,10 +289,6 @@ export default function AboutPage() {
   const runwayRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
-    document.title = "About Uniway Travel | B2C Holidays & Kerala B2B Hub";
-  }, []);
-
-  useEffect(() => {
     let rafId = 0;
     const onScroll = () => {
       cancelAnimationFrame(rafId);

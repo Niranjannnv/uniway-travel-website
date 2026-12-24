@@ -161,7 +161,6 @@ export default function TermsOfServicePage() {
   const [activeId, setActiveId] = useState("acceptance");
 
   useEffect(() => {
-    document.title = "Terms of Service | Uniway Travel";
     window.scrollTo(0, 0);
   }, []);
 

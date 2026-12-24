@@ -68,13 +68,13 @@ export async function generateMetadata(): Promise<Metadata> {
   const cms = await getCmsData();
   const homeSeo = cms.uniwaytravel_seo.find((s) => s.page === "home");
   return {
-    metadataBase: new URL("https://uniwaytravel.in"),
+    metadataBase: new URL("https://www.uniwaytravel.in"),
     title:
       homeSeo?.title ||
-      `${cms.siteSettings.brandName} | Curated B2C Holidays & Kerala B2B Partner`,
+      "Uniway Travel | Customised Holidays Across India, Dubai, Thailand & More",
     description:
       homeSeo?.description ||
-      "Uniway Travel crafts bespoke B2C holiday experiences and flexible group tours across India and international destinations.",
+      "Uniway Travel plans customised holidays and group tours across India, Dubai, Thailand and Vietnam. Get a free quote today.",
     robots: homeSeo && homeSeo.indexable === false ? { index: false, follow: false } : undefined,
   };
 }

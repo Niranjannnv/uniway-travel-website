@@ -83,7 +83,7 @@ export function DestinationsShowcaseSection() {
           <p style={{ maxWidth: "680px", color: "rgba(247, 245, 239, 0.72)", fontSize: "0.96rem", lineHeight: 1.65, marginTop: "14px", marginBottom: "24px" }}>
             {destinationsHeader.subtitle}
           </p>
-          <Link href={destinationsHeader.ctaHref || "/destinations/#packages"} className="uniway-btn">
+          <Link href={destinationsHeader.ctaHref || "/packages/"} className="uniway-btn">
             <span>{destinationsHeader.ctaLabel}</span>
             <span className="uniway-btn-orb">
               <ArrowRight size={15} />

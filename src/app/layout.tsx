@@ -1,13 +1,5 @@
 import type { Metadata } from "next";
-import {
-  Inter,
-  Caveat,
-  JetBrains_Mono,
-  Allura,
-  Alex_Brush,
-  Playfair_Display,
-  Reenie_Beanie,
-} from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { SiteShell } from "@/components/SiteShell";
 import { SiteContentProvider } from "@/components/SiteContentContext";
@@ -15,51 +7,59 @@ import { getCmsData } from "@/lib/cms";
 
 export const dynamic = "force-dynamic";
 
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+const inter = localFont({
+  src: "./fonts/inter-latin-var.woff2",
+  weight: "300 700",
+  style: "normal",
   variable: "--font-inter",
   display: "swap",
 });
 
-const caveat = Caveat({
-  subsets: ["latin"],
-  weight: ["400", "600", "700"],
+const caveat = localFont({
+  src: "./fonts/caveat-latin-var.woff2",
+  weight: "400 700",
+  style: "normal",
   variable: "--font-caveat",
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+const jetbrainsMono = localFont({
+  src: "./fonts/jetbrains-mono-latin-var.woff2",
+  weight: "400 700",
+  style: "normal",
   variable: "--font-jetbrains-mono",
   display: "swap",
 });
 
-const allura = Allura({
-  subsets: ["latin"],
-  weight: ["400"],
+const allura = localFont({
+  src: "./fonts/allura-latin-400.woff2",
+  weight: "400",
+  style: "normal",
   variable: "--font-allura",
   display: "swap",
 });
 
-const alexBrush = Alex_Brush({
-  subsets: ["latin"],
-  weight: ["400"],
+const alexBrush = localFont({
+  src: "./fonts/alex-brush-latin-400.woff2",
+  weight: "400",
+  style: "normal",
   variable: "--font-alex-brush",
   display: "swap",
 });
 
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  style: ["normal", "italic"],
+const playfair = localFont({
+  src: [
+    { path: "./fonts/playfair-latin-normal-var.woff2", weight: "400 800", style: "normal" },
+    { path: "./fonts/playfair-latin-italic-var.woff2", weight: "400 800", style: "italic" },
+  ],
   variable: "--font-playfair",
   display: "swap",
 });
 
-const reenieBeanie = Reenie_Beanie({
-  subsets: ["latin"],
-  weight: ["400"],
+const reenieBeanie = localFont({
+  src: "./fonts/reenie-beanie-latin-400.woff2",
+  weight: "400",
+  style: "normal",
   variable: "--font-reenie-beanie",
   display: "swap",
 });

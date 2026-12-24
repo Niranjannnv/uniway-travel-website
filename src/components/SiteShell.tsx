@@ -281,6 +281,17 @@ function Header() {
     }
   };
 
+  const handleAllDestinationsLink = (e: React.MouseEvent) => {
+    setMobileOpen(false);
+    setDropdown(null);
+    if (pathname.startsWith("/destinations") && window.location.hash) {
+      e.preventDefault();
+      window.history.pushState(null, "", "/destinations/");
+      window.dispatchEvent(new Event("hashchange"));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
   const isCompanyRoute = pathname.startsWith("/about");
   const isDestRoute = pathname.startsWith("/destinations");
   const isContactRoute = pathname.startsWith("/contact");
@@ -489,7 +500,7 @@ function Header() {
               >
                 <Link
                   href="/destinations/"
-                  onClick={() => setDropdown(null)}
+                  onClick={handleAllDestinationsLink}
                   className={`glass-nav-item ${isDestRoute || dropdown === "destinations" ? "is-active" : ""}`}
                   style={{
                     fontFamily: "var(--font-sans)",
@@ -528,6 +539,27 @@ function Header() {
                       zIndex: 1000,
                     }}
                   >
+                    <Link
+                      href="/destinations/"
+                      onClick={handleAllDestinationsLink}
+                      className="hover:!text-[#5EEAD4] hover:bg-white/10 hover:!pl-7"
+                      style={{
+                        padding: "9px 22px 10px",
+                        marginBottom: "4px",
+                        borderBottom: "1px solid rgba(255,255,255,0.1)",
+                        fontFamily: "var(--font-sans)",
+                        fontSize: "0.72rem",
+                        fontWeight: 600,
+                        letterSpacing: "1.4px",
+                        textTransform: "uppercase",
+                        color: "#5EEAD4",
+                        textDecoration: "none",
+                        transition: "all 0.2s ease",
+                        borderLeft: "2px solid transparent",
+                      }}
+                    >
+                      All Destinations &amp; Packages →
+                    </Link>
                     {navDestinations.map((dest) => (
                       <Link
                         key={dest.id}
@@ -750,7 +782,7 @@ function Header() {
                         <div className="mobile-drawer-submenu">
                           <Link
                             href="/destinations/"
-                            onClick={() => setMobileOpen(false)}
+                            onClick={handleAllDestinationsLink}
                             style={{
                               display: "block",
                               color: "#5EEAD4",

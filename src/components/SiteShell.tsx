@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Lenis from "lenis";
@@ -19,6 +19,7 @@ import {
   X,
 } from "lucide-react";
 import { useSiteContent } from "@/components/SiteContentContext";
+import { PreloaderContext, type PreloaderPhase } from "@/components/PreloaderContext";
 
 const COMPANY_MENU = [
   { name: "About Us", href: "/about/" },
@@ -113,22 +114,43 @@ function BrandLogoBadge({ size = "md", className = "" }: { size?: "sm" | "md" | 
       <img
         src="/images/uniway-logo.png"
         alt="Uniway Travel"
+        loading="eager"
+        decoding="sync"
+        fetchPriority="high"
         style={{ height: dims.h, width: "auto", objectFit: "contain", display: "block" }}
       />
     </span>
   );
 }
 
-function BrandLoader({ onComplete }: { onComplete: () => void }) {
-  const { siteSettings } = useSiteContent();
-  useEffect(() => {
-    const t = setTimeout(onComplete, 480);
-    return () => clearTimeout(t);
-  }, [onComplete]);
+const PRELOADER_MAX_WAIT_MS = 5000;
+const PRELOADER_EXIT_FADE_MS = 420;
 
+function waitForImageReady(img: HTMLImageElement): Promise<void> {
+  if (img.complete) return Promise.resolve();
+  return new Promise((resolve) => {
+    const settle = () => {
+      img.removeEventListener("load", settle);
+      img.removeEventListener("error", settle);
+      resolve();
+    };
+    img.addEventListener("load", settle, { once: true });
+    img.addEventListener("error", settle, { once: true });
+  });
+}
+
+function BrandLoader({
+  phase,
+  tagline,
+}: {
+  phase: PreloaderPhase;
+  tagline: string;
+}) {
+  const isExiting = phase === "exiting";
   return (
     <div
       id="fullscreen-brand-loader"
+      data-phase={phase}
       style={{
         position: "fixed",
         inset: 0,
@@ -140,24 +162,24 @@ function BrandLoader({ onComplete }: { onComplete: () => void }) {
         flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
+        opacity: isExiting ? 0 : 1,
+        pointerEvents: isExiting ? "none" : "auto",
+        transition: `opacity ${PRELOADER_EXIT_FADE_MS}ms ease-out`,
       }}
     >
       <style>{`
-        @keyframes loaderOverlayExit {
-          0%, 40% { opacity: 1; }
-          99% { opacity: 0; }
-          100% { opacity: 0; visibility: hidden; pointer-events: none; }
-        }
-        #fullscreen-brand-loader {
-          animation: loaderOverlayExit 0.48s ease-out forwards;
-        }
-        @keyframes loaderBarFill {
+        @keyframes loaderBarPending {
           from { transform: scaleX(0); }
-          to { transform: scaleX(1); }
+          to { transform: scaleX(0.86); }
         }
         .loader-bar-anim {
           transform-origin: left center;
-          animation: loaderBarFill 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+          animation: loaderBarPending 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .loader-bar-anim.is-complete {
+          animation: none;
+          transform: scaleX(1);
+          transition: transform 0.24s ease-out;
         }
       `}</style>
       <BrandLogoBadge size="lg" />
@@ -174,7 +196,7 @@ function BrandLoader({ onComplete }: { onComplete: () => void }) {
           marginBottom: "22px",
         }}
       >
-        {siteSettings.brandTagline}
+        {tagline}
       </div>
       <div
         style={{
@@ -187,7 +209,7 @@ function BrandLoader({ onComplete }: { onComplete: () => void }) {
         }}
       >
         <div
-          className="loader-bar-anim"
+          className={`loader-bar-anim ${isExiting ? "is-complete" : ""}`}
           style={{
             width: "100%",
             height: "100%",
@@ -1344,9 +1366,30 @@ function Footer({ onOpenCookies }: { onOpenCookies: () => void }) {
 export function SiteShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const isAdminRoute = pathname.startsWith("/admin");
+  const isHomeRoute = pathname === "/";
   const { siteSettings } = useSiteContent();
-  const [showLoader, setShowLoader] = useState(false);
+  const shouldRenderPreloader =
+    !isAdminRoute && !siteSettings.maintenanceMode && Boolean(siteSettings.showLoader);
+  const [loaderPhase, setLoaderPhase] = useState<PreloaderPhase>(
+    shouldRenderPreloader ? "loading" : "done"
+  );
+  const [heroMediaReady, setHeroMediaReady] = useState<boolean>(!isHomeRoute);
   const [cookieModalOpen, setCookieModalOpen] = useState(false);
+
+  const reportHeroMediaReady = useCallback(() => {
+    setHeroMediaReady(true);
+  }, []);
+
+  const preloaderFinished = loaderPhase === "done";
+
+  const preloaderContextValue = useMemo(
+    () => ({
+      preloaderPhase: loaderPhase,
+      preloaderFinished,
+      reportHeroMediaReady,
+    }),
+    [loaderPhase, preloaderFinished, reportHeroMediaReady]
+  );
 
   // Initialize Lenis smooth scrolling across Desktop (wheel) and Mobile (syncTouch)
   useEffect(() => {
@@ -1383,26 +1426,68 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
     }
   }, [pathname]);
 
+  // 5-second hard maximum cap so slow networks or blocked autoplay never trap visitors
   useEffect(() => {
-    if (isAdminRoute || !siteSettings.showLoader) {
-      setShowLoader(false);
+    if (loaderPhase !== "loading") return;
+    const maxTimer = window.setTimeout(() => {
+      setLoaderPhase((prev) => (prev === "loading" ? "exiting" : prev));
+    }, PRELOADER_MAX_WAIT_MS);
+    return () => window.clearTimeout(maxTimer);
+  }, [loaderPhase]);
+
+  // Fade-out timer: once preloader begins exiting, wait for opacity fade, then reveal hero/navbar animations
+  useEffect(() => {
+    if (loaderPhase !== "exiting") return;
+    const doneTimer = window.setTimeout(() => {
+      setLoaderPhase("done");
+    }, PRELOADER_EXIT_FADE_MS);
+    return () => window.clearTimeout(doneTimer);
+  }, [loaderPhase]);
+
+  // First-screen readiness gate: fonts + above-the-fold images (+ primary hero video on Home)
+  useEffect(() => {
+    if (loaderPhase !== "loading") return;
+    if (isAdminRoute || !siteSettings.showLoader || siteSettings.maintenanceMode) {
+      setLoaderPhase("done");
       return;
     }
-    try {
-      if (!sessionStorage.getItem("uniway_session_loaded")) {
-        setShowLoader(true);
-      }
-    } catch {
-      setShowLoader(false);
+    if (isHomeRoute && !heroMediaReady) {
+      return;
     }
 
+    let cancelled = false;
+
+    const fontsReadyPromise =
+      typeof document !== "undefined" && document.fonts?.ready
+        ? document.fonts.ready.catch(() => undefined)
+        : Promise.resolve();
+
+    const firstScreenImgs = Array.from(
+      document.querySelectorAll<HTMLImageElement>(
+        "#fullscreen-brand-loader img, header.header-container img, main section:first-of-type img"
+      )
+    );
+
+    Promise.all([fontsReadyPromise, ...firstScreenImgs.map(waitForImageReady)]).then(() => {
+      if (!cancelled) {
+        setLoaderPhase((prev) => (prev === "loading" ? "exiting" : prev));
+      }
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [loaderPhase, heroMediaReady, isAdminRoute, isHomeRoute, siteSettings.showLoader, siteSettings.maintenanceMode]);
+
+  useEffect(() => {
+    if (isAdminRoute) return;
     const onMouseMove = (e: MouseEvent) => {
       document.documentElement.style.setProperty("--mouse-x", `${e.clientX}px`);
       document.documentElement.style.setProperty("--mouse-y", `${e.clientY}px`);
     };
     window.addEventListener("mousemove", onMouseMove, { passive: true });
     return () => window.removeEventListener("mousemove", onMouseMove);
-  }, []);
+  }, [isAdminRoute]);
 
   // Universal scroll-reveal + staggered text animation across EVERY page and dynamic sub-views
   useEffect(() => {
@@ -1483,15 +1568,6 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
     };
   }, [pathname]);
 
-  const handleLoaderDone = useCallback(() => {
-    setShowLoader(false);
-    try {
-      sessionStorage.setItem("uniway_session_loaded", "1");
-    } catch {
-      // ignore storage errors
-    }
-  }, []);
-
   if (isAdminRoute) {
     return (
       <div style={{ width: "100%", minHeight: "100dvh", backgroundColor: "#070B12", colorScheme: "dark", color: "#F7F5EF" }}>
@@ -1535,8 +1611,14 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div style={{ width: "100%", minHeight: "100dvh", backgroundColor: "#070B12", colorScheme: "dark", overflowX: "clip", position: "relative" }}>
-      {showLoader && siteSettings.showLoader && <BrandLoader onComplete={handleLoaderDone} />}
+    <PreloaderContext.Provider value={preloaderContextValue}>
+      <div
+        data-preloader-state={preloaderFinished ? "ready" : "pending"}
+        style={{ width: "100%", minHeight: "100dvh", backgroundColor: "#070B12", colorScheme: "dark", overflowX: "clip", position: "relative" }}
+      >
+        {loaderPhase !== "done" && siteSettings.showLoader && (
+          <BrandLoader phase={loaderPhase} tagline={siteSettings.brandTagline} />
+        )}
       {siteSettings.announcementBar?.enabled && (
         <div
           style={{
@@ -1635,6 +1717,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
           </div>
         </div>
       )}
-    </div>
+      </div>
+    </PreloaderContext.Provider>
   );
 }

@@ -229,6 +229,34 @@ html.lenis body {
   }
 }
 
+@keyframes headerEntrance {
+  from {
+    opacity: 0;
+    translate: 0 -10px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+[data-preloader-state="pending"] .header-container,
+[data-preloader-state="pending"] .hero-stagger-1,
+[data-preloader-state="pending"] .hero-stagger-2,
+[data-preloader-state="pending"] .hero-stagger-3,
+[data-preloader-state="pending"] .hero-scroll-indicator {
+  opacity: 0;
+  animation: none !important;
+}
+
+[data-preloader-state="pending"] .uniway-page-transition {
+  animation: none !important;
+}
+
+[data-preloader-state="ready"] .header-container {
+  animation: headerEntrance 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
 .hero-stagger-1 {
   animation: heroTextRise 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
 }
@@ -1409,10 +1437,12 @@ button {
   .partners-marquee-track,
   .testimonials-marquee-track,
   .footer-compass-spin,
+  .header-container,
   .hero-stagger-1,
   .hero-stagger-2,
   .hero-stagger-3 {
     animation: none !important;
+    opacity: 1 !important;
   }
   .uniway-text-reveal,
   .reveal-section {

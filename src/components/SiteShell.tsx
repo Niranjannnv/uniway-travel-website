@@ -1293,7 +1293,10 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
   const isHomeRoute = pathname === "/";
   const { siteSettings, homePage } = useSiteContent();
   const shouldRenderPreloader =
-    !isAdminRoute && !siteSettings.maintenanceMode && Boolean(siteSettings.showLoader);
+    isHomeRoute &&
+    !isAdminRoute &&
+    !siteSettings.maintenanceMode &&
+    Boolean(siteSettings.showLoader);
   const [loaderPhase, setLoaderPhase] = useState<PreloaderPhase>(
     shouldRenderPreloader ? "loading" : "done"
   );
@@ -1331,6 +1334,26 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
     mq.addEventListener("change", sync);
     return () => mq.removeEventListener("change", sync);
   }, []);
+
+  // Skip loader & welcome if already seen in this session or if not on homepage
+  useEffect(() => {
+    if (!shouldRenderPreloader) {
+      setLoaderPhase("done");
+      setWelcomeMounted(false);
+      return;
+    }
+    try {
+      if (
+        document.documentElement.getAttribute("data-skip-intro") === "1" ||
+        sessionStorage.getItem("uniway_intro_seen") === "1"
+      ) {
+        setLoaderPhase("done");
+        setWelcomeMounted(false);
+      }
+    } catch {
+      // Ignore storage access errors in restricted browsing modes
+    }
+  }, [shouldRenderPreloader]);
 
   // Lock scrolling while loader or welcome screen is active, then restore
   useEffect(() => {
@@ -1437,6 +1460,11 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
   }, [isHomeRoute, reducedMotion]);
 
   const handleLoaderDone = useCallback(() => {
+    try {
+      sessionStorage.setItem("uniway_intro_seen", "1");
+    } catch {
+      // Ignore storage errors
+    }
     if (isHomeRoute && !reducedMotion) {
       setWelcomeMounted(true);
       setWelcomeManaged(true);
@@ -1447,6 +1475,11 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
   }, [isHomeRoute, reducedMotion]);
 
   const handleWelcomeComplete = useCallback(() => {
+    try {
+      sessionStorage.setItem("uniway_intro_seen", "1");
+    } catch {
+      // Ignore storage errors
+    }
     setWelcomeMounted(false);
     setLoaderPhase("done");
   }, []);

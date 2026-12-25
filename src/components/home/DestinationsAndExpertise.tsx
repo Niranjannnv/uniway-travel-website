@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useSiteContent } from "@/components/SiteContentContext";
 import { HOME_DEST_DEFAULTS } from "@/lib/site-schema";
 
@@ -10,6 +10,8 @@ export function DestinationsShowcaseSection() {
   const { homePage, uniwaytravel_destinations } = useSiteContent();
   const { destinationsHeader } = homePage;
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const stackRef = useRef<HTMLDivElement | null>(null);
+  const [mobileDestIdx, setMobileDestIdx] = useState(0);
 
   const storyDestinations = uniwaytravel_destinations.filter(
     (d) => d.published !== false && d.showOnHome !== false
@@ -18,8 +20,17 @@ export function DestinationsShowcaseSection() {
   useEffect(() => {
     let rafId = 0;
     const updateStackTransforms = () => {
-      const isMobile = window.innerWidth <= 960;
+      const isHorizontalMobile = window.innerWidth <= 767;
+      const isMobileStack = window.innerWidth <= 960;
       const cards = cardRefs.current;
+      if (isHorizontalMobile) {
+        cards.forEach((card) => {
+          if (!card) return;
+          card.style.transform = "";
+          card.style.filter = "";
+        });
+        return;
+      }
       cards.forEach((card, idx) => {
         if (!card) return;
         const nextCard = cards[idx + 1];
@@ -33,9 +44,9 @@ export function DestinationsShowcaseSection() {
         const gapToOverlap = nextRect.top - rect.top;
         const maxRange = Math.max(240, rect.height);
         const progress = Math.max(0, Math.min(1, 1 - gapToOverlap / maxRange));
-        const scale = 1 - progress * (isMobile ? 0.032 : 0.045);
+        const scale = 1 - progress * (isMobileStack ? 0.032 : 0.045);
         card.style.transform = `translate3d(0, 0, 0) scale(${scale.toFixed(4)})`;
-        if (!isMobile) {
+        if (!isMobileStack) {
           const brightness = 1 - progress * 0.18;
           card.style.filter = `brightness(${brightness.toFixed(3)})`;
         } else {
@@ -50,12 +61,43 @@ export function DestinationsShowcaseSection() {
     };
 
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
     updateStackTransforms();
     return () => {
       cancelAnimationFrame(rafId);
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
     };
   }, [storyDestinations.length]);
+
+  const handleMobileDeckScroll = () => {
+    const container = stackRef.current;
+    if (!container || window.innerWidth > 767) return;
+    const center = container.scrollLeft + container.clientWidth / 2;
+    let closest = 0;
+    let minDiff = Infinity;
+    cardRefs.current.forEach((card, idx) => {
+      if (!card) return;
+      const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+      const diff = Math.abs(cardCenter - center);
+      if (diff < minDiff) {
+        minDiff = diff;
+        closest = idx;
+      }
+    });
+    setMobileDestIdx(closest);
+  };
+
+  const scrollMobileTo = (nextIdx: number) => {
+    const clamped = Math.max(0, Math.min(storyDestinations.length - 1, nextIdx));
+    const card = cardRefs.current[clamped];
+    const container = stackRef.current;
+    if (card && container) {
+      const targetLeft = card.offsetLeft - (container.clientWidth - card.offsetWidth) / 2;
+      container.scrollTo({ left: targetLeft, behavior: "smooth" });
+      setMobileDestIdx(clamped);
+    }
+  };
 
   return (
     <section
@@ -65,6 +107,7 @@ export function DestinationsShowcaseSection() {
         position: "relative",
         backgroundColor: "#070B12",
         padding: "var(--section-gap) 24px 0",
+        overflowX: "clip",
         zIndex: 5,
       }}
     >
@@ -91,7 +134,11 @@ export function DestinationsShowcaseSection() {
           </Link>
         </div>
 
-        <div className="destinations-stack-wrapper">
+        <div
+          ref={stackRef}
+          onScroll={handleMobileDeckScroll}
+          className="destinations-stack-wrapper"
+        >
           {storyDestinations.map((dest, idx) => {
             const fallback = HOME_DEST_DEFAULTS[dest.id];
             const headline = dest.headline || fallback?.headline || dest.tagline;
@@ -199,19 +246,74 @@ export function DestinationsShowcaseSection() {
                     alt={dest.name}
                     style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
                   />
-                  <div
-                    aria-hidden="true"
-                    style={{
-                      position: "absolute",
-                      inset: 0,
-                      background: "linear-gradient(to right, rgba(7, 11, 18, 0.45), transparent 35%)",
-                    }}
-                  />
+                  <div aria-hidden="true" className="destinations-story-scrim" />
                 </div>
               </div>
             );
           })}
         </div>
+
+        {/* Mobile Horizontal Deck Progress & Controls */}
+        {storyDestinations.length > 1 && (
+          <div className="destinations-mobile-controls">
+            <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+              <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.72rem", letterSpacing: "0.14em", color: "#F3D98B", fontWeight: 600 }}>
+                {String(mobileDestIdx + 1).padStart(2, "0")} / {String(storyDestinations.length).padStart(2, "0")}
+              </span>
+              <div style={{ width: "84px", height: "2px", background: "rgba(255, 255, 255, 0.12)", borderRadius: "100px", overflow: "hidden" }}>
+                <div
+                  style={{
+                    width: `${((mobileDestIdx + 1) / storyDestinations.length) * 100}%`,
+                    height: "100%",
+                    background: "linear-gradient(90deg, #14B8A6, #E6C26D)",
+                    transition: "width 0.3s ease",
+                  }}
+                />
+              </div>
+            </div>
+
+            <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+              <button
+                type="button"
+                aria-label="Previous destination"
+                disabled={mobileDestIdx === 0}
+                onClick={() => scrollMobileTo(mobileDestIdx - 1)}
+                style={{
+                  width: "36px",
+                  height: "36px",
+                  borderRadius: "50%",
+                  border: "1px solid rgba(255, 255, 255, 0.18)",
+                  background: "rgba(255, 255, 255, 0.04)",
+                  color: mobileDestIdx === 0 ? "rgba(255, 255, 255, 0.25)" : "#F7F5EF",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                <ArrowLeft size={15} />
+              </button>
+              <button
+                type="button"
+                aria-label="Next destination"
+                disabled={mobileDestIdx === storyDestinations.length - 1}
+                onClick={() => scrollMobileTo(mobileDestIdx + 1)}
+                style={{
+                  width: "36px",
+                  height: "36px",
+                  borderRadius: "50%",
+                  border: "1px solid rgba(230, 194, 109, 0.45)",
+                  background: "rgba(230, 194, 109, 0.1)",
+                  color: mobileDestIdx === storyDestinations.length - 1 ? "rgba(255, 255, 255, 0.25)" : "#F3D98B",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                <ArrowRight size={15} />
+              </button>
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );

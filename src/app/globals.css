@@ -946,60 +946,7 @@ button {
   .expertise-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
 }
 @media (max-width: 767px) {
-  .expertise-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    position: relative;
-    padding-left: 26px;
-  }
-  .expertise-grid::before {
-    content: "";
-    position: absolute;
-    left: 7px;
-    top: 26px;
-    bottom: 26px;
-    width: 1px;
-    background: linear-gradient(
-      to bottom,
-      rgba(230, 194, 109, 0.55),
-      rgba(45, 212, 191, 0.42),
-      rgba(255, 255, 255, 0.08)
-    );
-  }
-  .expertise-card {
-    background: transparent !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-    border: none !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-    padding: 20px 4px !important;
-    overflow: visible !important;
-    transform: none !important;
-  }
-  .expertise-card:last-child {
-    border-bottom: none !important;
-  }
-  .expertise-card:hover {
-    background: transparent !important;
-    border-color: rgba(255, 255, 255, 0.08) !important;
-    transform: none !important;
-    box-shadow: none !important;
-  }
-  .expertise-card .card-hud-header {
-    margin-bottom: 6px;
-  }
-  .expertise-card .radar-pulse-dot {
-    position: absolute;
-    left: -22px;
-    top: 24px;
-    width: 7px;
-    height: 7px;
-    background-color: #2dd4bf;
-    box-shadow: 0 0 10px rgba(45, 212, 191, 0.75);
-  }
+  .expertise-grid { grid-template-columns: 1fr; gap: 16px; }
 }
 
 /* Partners Marquee */
@@ -1160,23 +1107,7 @@ button {
   .testimonial-card { width: 320px; padding: 24px; }
 }
 @media (max-width: 767px) {
-  .testimonial-card {
-    width: 280px;
-    padding: 6px 18px !important;
-    gap: 12px;
-    background: transparent !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-    border: none !important;
-    border-left: 1px solid rgba(230, 194, 109, 0.42) !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-  }
-  .testimonial-card:hover {
-    transform: none !important;
-    background: transparent !important;
-    box-shadow: none !important;
-  }
+  .testimonial-card { width: 280px; padding: 20px; border-radius: 16px; gap: 14px; }
 }
 
 /* Why Uniway Bento Grid */
@@ -1272,22 +1203,14 @@ button {
   line-height: 1.5;
 }
 
-.why-mobile-stage {
-  display: none;
-}
-
 @media (max-width: 1023px) {
   .why-section { padding: 70px 32px 40px; }
   .why-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
 }
 @media (max-width: 767px) {
-  .why-section { padding: 50px 20px 34px; }
-  .why-grid { display: none !important; }
-  .why-mobile-stage {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-  }
+  .why-section { padding: 50px 20px 30px; }
+  .why-grid { grid-template-columns: 1fr; gap: 20px; }
+  .why-card { height: auto; min-height: 250px; }
 }
 
 /* Journey Section Symmetric 3x2 Grid */
@@ -1298,25 +1221,15 @@ button {
   margin-bottom: 32px;
 }
 
-.journey-mobile-stage {
-  display: none;
-}
-
 @media (max-width: 1023px) {
   .journey-bento-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 767px) {
-  .journey-bento-grid,
-  .journey-desktop-bar {
-    display: none !important;
-  }
-  .journey-mobile-stage {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
+@media (max-width: 640px) {
+  .journey-bento-grid {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -1357,17 +1270,7 @@ button {
     0 34px 80px rgba(0, 0, 0, 0.8);
 }
 
-.destinations-mobile-controls {
-  display: none;
-}
-
-.destinations-story-scrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to right, rgba(7, 11, 18, 0.45), transparent 35%);
-}
-
-@media (max-width: 960px) and (min-width: 768px) {
+@media (max-width: 960px) {
   .destinations-stack-wrapper {
     gap: 28px;
     padding-bottom: 24px;
@@ -1416,88 +1319,6 @@ button {
     padding: 4px 10px !important;
     font-size: 0.67rem !important;
     line-height: 1.25 !important;
-  }
-}
-
-@media (max-width: 767px) {
-  .destinations-stack-wrapper {
-    display: flex;
-    flex-direction: row;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    gap: 14px;
-    padding: 4px 24px 12px;
-    margin: 0 -24px;
-  }
-  .destinations-stack-wrapper::-webkit-scrollbar {
-    display: none;
-  }
-  .destinations-story-card {
-    position: relative !important;
-    top: auto !important;
-    flex: 0 0 84vw;
-    max-width: 350px;
-    height: 470px !important;
-    display: block !important;
-    border-radius: 26px;
-    scroll-snap-align: center;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55);
-  }
-  .destinations-story-media {
-    position: absolute !important;
-    inset: 0 !important;
-    width: 100% !important;
-    height: 100% !important;
-    z-index: 0;
-  }
-  .destinations-story-scrim {
-    background: linear-gradient(
-      to top,
-      rgba(7, 11, 18, 0.96) 0%,
-      rgba(7, 11, 18, 0.78) 44%,
-      rgba(7, 11, 18, 0.18) 78%,
-      rgba(7, 11, 18, 0.12) 100%
-    ) !important;
-  }
-  .destinations-story-body {
-    position: relative;
-    z-index: 2;
-    height: 100%;
-    padding: 20px !important;
-    justify-content: flex-end !important;
-    gap: 10px !important;
-  }
-  .destinations-story-country {
-    font-size: 1.9rem !important;
-  }
-  .destinations-story-headline {
-    font-size: 1.2rem !important;
-    margin-bottom: 6px !important;
-  }
-  .destinations-story-desc {
-    font-size: 0.82rem !important;
-    line-height: 1.48 !important;
-    margin-bottom: 10px !important;
-    -webkit-line-clamp: 2 !important;
-  }
-  .destinations-story-tags {
-    gap: 6px !important;
-    margin-bottom: 4px;
-  }
-  .destinations-story-tags span {
-    padding: 4px 10px !important;
-    font-size: 0.68rem !important;
-    backdrop-filter: blur(8px);
-  }
-  .destinations-mobile-controls {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-top: 10px;
-    padding: 0 2px;
   }
 }
 

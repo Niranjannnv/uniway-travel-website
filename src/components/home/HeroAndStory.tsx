@@ -5,7 +5,6 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { useSiteContent } from "@/components/SiteContentContext";
 import { usePreloader } from "@/components/PreloaderContext";
-import { HeroBlueprintBackground } from "@/components/home/HeroBlueprintBackground";
 
 const DESKTOP_HERO_VIDEOS = [
   {
@@ -390,16 +389,165 @@ export function HeroSection() {
   const { homePage } = useSiteContent();
   const { hero } = homePage;
   const { preloaderFinished, reportHeroMediaReady } = usePreloader();
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [deviceTier, setDeviceTier] = useState<"mobile" | "desktop" | null>(null);
+  const [heroInView, setHeroInView] = useState(true);
+  const [firstClipCanPlay, setFirstClipCanPlay] = useState(false);
+  const heroSectionRef = useRef<HTMLElement | null>(null);
+  const posterImgRef = useRef<HTMLImageElement | null>(null);
+  const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
+
+  const heroVideos =
+    deviceTier === "mobile"
+      ? hero.mobileVideos
+      : deviceTier === "desktop"
+      ? hero.desktopVideos
+      : [];
+
+  const activePosterSrc =
+    heroVideos[activeIdx]?.poster ||
+    heroVideos[0]?.poster ||
+    hero.fallbackPoster ||
+    "/images/destinations/maldives.jpg";
 
   useEffect(() => {
-    const rafId = requestAnimationFrame(() => {
-      reportHeroMediaReady();
+    const mq = window.matchMedia("(max-width: 767px)");
+    const syncTier = () => setDeviceTier(mq.matches ? "mobile" : "desktop");
+    syncTier();
+    mq.addEventListener("change", syncTier);
+    return () => mq.removeEventListener("change", syncTier);
+  }, []);
+
+  useEffect(() => {
+    const el = heroSectionRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => setHeroInView(entry.isIntersecting),
+      { threshold: 0.05 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  // Wait only for first-screen hero poster/images + primary hero video ("canplaythrough" or cached readyState)
+  useEffect(() => {
+    if (!deviceTier) return;
+    let cancelled = false;
+    const cleanups: Array<() => void> = [];
+
+    const waitImgEl = (img: HTMLImageElement | null) => {
+      if (!img) return Promise.resolve();
+      if (img.complete) return Promise.resolve();
+      return new Promise<void>((resolve) => {
+        const finish = () => {
+          img.removeEventListener("load", finish);
+          img.removeEventListener("error", finish);
+          resolve();
+        };
+        img.addEventListener("load", finish, { once: true });
+        img.addEventListener("error", finish, { once: true });
+        cleanups.push(() => {
+          img.removeEventListener("load", finish);
+          img.removeEventListener("error", finish);
+        });
+      });
+    };
+
+    const waitPosterUrl = (url?: string) => {
+      if (!url) return Promise.resolve();
+      if (posterImgRef.current?.getAttribute("src") === url) {
+        return waitImgEl(posterImgRef.current);
+      }
+      const probe = new Image();
+      probe.src = url;
+      return waitImgEl(probe);
+    };
+
+    const primaryVid = videoRefs.current[0];
+    const primaryClip = heroVideos[0];
+
+    const waitPrimaryVideo = () => {
+      if (!primaryVid || !primaryClip?.src) {
+        return Promise.resolve();
+      }
+      if (primaryVid.readyState >= 2) {
+        setFirstClipCanPlay(true);
+      }
+      if (
+        primaryVid.readyState >= 4 ||
+        primaryVid.networkState === HTMLMediaElement.NETWORK_NO_SOURCE
+      ) {
+        setFirstClipCanPlay(true);
+        return Promise.resolve();
+      }
+      return new Promise<void>((resolve) => {
+        const onCanPlay = () => {
+          if (!cancelled) setFirstClipCanPlay(true);
+        };
+        const onReady = () => {
+          if (!cancelled && primaryVid.readyState >= 2) {
+            setFirstClipCanPlay(true);
+          }
+          cleanup();
+          resolve();
+        };
+        const onError = () => {
+          cleanup();
+          resolve();
+        };
+        const cleanup = () => {
+          primaryVid.removeEventListener("canplay", onCanPlay);
+          primaryVid.removeEventListener("canplaythrough", onReady);
+          primaryVid.removeEventListener("error", onError);
+        };
+        primaryVid.addEventListener("canplay", onCanPlay, { once: true });
+        primaryVid.addEventListener("canplaythrough", onReady, { once: true });
+        primaryVid.addEventListener("error", onError, { once: true });
+        cleanups.push(cleanup);
+      });
+    };
+
+    Promise.all([
+      waitImgEl(posterImgRef.current),
+      waitPosterUrl(primaryClip?.poster),
+      waitPrimaryVideo(),
+    ]).then(() => {
+      if (!cancelled) {
+        reportHeroMediaReady();
+      }
     });
-    return () => cancelAnimationFrame(rafId);
-  }, [reportHeroMediaReady]);
+
+    return () => {
+      cancelled = true;
+      cleanups.forEach((fn) => fn());
+    };
+  }, [deviceTier, heroVideos, reportHeroMediaReady]);
+
+  useEffect(() => {
+    if (!heroVideos.length || !heroInView || !preloaderFinished) return;
+    const timer = setInterval(() => {
+      setActiveIdx((prev) => (prev + 1) % heroVideos.length);
+    }, 7000);
+    return () => clearInterval(timer);
+  }, [heroVideos.length, heroInView, preloaderFinished]);
+
+  useEffect(() => {
+    videoRefs.current.forEach((vid, idx) => {
+      if (!vid) return;
+      if (heroInView && idx === activeIdx) {
+        if (vid.readyState >= 1 && Math.abs(vid.currentTime) > 0.2) {
+          vid.currentTime = 0;
+        }
+        vid.play().catch(() => {});
+      } else {
+        vid.pause();
+      }
+    });
+  }, [activeIdx, deviceTier, heroInView]);
 
   return (
     <section
+      ref={heroSectionRef}
       id="top"
       style={{
         position: "relative",
@@ -411,11 +559,57 @@ export function HeroSection() {
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        backgroundColor: "#0a0a0a",
+        backgroundColor: "#070B12",
       }}
     >
-      {/* Architectural Blueprint Line-Art Hero Background */}
-      <HeroBlueprintBackground ready={preloaderFinished} />
+      {/* Always-visible hero poster placeholder underneath while video buffers or on slow networks */}
+      <img
+        ref={posterImgRef}
+        src={activePosterSrc}
+        alt="Uniway Travel Luxury Coastal Horizon"
+        loading="eager"
+        decoding="sync"
+        fetchPriority="high"
+        style={{
+          position: "absolute",
+          inset: 0,
+          width: "100%",
+          height: "100%",
+          objectFit: "cover",
+          zIndex: 0,
+          pointerEvents: "none",
+        }}
+      />
+
+      {/* Combined 3-Video Seamless Hero Reel (Dedicated Mobile MP4s on <= 767px, Desktop Reel on > 767px) */}
+      {heroVideos.map((clip, idx) => (
+        <video
+          key={`${deviceTier}-${clip.id}`}
+          ref={(el) => {
+            videoRefs.current[idx] = el;
+          }}
+          autoPlay={idx === activeIdx}
+          loop
+          muted
+          playsInline
+          preload={idx === activeIdx ? "auto" : firstClipCanPlay ? "metadata" : "none"}
+          poster={clip.poster}
+          onCanPlay={idx === 0 ? () => setFirstClipCanPlay(true) : undefined}
+          style={{
+            position: "absolute",
+            inset: 0,
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            zIndex: 1,
+            opacity: idx === activeIdx && (idx !== 0 || firstClipCanPlay) ? 1 : 0,
+            transition: "opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1)",
+            pointerEvents: "none",
+          }}
+        >
+          <source src={clip.src} type={clip.type} />
+        </video>
+      ))}
 
       {/* Hero Center Typography & New Architectural Buttons */}
       <div style={{ position: "relative", zIndex: 3, textAlign: "center", padding: "0 20px", maxWidth: "960px", width: "100%" }}>

@@ -249,6 +249,13 @@ html.lenis body {
   animation: none !important;
 }
 
+[data-welcome-active="true"] .header-container,
+[data-welcome-active="true"] .hero-stagger-1,
+[data-welcome-active="true"] .hero-stagger-2,
+[data-welcome-active="true"] .hero-stagger-3 {
+  animation: none !important;
+}
+
 [data-preloader-state="pending"] .uniway-page-transition {
   animation: none !important;
 }

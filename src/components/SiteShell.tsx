@@ -20,6 +20,11 @@ import {
 } from "lucide-react";
 import { useSiteContent } from "@/components/SiteContentContext";
 import { PreloaderContext, type PreloaderPhase } from "@/components/PreloaderContext";
+import {
+  GlowBarLoader,
+  WelcomeOverlay,
+  runPageEntranceAnimations,
+} from "@/components/IntroLoaderAndWelcome";
 
 const COMPANY_MENU = [
   { name: "About Us", href: "/about/" },
@@ -123,9 +128,6 @@ function BrandLogoBadge({ size = "md", className = "" }: { size?: "sm" | "md" | 
   );
 }
 
-const PRELOADER_MAX_WAIT_MS = 5000;
-const PRELOADER_EXIT_FADE_MS = 420;
-
 function waitForImageReady(img: HTMLImageElement): Promise<void> {
   if (img.complete) return Promise.resolve();
   return new Promise((resolve) => {
@@ -137,89 +139,6 @@ function waitForImageReady(img: HTMLImageElement): Promise<void> {
     img.addEventListener("load", settle, { once: true });
     img.addEventListener("error", settle, { once: true });
   });
-}
-
-function BrandLoader({
-  phase,
-  tagline,
-}: {
-  phase: PreloaderPhase;
-  tagline: string;
-}) {
-  const isExiting = phase === "exiting";
-  return (
-    <div
-      id="fullscreen-brand-loader"
-      data-phase={phase}
-      style={{
-        position: "fixed",
-        inset: 0,
-        width: "100%",
-        height: "100dvh",
-        backgroundColor: "#070B12",
-        zIndex: 999999,
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-        opacity: isExiting ? 0 : 1,
-        pointerEvents: isExiting ? "none" : "auto",
-        transition: `opacity ${PRELOADER_EXIT_FADE_MS}ms ease-out`,
-      }}
-    >
-      <style>{`
-        @keyframes loaderBarPending {
-          from { transform: scaleX(0); }
-          to { transform: scaleX(0.86); }
-        }
-        .loader-bar-anim {
-          transform-origin: left center;
-          animation: loaderBarPending 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-        .loader-bar-anim.is-complete {
-          animation: none;
-          transform: scaleX(1);
-          transition: transform 0.24s ease-out;
-        }
-      `}</style>
-      <BrandLogoBadge size="lg" />
-      <div
-        style={{
-          fontFamily: "var(--font-sans)",
-          fontWeight: 500,
-          fontSize: "10px",
-          letterSpacing: "0.22em",
-          color: "rgba(230, 194, 109, 0.72)",
-          textTransform: "uppercase",
-          textAlign: "center",
-          marginTop: "22px",
-          marginBottom: "22px",
-        }}
-      >
-        {tagline}
-      </div>
-      <div
-        style={{
-          width: "80%",
-          maxWidth: "240px",
-          height: "2px",
-          backgroundColor: "rgba(255, 255, 255, 0.08)",
-          borderRadius: "100px",
-          overflow: "hidden",
-        }}
-      >
-        <div
-          className={`loader-bar-anim ${isExiting ? "is-complete" : ""}`}
-          style={{
-            width: "100%",
-            height: "100%",
-            background: "linear-gradient(90deg, #14B8A6, #E6C26D)",
-            borderRadius: "100px",
-          }}
-        />
-      </div>
-    </div>
-  );
 }
 
 function Header() {
@@ -1372,13 +1291,17 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const isAdminRoute = pathname.startsWith("/admin");
   const isHomeRoute = pathname === "/";
-  const { siteSettings } = useSiteContent();
+  const { siteSettings, homePage } = useSiteContent();
   const shouldRenderPreloader =
     !isAdminRoute && !siteSettings.maintenanceMode && Boolean(siteSettings.showLoader);
   const [loaderPhase, setLoaderPhase] = useState<PreloaderPhase>(
     shouldRenderPreloader ? "loading" : "done"
   );
   const [heroMediaReady, setHeroMediaReady] = useState<boolean>(!isHomeRoute);
+  const [pageReady, setPageReady] = useState<boolean>(false);
+  const [reducedMotion, setReducedMotion] = useState<boolean>(false);
+  const [welcomeMounted, setWelcomeMounted] = useState<boolean>(false);
+  const [welcomeManaged, setWelcomeManaged] = useState<boolean>(false);
   const [cookieModalOpen, setCookieModalOpen] = useState(false);
 
   const reportHeroMediaReady = useCallback(() => {
@@ -1396,6 +1319,35 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
     [loaderPhase, preloaderFinished, reportHeroMediaReady]
   );
 
+  const welcomeBannerSrc =
+    homePage.hero.fallbackPoster ||
+    homePage.hero.desktopVideos[0]?.poster ||
+    "/images/destinations/maldives.jpg";
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setReducedMotion(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
+  // Lock scrolling while loader or welcome screen is active, then restore
+  useEffect(() => {
+    if (isAdminRoute || loaderPhase === "done") return;
+    const html = document.documentElement;
+    const prevOverflow = html.style.overflow;
+    html.style.overflow = "hidden";
+    const lenis = (window as unknown as { __uniwayLenis?: Lenis }).__uniwayLenis;
+    lenis?.stop();
+
+    return () => {
+      html.style.overflow = prevOverflow;
+      const activeLenis = (window as unknown as { __uniwayLenis?: Lenis }).__uniwayLenis;
+      activeLenis?.start();
+    };
+  }, [isAdminRoute, loaderPhase]);
+
   // Initialize Lenis smooth scrolling across Desktop (wheel) and Mobile (syncTouch)
   useEffect(() => {
     if (isAdminRoute) return;
@@ -1409,6 +1361,9 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       overscroll: false,
     });
     (window as unknown as { __uniwayLenis?: Lenis }).__uniwayLenis = lenis;
+    if (loaderPhase !== "done") {
+      lenis.stop();
+    }
 
     let rafId = 0;
     const raf = (time: number) => {
@@ -1431,24 +1386,6 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
     }
   }, [pathname]);
 
-  // 5-second hard maximum cap so slow networks or blocked autoplay never trap visitors
-  useEffect(() => {
-    if (loaderPhase !== "loading") return;
-    const maxTimer = window.setTimeout(() => {
-      setLoaderPhase((prev) => (prev === "loading" ? "exiting" : prev));
-    }, PRELOADER_MAX_WAIT_MS);
-    return () => window.clearTimeout(maxTimer);
-  }, [loaderPhase]);
-
-  // Fade-out timer: once preloader begins exiting, wait for opacity fade, then reveal hero/navbar animations
-  useEffect(() => {
-    if (loaderPhase !== "exiting") return;
-    const doneTimer = window.setTimeout(() => {
-      setLoaderPhase("done");
-    }, PRELOADER_EXIT_FADE_MS);
-    return () => window.clearTimeout(doneTimer);
-  }, [loaderPhase]);
-
   // First-screen readiness gate: fonts + above-the-fold images (+ primary hero video on Home)
   useEffect(() => {
     if (loaderPhase !== "loading") return;
@@ -1469,13 +1406,21 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
 
     const firstScreenImgs = Array.from(
       document.querySelectorAll<HTMLImageElement>(
-        "#fullscreen-brand-loader img, header.header-container img, main section:first-of-type img"
+        "#barloader img, header.header-container img, main section:first-of-type img"
       )
     );
 
-    Promise.all([fontsReadyPromise, ...firstScreenImgs.map(waitForImageReady)]).then(() => {
+    const welcomeBgProbe = isHomeRoute
+      ? (() => {
+          const probe = new Image();
+          probe.src = "/images/destinations_hero.jpg";
+          return waitForImageReady(probe);
+        })()
+      : Promise.resolve();
+
+    Promise.all([fontsReadyPromise, welcomeBgProbe, ...firstScreenImgs.map(waitForImageReady)]).then(() => {
       if (!cancelled) {
-        setLoaderPhase((prev) => (prev === "loading" ? "exiting" : prev));
+        setPageReady(true);
       }
     });
 
@@ -1483,6 +1428,36 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       cancelled = true;
     };
   }, [loaderPhase, heroMediaReady, isAdminRoute, isHomeRoute, siteSettings.showLoader, siteSettings.maintenanceMode]);
+
+  const handleLoaderBeforeExit = useCallback(() => {
+    if (isHomeRoute && !reducedMotion) {
+      setWelcomeMounted(true);
+    }
+    setLoaderPhase((prev) => (prev === "loading" ? "exiting" : prev));
+  }, [isHomeRoute, reducedMotion]);
+
+  const handleLoaderDone = useCallback(() => {
+    if (isHomeRoute && !reducedMotion) {
+      setWelcomeMounted(true);
+      setWelcomeManaged(true);
+      setLoaderPhase("welcome");
+    } else {
+      setLoaderPhase("done");
+    }
+  }, [isHomeRoute, reducedMotion]);
+
+  const handleWelcomeComplete = useCallback(() => {
+    setWelcomeMounted(false);
+    setLoaderPhase("done");
+  }, []);
+
+  // Orchestrate "MY PAGE COMES IN" once WELCOME starts, cleaning up after 3500ms
+  useEffect(() => {
+    if (loaderPhase !== "welcome" || !isHomeRoute || reducedMotion) return;
+    return runPageEntranceAnimations(() => {
+      setWelcomeManaged(false);
+    });
+  }, [loaderPhase, isHomeRoute, reducedMotion]);
 
   useEffect(() => {
     if (isAdminRoute) return;
@@ -1618,11 +1593,26 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
   return (
     <PreloaderContext.Provider value={preloaderContextValue}>
       <div
-        data-preloader-state={preloaderFinished ? "ready" : "pending"}
+        data-preloader-state={
+          loaderPhase === "loading" || loaderPhase === "exiting" ? "pending" : "ready"
+        }
+        data-welcome-active={welcomeManaged ? "true" : undefined}
         style={{ width: "100%", minHeight: "100dvh", backgroundColor: "#070B12", colorScheme: "dark", overflowX: "clip", position: "relative" }}
       >
-        {loaderPhase !== "done" && siteSettings.showLoader && (
-          <BrandLoader phase={loaderPhase} tagline={siteSettings.brandTagline} />
+        {(loaderPhase === "loading" || loaderPhase === "exiting") && siteSettings.showLoader && (
+          <GlowBarLoader
+            pageReady={pageReady}
+            reducedMotion={reducedMotion}
+            onBeforeExit={handleLoaderBeforeExit}
+            onDone={handleLoaderDone}
+          />
+        )}
+        {welcomeMounted && !reducedMotion && (
+          <WelcomeOverlay
+            started={loaderPhase === "welcome"}
+            bannerImageSrc={welcomeBannerSrc}
+            onComplete={handleWelcomeComplete}
+          />
         )}
       {siteSettings.announcementBar?.enabled && (
         <div

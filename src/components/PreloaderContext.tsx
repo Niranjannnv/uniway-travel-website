@@ -2,7 +2,7 @@
 
 import { createContext, useContext } from "react";
 
-export type PreloaderPhase = "loading" | "exiting" | "done";
+export type PreloaderPhase = "loading" | "exiting" | "welcome" | "done";
 
 export interface PreloaderContextValue {
   preloaderPhase: PreloaderPhase;

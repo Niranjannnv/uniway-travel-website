@@ -223,28 +223,7 @@ export function ExpertiseSection() {
 
   return (
     <section id="services" className="expertise-section">
-      <svg
-        aria-hidden="true"
-        className="expertise-bg-illustrations"
-        viewBox="0 0 1440 700"
-        fill="none"
-        stroke="rgba(255, 255, 255, 0.05)"
-        strokeWidth="1"
-        preserveAspectRatio="xMidYMid slice"
-        style={{
-          position: "absolute",
-          inset: 0,
-          width: "100%",
-          height: "100%",
-          pointerEvents: "none",
-          zIndex: 0,
-        }}
-      >
-        <path d="M 80,680 V 480 H 160 V 680 M 220,680 V 420 L 250,350 L 280,420 V 680 M 1140,680 V 440 H 1230 V 680 M 1260,680 V 390 H 1340 V 680" />
-        <path d="M 100,520 Q 720,440 1340,540" strokeDasharray="6 6" />
-      </svg>
-
-      <div style={{ position: "relative", zIndex: 2, width: "100%", maxWidth: "700px", textAlign: "center", marginBottom: "40px", display: "flex", flexDirection: "column", alignItems: "center" }}>
+      <div style={{ position: "relative", zIndex: 2, width: "100%", maxWidth: "700px", textAlign: "center", marginBottom: "48px", display: "flex", flexDirection: "column", alignItems: "center" }}>
         <span className="expertise-pill" style={{ alignSelf: "center" }}>
           <span className="expertise-pill-dot" />
           {expertise.badge}
@@ -255,14 +234,18 @@ export function ExpertiseSection() {
         </h2>
       </div>
 
-      <div style={{ position: "relative", zIndex: 2, width: "100%", maxWidth: "1060px" }}>
+      <div style={{ position: "relative", zIndex: 2, width: "100%", maxWidth: "1100px" }}>
         <div className="expertise-grid">
           {expertise.cards.map((card, idx) => (
             <div key={`${card.code}-${idx}`} className="expertise-card">
-              <div className="card-hud-header">
-                <span className="card-waypoint">{card.code}</span>
-                <span className="radar-pulse-dot" />
+              <div className="expertise-item-top">
+                <span className="expertise-index-num">{String(idx + 1).padStart(2, "0")}</span>
+                <div className="card-hud-header" style={{ marginBottom: 0 }}>
+                  <span className="card-waypoint">{card.code}</span>
+                  <span className="radar-pulse-dot" />
+                </div>
               </div>
+              <span className="expertise-hover-rule" aria-hidden="true" />
               <h3 className="expertise-card-title">{card.title}</h3>
               <p className="expertise-card-desc">{card.desc}</p>
             </div>

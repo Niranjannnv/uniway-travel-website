@@ -57,15 +57,62 @@ export function TestimonialsSection() {
   );
 }
 
+const WHY_CARD_MEDIA = [
+  {
+    src: "/images/destinations_hero.jpg",
+    alt: "Curated coastal and island destinations across India and Asia",
+    tag: "01 · 10 DESTINATIONS",
+    filter: "grayscale(72%) contrast(1.08) brightness(0.88)",
+    objectPosition: "center center",
+  },
+  {
+    src: "/images/why/why_b2b_rates.webp",
+    alt: "Direct B2C holiday planning and Kerala B2B agency partnership",
+    tag: "02 · B2C + KERALA B2B",
+    filter: "contrast(1.06) brightness(0.88)",
+    objectPosition: "center 22%",
+  },
+  {
+    src: "/images/why/why_operational_support.webp",
+    alt: "24/7 Uniway holiday concierge operations desk",
+    tag: "03 · LIVE 24/7 DESK",
+    filter: "contrast(1.06) brightness(0.9)",
+    objectPosition: "center 25%",
+  },
+  {
+    src: "/images/why/why_flexible_planning.webp",
+    alt: "Travel specialist curating tailor-made itineraries with guests",
+    tag: "04 · BESPOKE ROUTES",
+    filter: "contrast(1.05) brightness(0.9)",
+    objectPosition: "center 24%",
+  },
+  {
+    src: "/images/why/why_reliable_delivery.webp",
+    alt: "Luxury chauffeur ground transfers at resort arrival",
+    tag: "05 · PRIVATE FLEET",
+    filter: "contrast(1.06) brightness(0.9)",
+    objectPosition: "center 28%",
+  },
+  {
+    src: "/images/why/why_transparent_policies.webp",
+    alt: "Trusted travel care and transparent booking policies",
+    tag: "06 · 20+ YRS · 200K+",
+    filter: "contrast(1.06) brightness(0.88)",
+    objectPosition: "center center",
+  },
+];
+
 export function WhyUniwayTravelSection() {
   const { homePage } = useSiteContent();
   const { whySection } = homePage;
-  const c0 = whySection.cards[0] || { title: "10 Curated Destinations", desc: "" };
-  const c1 = whySection.cards[1] || { title: "B2C Worldwide · Kerala B2B", desc: "" };
-  const c2 = whySection.cards[2] || { title: "24/7 Holiday Concierge", desc: "" };
-  const c3 = whySection.cards[3] || { title: "Tailor-Made Itineraries", desc: "" };
-  const c4 = whySection.cards[4] || { title: "Seamless Ground Transfers", desc: "" };
-  const c5 = whySection.cards[5] || { title: "Trusted Care & Value", desc: "" };
+  const cards = [
+    whySection.cards[0] || { title: "10 Curated Destinations", desc: "" },
+    whySection.cards[1] || { title: "B2C Worldwide · Kerala B2B", desc: "" },
+    whySection.cards[2] || { title: "24/7 Holiday Concierge", desc: "" },
+    whySection.cards[3] || { title: "Tailor-Made Itineraries", desc: "" },
+    whySection.cards[4] || { title: "Seamless Ground Transfers", desc: "" },
+    whySection.cards[5] || { title: "Trusted Care & Value", desc: "" },
+  ];
 
   return (
     <section id="why" className="why-section">
@@ -82,117 +129,59 @@ export function WhyUniwayTravelSection() {
         </p>
 
         <div className="why-grid">
-          {/* Card 1 */}
-          <div className="why-card group">
-            <div className="why-card-visual">
-              <svg viewBox="0 0 240 120" style={{ width: "100%", height: "100%" }}>
-                <circle cx="120" cy="60" r="44" fill="none" stroke="rgba(247,245,239,0.16)" strokeWidth="0.8" />
-                <ellipse cx="120" cy="60" rx="22" ry="44" fill="none" stroke="rgba(247,245,239,0.12)" strokeWidth="0.7" />
-                <line x1="76" y1="60" x2="164" y2="60" stroke="rgba(247,245,239,0.12)" strokeWidth="0.7" />
-                <path d="M 92,65 Q 120,42 148,58" fill="none" stroke="#E6C26D" strokeWidth="1.2" strokeDasharray="3 3" />
-                <circle cx="92" cy="65" r="3" fill="#E6C26D" />
-                <circle cx="148" cy="58" r="3" fill="#14B8A6" stroke="#E6C26D" />
-              </svg>
-            </div>
-            <div className="why-card-content">
-              <h3 className="why-card-title">{c0.title}</h3>
-              <p className="why-card-desc">{c0.desc}</p>
-            </div>
-          </div>
-
-          {/* Card 2 */}
-          <div className="why-card group">
-            <div className="why-card-visual">
-              <svg viewBox="0 0 240 120" style={{ width: "100%", height: "100%" }}>
-                <ellipse cx="120" cy="56" rx="74" ry="30" fill="none" stroke="rgba(230,194,109,0.4)" strokeWidth="0.8" strokeDasharray="3 3" />
-                <circle cx="72" cy="56" r="14" fill="rgba(20,184,166,0.22)" stroke="rgba(230,194,109,0.5)" />
-                <circle cx="168" cy="56" r="14" fill="rgba(20,184,166,0.22)" stroke="rgba(230,194,109,0.5)" />
-                <circle cx="120" cy="56" r="12" fill="rgba(230,194,109,0.22)" stroke="#E6C26D" />
-                <text x="72" y="104" textAnchor="middle" fontSize="6.8" fill="#F3D98B" fontFamily="var(--font-mono)">ALL 10 B2C</text>
-                <text x="168" y="104" textAnchor="middle" fontSize="6.8" fill="#2DD4BF" fontFamily="var(--font-mono)">KERALA B2B+B2C</text>
-              </svg>
-            </div>
-            <div className="why-card-content">
-              <h3 className="why-card-title">{c1.title}</h3>
-              <p className="why-card-desc">{c1.desc}</p>
-            </div>
-          </div>
-
-          {/* Card 3 */}
-          <div className="why-card group">
-            <div className="why-card-visual" style={{ flexDirection: "column", justifyContent: "space-between", padding: "10px 14px" }}>
-              <div style={{ display: "flex", justifyContent: "space-between", width: "100%", fontSize: "8px", fontFamily: "var(--font-mono)", color: "rgba(247,245,239,0.6)" }}>
-                <span>COK • BKK • HKT • DXB</span>
-                <span style={{ color: "#2DD4BF" }}>CONCIERGE: LIVE 24/7</span>
-              </div>
-              <div style={{ display: "flex", flexDirection: "column", gap: "5px", width: "100%", fontSize: "8.5px", fontFamily: "var(--font-mono)" }}>
-                <div style={{ display: "flex", justifyContent: "space-between", color: "rgba(247,245,239,0.88)" }}>
-                  <span>TG 316 · COK → BKK</span><span>14:20</span><span style={{ color: "#F3D98B" }}>PRIVATE VAN READY</span>
+          {cards.map((card, idx) => {
+            const media = WHY_CARD_MEDIA[idx] || WHY_CARD_MEDIA[0];
+            return (
+              <div key={`${card.title}-${idx}`} className="why-card group">
+                <div className="why-card-visual">
+                  <img
+                    src={media.src}
+                    alt={media.alt}
+                    loading="lazy"
+                    className="why-card-img"
+                    style={{
+                      filter: media.filter,
+                      objectPosition: media.objectPosition,
+                    }}
+                  />
+                  <div
+                    aria-hidden="true"
+                    style={{
+                      position: "absolute",
+                      inset: 0,
+                      background:
+                        "linear-gradient(to top, rgba(7, 11, 18, 0.9) 0%, rgba(7, 11, 18, 0.28) 52%, rgba(230, 194, 109, 0.06) 100%)",
+                      pointerEvents: "none",
+                    }}
+                  />
+                  <span
+                    style={{
+                      position: "absolute",
+                      left: "10px",
+                      bottom: "10px",
+                      padding: "4px 10px",
+                      borderRadius: "100px",
+                      background: "rgba(7, 11, 18, 0.72)",
+                      backdropFilter: "blur(10px)",
+                      border: "1px solid rgba(230, 194, 109, 0.36)",
+                      fontFamily: "var(--font-mono)",
+                      fontSize: "0.62rem",
+                      letterSpacing: "0.14em",
+                      color: idx % 2 === 0 ? "#F3D98B" : "#5EEAD4",
+                      fontWeight: 600,
+                      pointerEvents: "none",
+                    }}
+                  >
+                    {media.tag}
+                  </span>
                 </div>
-                <div style={{ display: "flex", justifyContent: "space-between", color: "rgba(247,245,239,0.88)" }}>
-                  <span>EK 531 · DXB</span><span>16:55</span><span style={{ color: "#2DD4BF" }}>CHAUFFEUR ACTIVE</span>
-                </div>
-                <div style={{ display: "flex", justifyContent: "space-between", color: "rgba(247,245,239,0.68)" }}>
-                  <span>NH 66 · KANYAKUMARI</span><span>05:00</span><span>45-SEATER BOARDING</span>
+                <div className="why-card-content">
+                  <h3 className="why-card-title">{card.title}</h3>
+                  <p className="why-card-desc">{card.desc}</p>
                 </div>
               </div>
-            </div>
-            <div className="why-card-content">
-              <h3 className="why-card-title">{c2.title}</h3>
-              <p className="why-card-desc">{c2.desc}</p>
-            </div>
-          </div>
-
-          {/* Card 4 */}
-          <div className="why-card group">
-            <div className="why-card-visual">
-              <svg viewBox="0 0 240 120" style={{ width: "100%", height: "100%" }}>
-                <circle cx="120" cy="60" r="42" fill="none" stroke="rgba(230,194,109,0.22)" strokeWidth="0.8" />
-                <path d="M 88,72 Q 120,30 152,64" fill="none" stroke="#E6C26D" strokeWidth="1.2" />
-                <circle cx="88" cy="72" r="3" fill="#E6C26D" />
-                <circle cx="152" cy="64" r="3" fill="#14B8A6" stroke="#E6C26D" />
-              </svg>
-            </div>
-            <div className="why-card-content">
-              <h3 className="why-card-title">{c3.title}</h3>
-              <p className="why-card-desc">{c3.desc}</p>
-            </div>
-          </div>
-
-          {/* Card 5 */}
-          <div className="why-card group">
-            <div className="why-card-visual">
-              <svg viewBox="0 0 240 120" style={{ width: "100%", height: "100%" }}>
-                <path d="M 60,26 Q 110,16 165,28" fill="none" stroke="#E6C26D" strokeWidth="1.2" strokeDasharray="3 3" />
-                <path d="M 62,84 L 74,66 H 126 L 144,84 Z" fill="none" stroke="rgba(247,245,239,0.34)" strokeWidth="1" />
-                <circle cx="80" cy="86" r="6" fill="none" stroke="#E6C26D" strokeWidth="1" />
-                <circle cx="126" cy="86" r="6" fill="none" stroke="#E6C26D" strokeWidth="1" />
-                <rect x="158" y="64" width="18" height="24" rx="2" fill="none" stroke="rgba(45,212,191,0.4)" strokeWidth="1" />
-              </svg>
-            </div>
-            <div className="why-card-content">
-              <h3 className="why-card-title">{c4.title}</h3>
-              <p className="why-card-desc">{c4.desc}</p>
-            </div>
-          </div>
-
-          {/* Card 6 */}
-          <div className="why-card group">
-            <div className="why-card-visual">
-              <svg viewBox="0 0 240 120" style={{ width: "100%", height: "100%" }}>
-                <text x="64" y="46" textAnchor="middle" fill="#F7F5EF" fontSize="18" fontFamily="var(--font-heading)" fontWeight="500">20+</text>
-                <text x="64" y="58" textAnchor="middle" fill="#F3D98B" fontSize="6" fontFamily="var(--font-mono)">YEARS EXPERTISE</text>
-                <text x="176" y="46" textAnchor="middle" fill="#F7F5EF" fontSize="18" fontFamily="var(--font-heading)" fontWeight="500">200K+</text>
-                <text x="176" y="58" textAnchor="middle" fill="#2DD4BF" fontSize="6" fontFamily="var(--font-mono)">HAPPY TRAVELLERS</text>
-                <text x="120" y="92" textAnchor="middle" fill="#F7F5EF" fontSize="18" fontFamily="var(--font-heading)" fontWeight="500">10</text>
-                <text x="120" y="104" textAnchor="middle" fill="#F3D98B" fontSize="6" fontFamily="var(--font-mono)">CURATED DESTINATIONS</text>
-              </svg>
-            </div>
-            <div className="why-card-content">
-              <h3 className="why-card-title">{c5.title}</h3>
-              <p className="why-card-desc">{c5.desc}</p>
-            </div>
-          </div>
+            );
+          })}
         </div>
       </div>
     </section>

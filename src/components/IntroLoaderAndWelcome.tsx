@@ -117,13 +117,6 @@ export function GlowBarLoader({
 
   return (
     <>
-      <script
-        suppressHydrationWarning
-        dangerouslySetInnerHTML={{
-          __html:
-            "try{if(sessionStorage.getItem('uniway_intro_seen')==='1'){document.documentElement.setAttribute('data-skip-intro','1');}}catch(e){}",
-        }}
-      />
       <noscript
         suppressHydrationWarning
         dangerouslySetInnerHTML={{
@@ -131,9 +124,6 @@ export function GlowBarLoader({
         }}
       />
       <style>{`
-        html[data-skip-intro="1"] #barloader {
-          display: none !important;
-        }
         #barloader {
           position: fixed;
           inset: 0;

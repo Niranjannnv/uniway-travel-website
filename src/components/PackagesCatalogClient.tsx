@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import Link from "next/link";
 import { ArrowRight, MessageCircle, Phone } from "lucide-react";
 import { useSiteContent } from "@/components/SiteContentContext";
 import { PackageCard } from "@/components/PackageCard";
@@ -153,10 +154,10 @@ export function PackagesCatalogClient() {
               <span>WhatsApp Quote</span>
               <span className="uniway-btn-orb"><MessageCircle size={15} /></span>
             </a>
-            <a href="/contact/" className="uniway-btn-glass">
+            <Link href="/contact/" className="uniway-btn-glass">
               <span>Contact Desk</span>
               <span className="uniway-btn-orb"><ArrowRight size={15} /></span>
-            </a>
+            </Link>
             <a href={siteSettings.phoneHref} className="uniway-btn-glass">
               <span>{siteSettings.phoneDisplay}</span>
               <span className="uniway-btn-orb"><Phone size={14} /></span>

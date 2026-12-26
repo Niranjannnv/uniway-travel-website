@@ -347,7 +347,7 @@ function Header() {
             </nav>
           ) : (
             <nav aria-label="Main Navigation" className="glass-nav-pill">
-              <a
+              <Link
                 href="/"
                 className={`glass-nav-item ${isHomeRoute ? "is-active" : ""}`}
                 style={{
@@ -362,14 +362,14 @@ function Header() {
                 }}
               >
                 Home
-              </a>
+              </Link>
 
               <div
                 onMouseEnter={() => setDropdown("company")}
                 onMouseLeave={() => setDropdown(null)}
                 style={{ position: "relative", paddingTop: "6px", paddingBottom: "6px" }}
               >
-                <a
+                <Link
                   href="/about/"
                   onClick={() => setDropdown(null)}
                   className={`glass-nav-item ${isCompanyRoute || dropdown === "company" ? "is-active" : ""}`}
@@ -394,7 +394,7 @@ function Header() {
                   >
                     ▼
                   </span>
-                </a>
+                </Link>
                 {dropdown === "company" && (
                   <div
                     className="glass-dropdown-menu"
@@ -411,7 +411,7 @@ function Header() {
                     }}
                   >
                     {COMPANY_MENU.map((item) => (
-                      <a
+                      <Link
                         key={item.name}
                         href={item.href}
                         onClick={(e) => handleHashLink(e, item.href)}
@@ -430,7 +430,7 @@ function Header() {
                         }}
                       >
                         {item.name}
-                      </a>
+                      </Link>
                     ))}
                   </div>
                 )}
@@ -441,7 +441,7 @@ function Header() {
                 onMouseLeave={() => setDropdown(null)}
                 style={{ position: "relative", paddingTop: "6px", paddingBottom: "6px" }}
               >
-                <a
+                <Link
                   href="/destinations/"
                   onClick={handleAllDestinationsLink}
                   className={`glass-nav-item ${isDestRoute || dropdown === "destinations" ? "is-active" : ""}`}
@@ -466,7 +466,7 @@ function Header() {
                   >
                     ▼
                   </span>
-                </a>
+                </Link>
                 {dropdown === "destinations" && (
                   <div
                     className="glass-dropdown-menu"
@@ -482,7 +482,7 @@ function Header() {
                       zIndex: 1000,
                     }}
                   >
-                    <a
+                    <Link
                       href="/destinations/"
                       onClick={handleAllDestinationsLink}
                       className="hover:!text-[#5EEAD4] hover:bg-white/10 hover:!pl-7"
@@ -502,9 +502,9 @@ function Header() {
                       }}
                     >
                       All Destinations →
-                    </a>
+                    </Link>
                     {navDestinations.map((dest) => (
-                      <a
+                      <Link
                         key={dest.id}
                         href={`/destinations/#destination-${dest.id}`}
                         onClick={(e) => handleDestinationLink(e, dest.id)}
@@ -523,13 +523,13 @@ function Header() {
                         }}
                       >
                         {dest.label}
-                      </a>
+                      </Link>
                     ))}
                   </div>
                 )}
               </div>
 
-              <a
+              <Link
                 href="/packages/"
                 className={`glass-nav-item ${isPackagesRoute ? "is-active" : ""}`}
                 style={{
@@ -544,9 +544,9 @@ function Header() {
                 }}
               >
                 Holiday Packages
-              </a>
+              </Link>
 
-              <a
+              <Link
                 href="/contact/"
                 className={`glass-nav-item ${isContactRoute ? "is-active" : ""}`}
                 style={{
@@ -561,7 +561,7 @@ function Header() {
                 }}
               >
                 Contact
-              </a>
+              </Link>
             </nav>
           )}
         </div>
@@ -673,7 +673,7 @@ function Header() {
                   </div>
                 ) : (
                   <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-                    <a
+                    <Link
                       href="/"
                       onClick={() => setMobileOpen(false)}
                       className={`mobile-drawer-item ${isHomeRoute ? "is-active" : ""}`}
@@ -683,9 +683,9 @@ function Header() {
                         <span>Home</span>
                       </span>
                       {isHomeRoute && <span style={{ width: "6px", height: "6px", borderRadius: "50%", backgroundColor: "#5EEAD4" }} />}
-                    </a>
+                    </Link>
 
-                    <a
+                    <Link
                       href="/about/"
                       onClick={() => setMobileOpen(false)}
                       className={`mobile-drawer-item ${isCompanyRoute ? "is-active" : ""}`}
@@ -695,7 +695,7 @@ function Header() {
                         <span>About</span>
                       </span>
                       {isCompanyRoute && <span style={{ width: "6px", height: "6px", borderRadius: "50%", backgroundColor: "#5EEAD4" }} />}
-                    </a>
+                    </Link>
 
                     <div>
                       <button
@@ -714,7 +714,7 @@ function Header() {
                       </button>
                       {mobileDestOpen && (
                         <div className="mobile-drawer-submenu">
-                          <a
+                          <Link
                             href="/destinations/"
                             onClick={handleAllDestinationsLink}
                             style={{
@@ -729,10 +729,10 @@ function Header() {
                             }}
                           >
                             All Destinations →
-                          </a>
+                          </Link>
                           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "6px 10px" }}>
                             {navDestinations.map((dest) => (
-                              <a
+                              <Link
                                 key={dest.id}
                                 href={`/destinations/#destination-${dest.id}`}
                                 onClick={(e) => handleDestinationLink(e, dest.id)}
@@ -744,14 +744,14 @@ function Header() {
                                 }}
                               >
                                 {dest.label}
-                              </a>
+                              </Link>
                             ))}
                           </div>
                         </div>
                       )}
                     </div>
 
-                    <a
+                    <Link
                       href="/packages/"
                       onClick={() => setMobileOpen(false)}
                       className={`mobile-drawer-item ${isPackagesRoute ? "is-active" : ""}`}
@@ -761,9 +761,9 @@ function Header() {
                         <span>Holiday Packages</span>
                       </span>
                       {isPackagesRoute && <span style={{ width: "6px", height: "6px", borderRadius: "50%", backgroundColor: "#5EEAD4" }} />}
-                    </a>
+                    </Link>
 
-                    <a
+                    <Link
                       href="/contact/"
                       onClick={() => setMobileOpen(false)}
                       className={`mobile-drawer-item ${isContactRoute ? "is-active" : ""}`}
@@ -773,7 +773,7 @@ function Header() {
                         <span>Contact</span>
                       </span>
                       {isContactRoute && <span style={{ width: "6px", height: "6px", borderRadius: "50%", backgroundColor: "#5EEAD4" }} />}
-                    </a>
+                    </Link>
                   </div>
                 )}
               </div>
@@ -1169,7 +1169,7 @@ function Footer({ onOpenCookies }: { onOpenCookies: () => void }) {
                 { name: "Our Expertise", href: "/#services" },
               ].map((item) => (
                 <li key={item.name}>
-                  <a
+                  <Link
                     href={item.href}
                     onClick={(e) => handleHashNav(e, item.href)}
                     className="hover:!text-[#F3D98B] hover:translate-x-1"
@@ -1182,7 +1182,7 @@ function Footer({ onOpenCookies }: { onOpenCookies: () => void }) {
                     }}
                   >
                     {item.name}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -1293,7 +1293,6 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
   const isHomeRoute = pathname === "/";
   const { siteSettings, homePage } = useSiteContent();
   const shouldRenderPreloader =
-    isHomeRoute &&
     !isAdminRoute &&
     !siteSettings.maintenanceMode &&
     Boolean(siteSettings.showLoader);
@@ -1335,23 +1334,10 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
     return () => mq.removeEventListener("change", sync);
   }, []);
 
-  // Skip loader & welcome if already seen in this session or if not on homepage
   useEffect(() => {
     if (!shouldRenderPreloader) {
       setLoaderPhase("done");
       setWelcomeMounted(false);
-      return;
-    }
-    try {
-      if (
-        document.documentElement.getAttribute("data-skip-intro") === "1" ||
-        sessionStorage.getItem("uniway_intro_seen") === "1"
-      ) {
-        setLoaderPhase("done");
-        setWelcomeMounted(false);
-      }
-    } catch {
-      // Ignore storage access errors in restricted browsing modes
     }
   }, [shouldRenderPreloader]);
 
@@ -1405,7 +1391,12 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const lenis = (window as unknown as { __uniwayLenis?: Lenis }).__uniwayLenis;
     if (lenis) {
+      if (!window.location.hash) {
+        lenis.scrollTo(0, { immediate: true });
+      }
       requestAnimationFrame(() => lenis.resize());
+    } else if (!window.location.hash) {
+      window.scrollTo(0, 0);
     }
   }, [pathname]);
 
@@ -1452,34 +1443,47 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
     };
   }, [loaderPhase, heroMediaReady, isAdminRoute, isHomeRoute, siteSettings.showLoader, siteSettings.maintenanceMode]);
 
+  const canShowWelcome = useCallback(() => {
+    if (!isHomeRoute || reducedMotion) return false;
+    try {
+      if (sessionStorage.getItem("uniway_welcome_seen") === "1") {
+        return false;
+      }
+      const navEntry = performance.getEntriesByType?.("navigation")?.[0] as
+        | PerformanceNavigationTiming
+        | undefined;
+      if (navEntry?.type === "reload") {
+        return false;
+      }
+    } catch {
+      // Ignore storage access errors
+    }
+    return true;
+  }, [isHomeRoute, reducedMotion]);
+
   const handleLoaderBeforeExit = useCallback(() => {
-    if (isHomeRoute && !reducedMotion) {
+    if (canShowWelcome()) {
       setWelcomeMounted(true);
     }
     setLoaderPhase((prev) => (prev === "loading" ? "exiting" : prev));
-  }, [isHomeRoute, reducedMotion]);
+  }, [canShowWelcome]);
 
   const handleLoaderDone = useCallback(() => {
-    try {
-      sessionStorage.setItem("uniway_intro_seen", "1");
-    } catch {
-      // Ignore storage errors
-    }
-    if (isHomeRoute && !reducedMotion) {
+    if (canShowWelcome()) {
+      try {
+        sessionStorage.setItem("uniway_welcome_seen", "1");
+      } catch {
+        // Ignore storage errors
+      }
       setWelcomeMounted(true);
       setWelcomeManaged(true);
       setLoaderPhase("welcome");
     } else {
       setLoaderPhase("done");
     }
-  }, [isHomeRoute, reducedMotion]);
+  }, [canShowWelcome]);
 
   const handleWelcomeComplete = useCallback(() => {
-    try {
-      sessionStorage.setItem("uniway_intro_seen", "1");
-    } catch {
-      // Ignore storage errors
-    }
     setWelcomeMounted(false);
     setLoaderPhase("done");
   }, []);
@@ -1545,6 +1549,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
           el.closest(".smooth-accordion") ||
           el.closest(".book-spread-viewport") ||
           el.closest(".book-mobile-flip-viewport") ||
+          el.closest(".uniway-storybook-section") ||
           el.classList.contains("hero-stagger-1") ||
           el.classList.contains("hero-stagger-2") ||
           el.classList.contains("hero-stagger-3") ||
@@ -1553,13 +1558,14 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
           return;
         }
         if (!el.classList.contains("uniway-text-reveal")) {
-          el.classList.add("uniway-text-reveal");
-          const delay = (idx % 3) * 45;
-          (el as HTMLElement).style.setProperty("--reveal-delay", `${delay}ms`);
           const rect = el.getBoundingClientRect();
-          if (rect.top < window.innerHeight * 0.88 && rect.bottom > 0) {
-            requestAnimationFrame(() => el.classList.add("is-visible"));
+          if (rect.top < window.innerHeight * 0.96 && rect.bottom > 0) {
+            el.classList.add("uniway-text-reveal", "is-visible");
+            (el as HTMLElement).style.setProperty("--reveal-delay", "0ms");
           } else {
+            el.classList.add("uniway-text-reveal");
+            const delay = (idx % 3) * 35;
+            (el as HTMLElement).style.setProperty("--reveal-delay", `${delay}ms`);
             io.observe(el);
           }
         }

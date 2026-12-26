@@ -11,12 +11,12 @@ import {
   Clock,
   Compass,
   MapPin,
-  MessageCircle,
   Sparkles,
   Users,
 } from "lucide-react";
 import { useSiteContent } from "@/components/SiteContentContext";
 import { PackageCard } from "@/components/PackageCard";
+import { WhatsAppIcon } from "@/components/BrandIcons";
 
 const REGIONS = ["All", "India", "Southeast Asia", "Middle East", "Indian Ocean", "South Asia"];
 
@@ -271,7 +271,7 @@ export default function DestinationsPage() {
             >
               <span>WhatsApp {siteSettings.phoneDisplay}</span>
               <span className="uniway-btn-orb">
-                <MessageCircle size={15} />
+                <WhatsAppIcon size={15} useCurrentColor />
               </span>
             </a>
           </div>

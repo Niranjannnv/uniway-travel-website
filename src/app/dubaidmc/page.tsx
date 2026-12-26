@@ -8,9 +8,9 @@ import {
   ChevronDown,
   Clock,
   Loader2,
-  MessageCircle,
   Search,
 } from "lucide-react";
+import { WhatsAppIcon } from "@/components/BrandIcons";
 
 const WHATSAPP_PREFILL =
   "https://wa.me/919745252952?text=" +
@@ -831,7 +831,7 @@ export default function DubaiDmcPage() {
 
             <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "12px", width: "100%" }}>
               <a href={WHATSAPP_PREFILL} target="_blank" rel="noopener noreferrer" className="dmc-secondary-whatsapp-cta">
-                <MessageCircle size={16} style={{ color: "#25D366", flexShrink: 0 }} />
+                <WhatsAppIcon size={17} />
                 <span>WhatsApp Our UAE Desk</span>
                 <span aria-hidden="true">↗</span>
               </a>
@@ -909,7 +909,7 @@ export default function DubaiDmcPage() {
                         textDecoration: "none",
                       }}
                     >
-                      <MessageCircle size={17} /> Follow Up on WhatsApp
+                      <WhatsAppIcon size={17} useCurrentColor /> Follow Up on WhatsApp
                     </a>
                     <button
                       type="button"
@@ -1398,7 +1398,7 @@ export default function DubaiDmcPage() {
               Request a Custom Quote
             </a>
             <a href={WHATSAPP_PREFILL} target="_blank" rel="noopener noreferrer" className="dmc-secondary-whatsapp-cta">
-              <MessageCircle size={18} style={{ color: "#25D366" }} />
+              <WhatsAppIcon size={18} />
               <span>WhatsApp Our Team</span>
             </a>
           </div>

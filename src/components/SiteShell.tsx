@@ -13,12 +13,12 @@ import {
   Mail,
   MapPin,
   MessageSquare,
-  Phone,
   Shield,
   Users,
   X,
 } from "lucide-react";
 import { useSiteContent } from "@/components/SiteContentContext";
+import { CallIcon, WhatsAppIcon } from "@/components/BrandIcons";
 import { PreloaderContext, type PreloaderPhase } from "@/components/PreloaderContext";
 import {
   GlowBarLoader,
@@ -1051,11 +1051,11 @@ function Footer({ onOpenCookies }: { onOpenCookies: () => void }) {
                 </div>
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-                <Phone size={16} style={{ color: "#E6C26D", flexShrink: 0 }} />
+                <CallIcon size={15} style={{ color: "#E6C26D", flexShrink: 0 }} />
                 <a href="tel:+919745252952" style={{ color: "rgba(247, 245, 239, 0.85)", textDecoration: "none" }}>+91 97452 52952</a>
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-                <MessageSquare size={16} style={{ color: "#2DD4BF", flexShrink: 0 }} />
+                <WhatsAppIcon size={16} style={{ flexShrink: 0 }} />
                 <a href="https://wa.me/919745252952" target="_blank" rel="noopener noreferrer" style={{ color: "rgba(247, 245, 239, 0.85)", textDecoration: "none" }}>
                   +91 97452 52952 (WhatsApp)
                 </a>
@@ -1088,10 +1088,10 @@ function Footer({ onOpenCookies }: { onOpenCookies: () => void }) {
             </p>
             <div style={{ display: "flex", flexDirection: "column", gap: "8px", fontSize: "0.86rem" }}>
               <a href={siteSettings.phoneHref} style={{ display: "inline-flex", alignItems: "center", gap: "8px", color: "#F3D98B", textDecoration: "none", fontWeight: 600 }}>
-                <Phone size={15} /> {siteSettings.phoneDisplay}
+                <CallIcon size={15} /> {siteSettings.phoneDisplay}
               </a>
               <a href={waHref} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: "8px", color: "#2DD4BF", textDecoration: "none", fontWeight: 500 }}>
-                <MessageSquare size={15} /> Chat on WhatsApp
+                <WhatsAppIcon size={16} /> Chat on WhatsApp
               </a>
             </div>
             <div style={{ display: "flex", gap: "12px", marginTop: "4px" }}>
@@ -1619,11 +1619,11 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
           <div style={{ display: "flex", justifyContent: "center", gap: "12px", flexWrap: "wrap" }}>
             <a href={siteSettings.phoneHref} className="uniway-btn">
               <span>Call {siteSettings.phoneDisplay}</span>
-              <span className="uniway-btn-orb"><Phone size={14} /></span>
+              <span className="uniway-btn-orb"><CallIcon size={14} /></span>
             </a>
             <a href={waHref} target="_blank" rel="noopener noreferrer" className="uniway-btn-glass">
               <span>WhatsApp Desk</span>
-              <span className="uniway-btn-orb"><MessageSquare size={14} /></span>
+              <span className="uniway-btn-orb"><WhatsAppIcon size={15} useCurrentColor /></span>
             </a>
           </div>
         </div>

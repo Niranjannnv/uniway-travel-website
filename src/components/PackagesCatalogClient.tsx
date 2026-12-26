@@ -2,9 +2,10 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, MessageCircle, Phone } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useSiteContent } from "@/components/SiteContentContext";
 import { PackageCard } from "@/components/PackageCard";
+import { CallIcon, WhatsAppIcon } from "@/components/BrandIcons";
 
 export function PackagesCatalogClient() {
   const { uniwaytravel_packages, uniwaytravel_destinations, siteSettings } = useSiteContent();
@@ -152,7 +153,7 @@ export function PackagesCatalogClient() {
               className="uniway-btn"
             >
               <span>WhatsApp Quote</span>
-              <span className="uniway-btn-orb"><MessageCircle size={15} /></span>
+              <span className="uniway-btn-orb"><WhatsAppIcon size={15} useCurrentColor /></span>
             </a>
             <Link href="/contact/" className="uniway-btn-glass">
               <span>Contact Desk</span>
@@ -160,7 +161,7 @@ export function PackagesCatalogClient() {
             </Link>
             <a href={siteSettings.phoneHref} className="uniway-btn-glass">
               <span>{siteSettings.phoneDisplay}</span>
-              <span className="uniway-btn-orb"><Phone size={14} /></span>
+              <span className="uniway-btn-orb"><CallIcon size={14} /></span>
             </a>
           </div>
         </div>

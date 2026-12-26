@@ -1,8 +1,9 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { ArrowRight, CheckCircle2, ChevronDown, Clock, Loader2, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { ArrowRight, CheckCircle2, ChevronDown, Clock, Loader2, Mail, MapPin } from "lucide-react";
 import { useSiteContent } from "@/components/SiteContentContext";
+import { CallIcon, WhatsAppIcon } from "@/components/BrandIcons";
 
 export default function ContactPage() {
   const { contactPage, siteSettings } = useSiteContent();
@@ -267,13 +268,13 @@ export default function ContactPage() {
                   </span>
                 </div>
                 <div style={{ display: "flex", gap: "12px", alignItems: "center" }}>
-                  <Phone size={16} style={{ color: "#F3D98B", flexShrink: 0 }} />
+                  <CallIcon size={16} style={{ color: "#F3D98B", flexShrink: 0 }} />
                   <a href={siteSettings.phoneHref} className="editorial-contact-link" style={{ fontSize: "0.92rem", fontWeight: 600 }}>
                     {siteSettings.phoneDisplay}
                   </a>
                 </div>
                 <div style={{ display: "flex", gap: "12px", alignItems: "center" }}>
-                  <MessageCircle size={16} style={{ color: "#5EEAD4", flexShrink: 0 }} />
+                  <WhatsAppIcon size={16} style={{ flexShrink: 0 }} />
                   <a href={`https://wa.me/${waDigits}`} target="_blank" rel="noopener noreferrer" className="editorial-contact-link" style={{ fontSize: "0.92rem" }}>
                     {siteSettings.phoneDisplay} (WhatsApp)
                   </a>
@@ -308,20 +309,36 @@ export default function ContactPage() {
             <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", paddingTop: "4px" }}>
               <a
                 href={siteSettings.phoneHref}
-                className="uniway-btn-secondary"
-                style={{ flex: "1 1 130px", justifyContent: "center", padding: "10px 14px", fontSize: "0.78rem" }}
+                className="uniway-btn-glass"
+                style={{
+                  flex: "1 1 140px",
+                  justifyContent: "center",
+                  padding: "11px 16px",
+                  fontSize: "0.76rem",
+                  gap: "9px",
+                  borderColor: "rgba(230, 194, 109, 0.36)",
+                  color: "#F3D98B",
+                }}
               >
-                <Phone size={14} />
+                <CallIcon size={15} />
                 <span>Call Office</span>
               </a>
               <a
                 href={`https://wa.me/${waDigits}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="uniway-btn-secondary"
-                style={{ flex: "1 1 130px", justifyContent: "center", padding: "10px 14px", fontSize: "0.78rem", borderColor: "rgba(94, 234, 212, 0.36)", color: "#5EEAD4" }}
+                className="uniway-btn-glass"
+                style={{
+                  flex: "1 1 140px",
+                  justifyContent: "center",
+                  padding: "11px 16px",
+                  fontSize: "0.76rem",
+                  gap: "9px",
+                  borderColor: "rgba(37, 211, 102, 0.42)",
+                  color: "#5EEAD4",
+                }}
               >
-                <MessageCircle size={14} />
+                <WhatsAppIcon size={16} />
                 <span>WhatsApp</span>
               </a>
             </div>

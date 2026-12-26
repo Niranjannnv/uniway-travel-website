@@ -79,18 +79,22 @@ async function notifyOwnerOnWhatsApp(payload: {
           type: "template",
           template: {
             name: cloudTemplate,
-            language: { code: "en" },
-            components: [
-              {
-                type: "body",
-                parameters: [
-                  { type: "text", text: payload.fullName },
-                  { type: "text", text: payload.phoneNumber },
-                  { type: "text", text: payload.email },
-                  { type: "text", text: payload.message.slice(0, 900) },
-                ],
-              },
-            ],
+            language: { code: cloudTemplate === "hello_world" ? "en_US" : "en" },
+            ...(cloudTemplate === "hello_world"
+              ? {}
+              : {
+                  components: [
+                    {
+                      type: "body",
+                      parameters: [
+                        { type: "text", text: payload.fullName },
+                        { type: "text", text: payload.phoneNumber },
+                        { type: "text", text: payload.email },
+                        { type: "text", text: payload.message.slice(0, 900) },
+                      ],
+                    },
+                  ],
+                }),
           },
         }
       : {

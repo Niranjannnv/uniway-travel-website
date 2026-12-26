@@ -1,8 +1,9 @@
 "use client";
 
 import React from "react";
-import { ArrowRight, Car, Hotel, MapPin, MessageCircle } from "lucide-react";
+import { ArrowRight, Car, Hotel, MapPin } from "lucide-react";
 import { PackageItem } from "@/lib/site-schema";
+import { WhatsAppIcon } from "@/components/BrandIcons";
 
 export function PackageCard({
   pkg,
@@ -157,7 +158,7 @@ export function PackageCard({
           >
             <span>Request Custom Quote</span>
             <span className="uniway-btn-orb">
-              <MessageCircle size={14} />
+              <WhatsAppIcon size={15} useCurrentColor />
             </span>
           </a>
         </div>

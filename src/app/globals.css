@@ -1899,3 +1899,58 @@ button {
     transition: none !important;
   }
 }
+
+/* Crisp white light theme scoped exclusively to /admin/ dashboard */
+.admin-light-theme {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --popover: #ffffff;
+  --popover-foreground: #0f172a;
+  --primary: #0f766e;
+  --primary-foreground: #ffffff;
+  --secondary: #f1f5f9;
+  --secondary-foreground: #0f172a;
+  --muted: #f1f5f9;
+  --muted-foreground: #475569;
+  --accent: #f0fdfa;
+  --accent-foreground: #0f766e;
+  --border: #e2e8f0;
+  --input: #cbd5e1;
+  --ring: #0d9488;
+  color-scheme: light;
+}
+
+.admin-light-theme [class*="border-white/"] {
+  border-color: #e2e8f0 !important;
+}
+
+.admin-light-theme [class*="bg-background/"] {
+  background-color: #f8fafc !important;
+}
+
+.admin-light-theme [class*="bg-card/"] {
+  background-color: #ffffff !important;
+}
+
+.admin-light-theme .text-white {
+  color: #0f172a !important;
+}
+
+.admin-light-theme .text-teal-300,
+.admin-light-theme .text-teal-200 {
+  color: #0f766e !important;
+}
+
+.admin-light-theme .text-red-300 {
+  color: #dc2626 !important;
+}
+
+.admin-light-theme input,
+.admin-light-theme textarea,
+.admin-light-theme select {
+  background-color: #ffffff;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}

@@ -1,7 +1,15 @@
 "use client";
 
 import React, { useRef, useState } from "react";
-import { Image as ImageIcon, Loader2, Plus, Trash2, Upload } from "lucide-react";
+import {
+  Film,
+  Image as ImageIcon,
+  Loader2,
+  Plus,
+  Search,
+  Trash2,
+  Upload,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -141,13 +149,17 @@ export function StringListEditor({
   );
 }
 
-export function ImagePickerField({
+type MediaKind = "image" | "video";
+
+function MediaPickerField({
+  kind,
   label,
   value,
   onChange,
   mediaList,
   onMediaUploaded,
 }: {
+  kind: MediaKind;
   label: string;
   value: string;
   onChange: (nextUrl: string) => void;
@@ -155,9 +167,23 @@ export function ImagePickerField({
   onMediaUploaded: (url: string) => void;
 }) {
   const [pickerOpen, setPickerOpen] = useState(false);
+  const [search, setSearch] = useState("");
   const [uploading, setUploading] = useState(false);
   const [err, setErr] = useState("");
   const fileRef = useRef<HTMLInputElement | null>(null);
+
+  const isVideo = kind === "video";
+  const accept = isVideo
+    ? "video/mp4,video/webm"
+    : "image/jpeg,image/png,image/webp";
+  const placeholder = isVideo ? "/videos/..." : "/images/...";
+  const prefix = isVideo ? "/videos/" : "/images/";
+
+  const filteredList = search.trim()
+    ? mediaList.filter((u) =>
+        u.toLowerCase().includes(search.trim().toLowerCase())
+      )
+    : mediaList;
 
   const handleUpload = async (file: File) => {
     setErr("");
@@ -188,27 +214,43 @@ export function ImagePickerField({
     <div className="flex flex-col gap-2">
       <Label>{label}</Label>
       <div className="flex flex-wrap items-center gap-2">
-        {value && (
-          <img
-            src={value}
-            alt="Preview"
-            className="h-9 w-14 shrink-0 rounded-lg border border-white/20 object-cover"
-          />
-        )}
+        {value &&
+          (isVideo ? (
+            <video
+              src={value}
+              muted
+              playsInline
+              className="h-10 w-16 shrink-0 rounded-lg border border-white/20 bg-black object-cover"
+            />
+          ) : (
+            <img
+              src={value}
+              alt="Preview"
+              className="h-10 w-16 shrink-0 rounded-lg border border-white/20 object-cover"
+            />
+          ))}
         <Input
           type="text"
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          placeholder="/images/..."
-          className="min-w-[200px] flex-1"
+          placeholder={placeholder}
+          className="min-w-[180px] flex-1"
         />
         <Button
           type="button"
           variant="outline"
           size="sm"
-          onClick={() => setPickerOpen(true)}
+          onClick={() => {
+            setSearch("");
+            setPickerOpen(true);
+          }}
         >
-          <ImageIcon className="size-4" /> Library
+          {isVideo ? (
+            <Film className="size-4" />
+          ) : (
+            <ImageIcon className="size-4" />
+          )}{" "}
+          Library
         </Button>
         <Button
           type="button"
@@ -222,12 +264,12 @@ export function ImagePickerField({
           ) : (
             <Upload className="size-4" />
           )}
-          Upload
+          {uploading ? "Uploading..." : "Upload"}
         </Button>
         <input
           ref={fileRef}
           type="file"
-          accept="image/jpeg,image/png,image/webp"
+          accept={accept}
           className="hidden"
           onChange={(e) => {
             const f = e.target.files?.[0];
@@ -239,38 +281,135 @@ export function ImagePickerField({
       {err && <span className="text-xs text-red-300">{err}</span>}
 
       <Dialog open={pickerOpen} onOpenChange={setPickerOpen}>
-        <DialogContent>
+        <DialogContent className="max-w-3xl">
           <DialogHeader>
-            <DialogTitle>Select Media Asset</DialogTitle>
+            <DialogTitle>
+              {isVideo ? "Select Video Asset" : "Select Image Asset"} (
+              {filteredList.length})
+            </DialogTitle>
           </DialogHeader>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
-            {mediaList.map((imgUrl) => (
-              <button
-                key={imgUrl}
-                type="button"
-                onClick={() => {
-                  onChange(imgUrl);
-                  setPickerOpen(false);
-                }}
-                className={`overflow-hidden rounded-xl border bg-background text-left transition-all ${
-                  value === imgUrl
-                    ? "border-2 border-teal-400 ring-2 ring-teal-400/30"
-                    : "border-white/12 hover:border-white/30"
-                }`}
-              >
-                <img
-                  src={imgUrl}
-                  alt={imgUrl}
-                  className="h-24 w-full object-cover"
-                />
-                <div className="truncate px-2 py-1.5 text-[11px] text-muted-foreground">
-                  {imgUrl.replace("/images/", "")}
-                </div>
-              </button>
-            ))}
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="relative flex-1 min-w-[200px]">
+              <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+              <Input
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder={`Filter ${isVideo ? "videos" : "images"} by filename...`}
+                className="pl-9"
+              />
+            </div>
+            <Button
+              type="button"
+              variant="accent"
+              size="sm"
+              disabled={uploading}
+              onClick={() => fileRef.current?.click()}
+            >
+              {uploading ? (
+                <Loader2 className="size-4 animate-spin" />
+              ) : (
+                <Upload className="size-4" />
+              )}
+              Upload New
+            </Button>
           </div>
+
+          {filteredList.length === 0 ? (
+            <div className="rounded-xl border border-dashed border-white/15 bg-background/40 px-4 py-8 text-center text-sm text-muted-foreground">
+              {mediaList.length === 0
+                ? `No ${isVideo ? "videos" : "images"} found yet. Click "Upload New" to add one.`
+                : "No assets match your search."}
+            </div>
+          ) : (
+            <div className="grid max-h-[55vh] grid-cols-2 gap-3 overflow-y-auto pr-1 sm:grid-cols-3 md:grid-cols-4">
+              {filteredList.map((assetUrl) => (
+                <button
+                  key={assetUrl}
+                  type="button"
+                  onClick={() => {
+                    onChange(assetUrl);
+                    setPickerOpen(false);
+                  }}
+                  className={`overflow-hidden rounded-xl border bg-background text-left transition-all ${
+                    value === assetUrl
+                      ? "border-2 border-teal-400 ring-2 ring-teal-400/30"
+                      : "border-white/12 hover:border-white/30"
+                  }`}
+                >
+                  {isVideo ? (
+                    <video
+                      src={assetUrl}
+                      muted
+                      playsInline
+                      preload="metadata"
+                      className="h-24 w-full bg-black object-cover"
+                    />
+                  ) : (
+                    <img
+                      src={assetUrl}
+                      alt={assetUrl}
+                      className="h-24 w-full object-cover"
+                    />
+                  )}
+                  <div className="truncate px-2 py-1.5 text-[11px] text-muted-foreground">
+                    {assetUrl.replace(prefix, "")}
+                  </div>
+                </button>
+              ))}
+            </div>
+          )}
         </DialogContent>
       </Dialog>
     </div>
+  );
+}
+
+export function ImagePickerField({
+  label,
+  value,
+  onChange,
+  mediaList,
+  onMediaUploaded,
+}: {
+  label: string;
+  value: string;
+  onChange: (nextUrl: string) => void;
+  mediaList: string[];
+  onMediaUploaded: (url: string) => void;
+}) {
+  return (
+    <MediaPickerField
+      kind="image"
+      label={label}
+      value={value}
+      onChange={onChange}
+      mediaList={mediaList}
+      onMediaUploaded={onMediaUploaded}
+    />
+  );
+}
+
+export function VideoPickerField({
+  label,
+  value,
+  onChange,
+  videoList,
+  onVideoUploaded,
+}: {
+  label: string;
+  value: string;
+  onChange: (nextUrl: string) => void;
+  videoList: string[];
+  onVideoUploaded: (url: string) => void;
+}) {
+  return (
+    <MediaPickerField
+      kind="video"
+      label={label}
+      value={value}
+      onChange={onChange}
+      mediaList={videoList}
+      onMediaUploaded={onVideoUploaded}
+    />
   );
 }

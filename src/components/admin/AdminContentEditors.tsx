@@ -1,7 +1,22 @@
 "use client";
 
 import React, { useRef, useState } from "react";
-import { Download, KeyRound, Plus, ShieldCheck, Trash2, Upload } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowUp,
+  Check,
+  Copy,
+  Download,
+  Film,
+  Image as ImageIcon,
+  KeyRound,
+  Loader2,
+  Plus,
+  Search,
+  ShieldCheck,
+  Trash2,
+  Upload,
+} from "lucide-react";
 import {
   AboutChapter,
   CardCopy,
@@ -17,6 +32,7 @@ import {
   ImagePickerField,
   StringListEditor,
   ToggleSwitch,
+  VideoPickerField,
 } from "@/components/admin/AdminUiPrimitives";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
@@ -243,24 +259,177 @@ export function SiteSettingsEditor({
   );
 }
 
+type HeroVideoClip = { id: string; src: string; type: string; poster: string };
+
+function HeroVideoListEditor({
+  title,
+  subtitle,
+  clips,
+  onChange,
+  mediaList,
+  videoList,
+  onMediaUploaded,
+  onVideoUploaded,
+  fallbackPoster,
+}: {
+  title: string;
+  subtitle: string;
+  clips: HeroVideoClip[];
+  onChange: (next: HeroVideoClip[]) => void;
+  mediaList: string[];
+  videoList: string[];
+  onMediaUploaded: (url: string) => void;
+  onVideoUploaded: (url: string) => void;
+  fallbackPoster: string;
+}) {
+  const moveClip = (idx: number, dir: -1 | 1) => {
+    const target = idx + dir;
+    if (target < 0 || target >= clips.length) return;
+    const copy = [...clips];
+    const [item] = copy.splice(idx, 1);
+    copy.splice(target, 0, item);
+    onChange(copy);
+  };
+
+  const patchClip = (idx: number, patch: Partial<HeroVideoClip>) => {
+    onChange(clips.map((c, i) => (i === idx ? { ...c, ...patch } : c)));
+  };
+
+  return (
+    <div className="flex flex-col gap-3 rounded-xl border border-white/10 bg-background/40 p-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h4 className="text-sm font-semibold text-foreground">
+            {title} ({clips.length})
+          </h4>
+          <p className="text-xs text-muted-foreground">{subtitle}</p>
+        </div>
+        <Button
+          type="button"
+          size="sm"
+          variant="outline"
+          onClick={() =>
+            onChange([
+              ...clips,
+              {
+                id: `clip-${Date.now()}`,
+                src: videoList[0] || "",
+                type: "video/mp4",
+                poster: fallbackPoster || "",
+              },
+            ])
+          }
+        >
+          <Plus className="size-4" /> Add Video Clip
+        </Button>
+      </div>
+
+      {clips.length === 0 ? (
+        <div className="rounded-lg border border-dashed border-white/15 px-4 py-5 text-center text-xs text-muted-foreground">
+          No video clips configured. The fallback poster image will be shown.
+        </div>
+      ) : (
+        <div className="flex flex-col gap-3">
+          {clips.map((clip, idx) => (
+            <div
+              key={clip.id || idx}
+              className="flex flex-col gap-3 rounded-xl border border-white/10 bg-card/70 p-3.5"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <Badge variant="outline" className="text-xs">
+                  Clip #{idx + 1} • {clip.type || "video/mp4"}
+                </Badge>
+                <div className="flex items-center gap-1">
+                  <Button
+                    type="button"
+                    size="icon-sm"
+                    variant="outline"
+                    disabled={idx === 0}
+                    onClick={() => moveClip(idx, -1)}
+                    title="Move Up"
+                  >
+                    <ArrowUp className="size-3.5" />
+                  </Button>
+                  <Button
+                    type="button"
+                    size="icon-sm"
+                    variant="outline"
+                    disabled={idx === clips.length - 1}
+                    onClick={() => moveClip(idx, 1)}
+                    title="Move Down"
+                  >
+                    <ArrowDown className="size-3.5" />
+                  </Button>
+                  <Button
+                    type="button"
+                    size="icon-sm"
+                    variant="destructive"
+                    onClick={() =>
+                      onChange(clips.filter((_, i) => i !== idx))
+                    }
+                    title="Remove Clip"
+                  >
+                    <Trash2 className="size-3.5" />
+                  </Button>
+                </div>
+              </div>
+
+              <VideoPickerField
+                label="Video File (MP4 or WEBM)"
+                value={clip.src}
+                onChange={(url) =>
+                  patchClip(idx, {
+                    src: url,
+                    type: url.toLowerCase().endsWith(".webm")
+                      ? "video/webm"
+                      : "video/mp4",
+                  })
+                }
+                videoList={videoList}
+                onVideoUploaded={onVideoUploaded}
+              />
+
+              <ImagePickerField
+                label="Clip Poster Image (shown before video plays)"
+                value={clip.poster}
+                onChange={(url) => patchClip(idx, { poster: url })}
+                mediaList={mediaList}
+                onMediaUploaded={onMediaUploaded}
+              />
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function HomePageEditor({
   cms,
   onChange,
   mediaList,
+  videoList = [],
   onMediaUploaded,
+  onVideoUploaded,
 }: {
   cms: SiteCmsData;
   onChange: (next: SiteCmsData) => void;
   mediaList: string[];
+  videoList?: string[];
   onMediaUploaded: (url: string) => void;
+  onVideoUploaded?: (url: string) => void;
 }) {
   const h = cms.homePage;
   const patchHome = (next: Partial<typeof h>) =>
     onChange({ ...cms, homePage: { ...h, ...next } });
+  const handleVideoUploaded = onVideoUploaded ?? onMediaUploaded;
 
   return (
     <div className="flex flex-col gap-5">
-      <AdminCard title="Hero Banner">
+      <AdminCard
+        title="Hero Banner & Background Videos"
+        subtitle="Edit hero text, fallback poster, and rotating desktop/mobile background videos"
+      >
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <Field label="Main Headline">
             <Input
@@ -328,6 +497,35 @@ export function HomePageEditor({
           mediaList={mediaList}
           onMediaUploaded={onMediaUploaded}
         />
+
+        <div className="grid grid-cols-1 gap-4 pt-2 xl:grid-cols-2">
+          <HeroVideoListEditor
+            title="Desktop Hero Videos"
+            subtitle="Played in sequence on desktop screens"
+            clips={h.hero.desktopVideos || []}
+            onChange={(next) =>
+              patchHome({ hero: { ...h.hero, desktopVideos: next } })
+            }
+            mediaList={mediaList}
+            videoList={videoList}
+            onMediaUploaded={onMediaUploaded}
+            onVideoUploaded={handleVideoUploaded}
+            fallbackPoster={h.hero.fallbackPoster}
+          />
+          <HeroVideoListEditor
+            title="Mobile Hero Videos"
+            subtitle="Played in sequence on mobile screens"
+            clips={h.hero.mobileVideos || []}
+            onChange={(next) =>
+              patchHome({ hero: { ...h.hero, mobileVideos: next } })
+            }
+            mediaList={mediaList}
+            videoList={videoList}
+            onMediaUploaded={onMediaUploaded}
+            onVideoUploaded={handleVideoUploaded}
+            fallbackPoster={h.hero.fallbackPoster}
+          />
+        </div>
       </AdminCard>
 
       <AdminCard title="Our Story & Counters">
@@ -993,19 +1191,31 @@ export function TestimonialsEditor({
 
 export function MediaLibraryPanel({
   mediaList,
+  videoList = [],
   onMediaUploaded,
+  onVideoUploaded,
+  onMediaDeleted,
 }: {
   mediaList: string[];
+  videoList?: string[];
   onMediaUploaded: (url: string) => void;
+  onVideoUploaded?: (url: string) => void;
+  onMediaDeleted?: (url: string, kind: "image" | "video") => void;
 }) {
+  const [filterKind, setFilterKind] = useState<"all" | "image" | "video">("all");
+  const [search, setSearch] = useState("");
   const [copied, setCopied] = useState("");
-  const [uploading, setUploading] = useState(false);
+  const [uploadingKind, setUploadingKind] = useState<"image" | "video" | null>(
+    null
+  );
+  const [deletingUrl, setDeletingUrl] = useState("");
   const [err, setErr] = useState("");
-  const inputRef = useRef<HTMLInputElement | null>(null);
+  const imageInputRef = useRef<HTMLInputElement | null>(null);
+  const videoInputRef = useRef<HTMLInputElement | null>(null);
 
-  const handleUpload = async (file: File) => {
+  const handleUpload = async (file: File, kind: "image" | "video") => {
     setErr("");
-    setUploading(true);
+    setUploadingKind(kind);
     try {
       const fd = new FormData();
       fd.append("file", file);
@@ -1013,85 +1223,257 @@ export function MediaLibraryPanel({
       const json = (await res.json()) as {
         ok?: boolean;
         url?: string;
+        kind?: "image" | "video";
         error?: string;
       };
       if (!res.ok || !json.ok || !json.url) {
         setErr(json.error || "Upload failed");
         return;
       }
-      onMediaUploaded(json.url);
+      if (json.kind === "video") {
+        (onVideoUploaded ?? onMediaUploaded)(json.url);
+      } else {
+        onMediaUploaded(json.url);
+      }
     } catch {
       setErr("Upload failed");
     } finally {
-      setUploading(false);
+      setUploadingKind(null);
     }
   };
 
+  const handleDelete = async (url: string, kind: "image" | "video") => {
+    setErr("");
+    setDeletingUrl(url);
+    try {
+      const res = await fetch("/api/admin/upload/", {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ url }),
+      });
+      const json = (await res.json()) as { ok?: boolean; error?: string };
+      if (!res.ok || !json.ok) {
+        setErr(json.error || "Delete failed");
+        return;
+      }
+      onMediaDeleted?.(url, kind);
+    } catch {
+      setErr("Network error deleting asset.");
+    } finally {
+      setDeletingUrl("");
+    }
+  };
+
+  const items: { url: string; kind: "image" | "video" }[] = [
+    ...mediaList.map((url) => ({ url, kind: "image" as const })),
+    ...videoList.map((url) => ({ url, kind: "video" as const })),
+  ].filter((item) => {
+    if (filterKind !== "all" && item.kind !== filterKind) return false;
+    if (
+      search.trim() &&
+      !item.url.toLowerCase().includes(search.trim().toLowerCase())
+    ) {
+      return false;
+    }
+    return true;
+  });
+
   return (
     <AdminCard
-      title={`Media Library (${mediaList.length} Images)`}
-      subtitle="Upload JPG, PNG, or WEBP up to 8 MB — click any asset to copy its path"
+      title={`Media Library (${mediaList.length} Images • ${videoList.length} Videos)`}
+      subtitle="Upload JPG/PNG/WEBP images (up to 8 MB) or MP4/WEBM videos (up to 50 MB)"
       action={
-        <>
+        <div className="flex flex-wrap items-center gap-2">
           <Button
             type="button"
             size="sm"
-            disabled={uploading}
-            onClick={() => inputRef.current?.click()}
+            disabled={uploadingKind !== null}
+            onClick={() => imageInputRef.current?.click()}
           >
-            <Upload className="size-4" />
-            {uploading ? "Uploading..." : "Upload Image"}
+            {uploadingKind === "image" ? (
+              <Loader2 className="size-4 animate-spin" />
+            ) : (
+              <ImageIcon className="size-4" />
+            )}
+            {uploadingKind === "image" ? "Uploading..." : "Upload Image"}
+          </Button>
+          <Button
+            type="button"
+            size="sm"
+            variant="accent"
+            disabled={uploadingKind !== null}
+            onClick={() => videoInputRef.current?.click()}
+          >
+            {uploadingKind === "video" ? (
+              <Loader2 className="size-4 animate-spin" />
+            ) : (
+              <Film className="size-4" />
+            )}
+            {uploadingKind === "video" ? "Uploading..." : "Upload Video"}
           </Button>
           <input
-            ref={inputRef}
+            ref={imageInputRef}
             type="file"
             accept="image/jpeg,image/png,image/webp"
             className="hidden"
             onChange={(e) => {
               const f = e.target.files?.[0];
-              if (f) handleUpload(f);
+              if (f) handleUpload(f, "image");
               e.target.value = "";
             }}
           />
-        </>
+          <input
+            ref={videoInputRef}
+            type="file"
+            accept="video/mp4,video/webm"
+            className="hidden"
+            onChange={(e) => {
+              const f = e.target.files?.[0];
+              if (f) handleUpload(f, "video");
+              e.target.value = "";
+            }}
+          />
+        </div>
       }
     >
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-1.5">
+          {(
+            [
+              { id: "all", label: `All (${mediaList.length + videoList.length})` },
+              { id: "image", label: `Images (${mediaList.length})` },
+              { id: "video", label: `Videos (${videoList.length})` },
+            ] as const
+          ).map((tab) => (
+            <Button
+              key={tab.id}
+              type="button"
+              size="sm"
+              variant={filterKind === tab.id ? "accent" : "outline"}
+              onClick={() => setFilterKind(tab.id)}
+              className="h-8 rounded-lg text-xs"
+            >
+              {tab.label}
+            </Button>
+          ))}
+        </div>
+
+        <div className="relative min-w-[220px] flex-1 sm:max-w-xs">
+          <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+          <Input
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search by filename or path..."
+            className="h-8 pl-9 text-xs"
+          />
+        </div>
+      </div>
+
       {err && (
         <Alert variant="destructive">
           <AlertDescription>{err}</AlertDescription>
         </Alert>
       )}
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
-        {mediaList.map((imgUrl) => (
-          <button
-            key={imgUrl}
-            type="button"
-            onClick={() => {
-              navigator.clipboard?.writeText(imgUrl);
-              setCopied(imgUrl);
-              setTimeout(() => setCopied(""), 1800);
-            }}
-            className={`overflow-hidden rounded-xl border bg-background text-left transition-all ${
-              copied === imgUrl
-                ? "border-teal-400 ring-2 ring-teal-400/25"
-                : "border-white/12 hover:border-white/30"
-            }`}
-          >
-            <img
-              src={imgUrl}
-              alt={imgUrl}
-              className="h-28 w-full object-cover"
-            />
-            <div
-              className={`truncate px-2.5 py-2 text-[11px] ${
-                copied === imgUrl ? "text-teal-300" : "text-muted-foreground"
-              }`}
-            >
-              {copied === imgUrl ? "Copied path!" : imgUrl}
-            </div>
-          </button>
-        ))}
-      </div>
+
+      {items.length === 0 ? (
+        <div className="rounded-xl border border-dashed border-white/15 bg-background/40 px-4 py-10 text-center text-sm text-muted-foreground">
+          No media assets match this filter.
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+          {items.map(({ url, kind }) => {
+            const isUpload =
+              url.startsWith("/images/uploads/") ||
+              url.startsWith("/videos/uploads/");
+            const isCopied = copied === url;
+
+            return (
+              <div
+                key={url}
+                className={`flex flex-col overflow-hidden rounded-xl border bg-background transition-all ${
+                  isCopied
+                    ? "border-teal-400 ring-2 ring-teal-400/25"
+                    : "border-white/12 hover:border-white/25"
+                }`}
+              >
+                <div className="relative h-32 w-full bg-black/70">
+                  {kind === "video" ? (
+                    <video
+                      src={url}
+                      muted
+                      playsInline
+                      controls
+                      preload="metadata"
+                      className="h-full w-full object-cover"
+                    />
+                  ) : (
+                    <img
+                      src={url}
+                      alt={url}
+                      className="h-full w-full object-cover"
+                    />
+                  )}
+                  <Badge
+                    variant="secondary"
+                    className="pointer-events-none absolute left-2 top-2 bg-black/70 text-[10px] uppercase text-white"
+                  >
+                    {kind}
+                  </Badge>
+                </div>
+
+                <div className="flex flex-1 flex-col justify-between gap-2 p-2.5">
+                  <div
+                    className="truncate text-[11px] text-muted-foreground"
+                    title={url}
+                  >
+                    {url}
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant={isCopied ? "accent" : "outline"}
+                      className="h-7 flex-1 text-[11px]"
+                      onClick={() => {
+                        navigator.clipboard?.writeText(url);
+                        setCopied(url);
+                        setTimeout(() => setCopied(""), 1800);
+                      }}
+                    >
+                      {isCopied ? (
+                        <>
+                          <Check className="size-3.5" /> Copied
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="size-3.5" /> Copy Path
+                        </>
+                      )}
+                    </Button>
+                    {isUpload && onMediaDeleted && (
+                      <Button
+                        type="button"
+                        size="icon-sm"
+                        variant="destructive"
+                        disabled={deletingUrl === url}
+                        onClick={() => handleDelete(url, kind)}
+                        title="Delete uploaded file"
+                        className="h-7 w-7"
+                      >
+                        {deletingUrl === url ? (
+                          <Loader2 className="size-3.5 animate-spin" />
+                        ) : (
+                          <Trash2 className="size-3.5" />
+                        )}
+                      </Button>
+                    )}
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
     </AdminCard>
   );
 }

@@ -14,12 +14,14 @@ import {
   Loader2,
   LogOut,
   Package,
+  Radio,
   RefreshCw,
   Save,
   Search,
   Settings,
   Shield,
   Star,
+  Users,
 } from "lucide-react";
 import { CustomerEnquiry, SiteCmsData } from "@/lib/site-schema";
 import { AdminLoginGate } from "@/components/admin/AdminLoginGate";
@@ -43,7 +45,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tabs, TabsContent } from "@/components/ui/tabs";
 
 type AdminTab =
   | "overview"
@@ -58,23 +60,42 @@ type AdminTab =
   | "seo"
   | "security";
 
-const TABS: {
+type NavItem = {
   id: AdminTab;
   label: string;
   icon: React.ComponentType<{ className?: string }>;
-}[] = [
-  { id: "overview", label: "Overview", icon: LayoutDashboard },
-  { id: "enquiries", label: "Enquiries", icon: Inbox },
-  { id: "settings", label: "Site & Contact", icon: Settings },
-  { id: "home", label: "Home Page", icon: Globe },
-  { id: "destinations", label: "Destinations", icon: Compass },
-  { id: "packages", label: "Packages", icon: Package },
-  { id: "about-contact", label: "About & FAQs", icon: BookOpen },
-  { id: "testimonials", label: "Reviews", icon: Star },
-  { id: "media", label: "Media Library", icon: ImageIcon },
-  { id: "seo", label: "SEO & Backup", icon: Search },
-  { id: "security", label: "Password & Auth", icon: Shield },
+};
+
+const NAV_GROUPS: { group: string; items: NavItem[] }[] = [
+  {
+    group: "Dashboard",
+    items: [
+      { id: "overview", label: "Overview", icon: LayoutDashboard },
+      { id: "enquiries", label: "Enquiries", icon: Inbox },
+    ],
+  },
+  {
+    group: "Website Pages",
+    items: [
+      { id: "home", label: "Home & Videos", icon: Globe },
+      { id: "destinations", label: "Destinations", icon: Compass },
+      { id: "packages", label: "Packages", icon: Package },
+      { id: "about-contact", label: "About & FAQs", icon: BookOpen },
+      { id: "testimonials", label: "Reviews", icon: Star },
+    ],
+  },
+  {
+    group: "Assets & Settings",
+    items: [
+      { id: "media", label: "Media Library", icon: ImageIcon },
+      { id: "settings", label: "Site & Contact", icon: Settings },
+      { id: "seo", label: "SEO & Backup", icon: Search },
+      { id: "security", label: "Password & Auth", icon: Shield },
+    ],
+  },
 ];
+
+const TABS: NavItem[] = NAV_GROUPS.flatMap((g) => g.items);
 
 export default function AdminDashboardPage() {
   const router = useRouter();
@@ -86,6 +107,11 @@ export default function AdminDashboardPage() {
   const [cms, setCms] = useState<SiteCmsData | null>(null);
   const [enquiries, setEnquiries] = useState<CustomerEnquiry[]>([]);
   const [mediaList, setMediaList] = useState<string[]>([]);
+  const [videoList, setVideoList] = useState<string[]>([]);
+  const [onlineCount, setOnlineCount] = useState(0);
+  const [onlinePages, setOnlinePages] = useState<Record<string, number>>({});
+  const [autoRefresh, setAutoRefresh] = useState(true);
+  const [lastSync, setLastSync] = useState("");
   const [loadingData, setLoadingData] = useState(false);
   const [dirty, setDirty] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -99,10 +125,11 @@ export default function AdminDashboardPage() {
   const loadWorkspace = useCallback(async () => {
     setLoadingData(true);
     try {
-      const [contentRes, enqRes, mediaRes] = await Promise.all([
+      const [contentRes, enqRes, mediaRes, presenceRes] = await Promise.all([
         fetch("/api/admin/content/", { cache: "no-store" }),
         fetch("/api/admin/enquiries/", { cache: "no-store" }),
         fetch("/api/admin/upload/", { cache: "no-store" }),
+        fetch("/api/presence/", { cache: "no-store" }),
       ]);
 
       if (contentRes.status === 401) {
@@ -121,6 +148,12 @@ export default function AdminDashboardPage() {
       const mediaJson = (await mediaRes.json()) as {
         ok?: boolean;
         images?: string[];
+        videos?: string[];
+      };
+      const presenceJson = (await presenceRes.json()) as {
+        ok?: boolean;
+        onlineCount?: number;
+        pages?: Record<string, number>;
       };
 
       if (contentJson.ok && contentJson.data) {
@@ -133,12 +166,75 @@ export default function AdminDashboardPage() {
       if (mediaJson.ok && Array.isArray(mediaJson.images)) {
         setMediaList(mediaJson.images);
       }
+      if (mediaJson.ok && Array.isArray(mediaJson.videos)) {
+        setVideoList(mediaJson.videos);
+      }
+      if (presenceJson.ok && typeof presenceJson.onlineCount === "number") {
+        setOnlineCount(presenceJson.onlineCount);
+        setOnlinePages(presenceJson.pages || {});
+      }
+      setLastSync(new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" }));
     } catch {
       showToast(false, "Failed to load admin workspace.");
     } finally {
       setLoadingData(false);
     }
   }, [showToast]);
+
+  const refreshLive = useCallback(async () => {
+    try {
+      const requests: Promise<Response>[] = [
+        fetch("/api/presence/", { cache: "no-store" }),
+        fetch("/api/admin/enquiries/", { cache: "no-store" }),
+        fetch("/api/admin/upload/", { cache: "no-store" }),
+      ];
+      if (!dirty) {
+        requests.push(fetch("/api/admin/content/", { cache: "no-store" }));
+      }
+
+      const [presenceRes, enqRes, mediaRes, contentRes] = await Promise.all(requests);
+      if (presenceRes.status === 401 || enqRes.status === 401) {
+        setAuthenticated(false);
+        return;
+      }
+
+      const [presenceJson, enqJson, mediaJson] = (await Promise.all([
+        presenceRes.json(),
+        enqRes.json(),
+        mediaRes.json(),
+      ])) as [
+        { ok?: boolean; onlineCount?: number; pages?: Record<string, number> },
+        { ok?: boolean; enquiries?: CustomerEnquiry[] },
+        { ok?: boolean; images?: string[]; videos?: string[] },
+      ];
+
+      if (presenceJson.ok && typeof presenceJson.onlineCount === "number") {
+        setOnlineCount(presenceJson.onlineCount);
+        setOnlinePages(presenceJson.pages || {});
+      }
+      if (enqJson.ok && Array.isArray(enqJson.enquiries)) {
+        setEnquiries(enqJson.enquiries);
+      }
+      if (mediaJson.ok && Array.isArray(mediaJson.images)) {
+        setMediaList(mediaJson.images);
+      }
+      if (mediaJson.ok && Array.isArray(mediaJson.videos)) {
+        setVideoList(mediaJson.videos);
+      }
+      if (contentRes && !dirty) {
+        const contentJson = (await contentRes.json()) as {
+          ok?: boolean;
+          data?: SiteCmsData;
+        };
+        if (contentJson.ok && contentJson.data) {
+          setCms(contentJson.data);
+        }
+      }
+      setLastSync(new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" }));
+    } catch {
+      // Silent background refresh
+    }
+  }, [dirty]);
 
   useEffect(() => {
     let active = true;
@@ -168,6 +264,16 @@ export default function AdminDashboardPage() {
       loadWorkspace();
     }
   }, [authenticated, loadWorkspace]);
+
+  useEffect(() => {
+    if (!authenticated || !autoRefresh) return;
+    const timer = window.setInterval(() => {
+      if (document.visibilityState === "visible") {
+        refreshLive();
+      }
+    }, 15_000);
+    return () => window.clearInterval(timer);
+  }, [authenticated, autoRefresh, refreshLive]);
 
   const handleSave = async (overrideData?: SiteCmsData) => {
     const payload = overrideData || cms;
@@ -278,22 +384,26 @@ export default function AdminDashboardPage() {
     : 0;
 
   return (
-    <div className="min-h-dvh bg-background pb-16 text-foreground">
+    <div className="admin-light-theme min-h-dvh bg-slate-50 pb-16 text-slate-900">
       {/* Top Sticky Admin Header */}
-      <header className="sticky top-0 z-40 border-b border-white/12 bg-background/90 px-4 py-3 backdrop-blur-xl">
+      <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 px-4 py-3 shadow-xs backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="flex size-9 items-center justify-center rounded-xl bg-gradient-to-br from-amber-200 to-amber-500 font-bold text-slate-950">
-              U
+            <div className="flex size-9 items-center justify-center rounded-xl border border-slate-200 bg-white shadow-xs">
+              <img
+                src="/images/uniway-emblem.png"
+                alt="Uniway"
+                className="size-6 object-contain"
+              />
             </div>
             <div>
               <div
-                className="text-lg font-medium text-white"
+                className="text-lg font-semibold text-slate-900"
                 style={{ fontFamily: "var(--font-heading)" }}
               >
                 Uniway Travel Admin CMS
               </div>
-              <div className="flex items-center gap-2 font-mono text-[11px] text-muted-foreground">
+              <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-slate-500">
                 <span>Signed in as {username}</span>
                 <span>•</span>
                 <Badge
@@ -306,11 +416,25 @@ export default function AdminDashboardPage() {
                     ? "MAINTENANCE MODE"
                     : "PUBLIC LIVE"}
                 </Badge>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700">
+                  <span className="size-1.5 animate-pulse rounded-full bg-emerald-500" />
+                  {onlineCount} Online Now
+                </span>
               </div>
             </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            <Button
+              variant={autoRefresh ? "accent" : "outline"}
+              size="sm"
+              onClick={() => setAutoRefresh((v) => !v)}
+              title={lastSync ? `Last synced at ${lastSync}` : "Auto-refresh every 15s"}
+            >
+              <Radio className={`size-3.5 ${autoRefresh ? "animate-pulse" : ""}`} />
+              {autoRefresh ? "Auto 15s" : "Auto Off"}
+            </Button>
+
             <Button variant="outline" size="sm" asChild>
               <Link href="/" target="_blank">
                 <ExternalLink className="size-3.5" /> View Site
@@ -356,24 +480,59 @@ export default function AdminDashboardPage() {
         <Tabs
           value={tab}
           onValueChange={(val) => setTab(val as AdminTab)}
-          className="gap-5"
+          className="grid grid-cols-1 gap-6 lg:grid-cols-[240px_1fr] lg:items-start"
         >
-          <TabsList>
-            {TABS.map((t) => {
-              const Icon = t.icon;
-              return (
-                <TabsTrigger key={t.id} value={t.id}>
-                  <Icon className="size-3.5" />
-                  <span>{t.label}</span>
-                  {t.id === "enquiries" && newEnqCount > 0 && (
-                    <Badge className="ml-0.5 px-1.5 py-0 text-[10px]">
-                      {newEnqCount}
-                    </Badge>
-                  )}
-                </TabsTrigger>
-              );
-            })}
-          </TabsList>
+          {/* Grouped Sidebar Navigation (Desktop) & Compact Group Bar (Mobile) */}
+          <aside className="rounded-2xl border border-white/12 bg-card/80 p-3 lg:sticky lg:top-20">
+            <nav className="flex flex-col gap-4" aria-label="Admin sections">
+              {NAV_GROUPS.map((group) => (
+                <div key={group.group} className="flex flex-col gap-1">
+                  <div className="px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
+                    {group.group}
+                  </div>
+                  <div className="grid grid-cols-2 gap-1 sm:grid-cols-3 lg:grid-cols-1">
+                    {group.items.map((t) => {
+                      const Icon = t.icon;
+                      const isActive = tab === t.id;
+                      return (
+                        <button
+                          key={t.id}
+                          type="button"
+                          onClick={() => setTab(t.id)}
+                          className={`flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-xs font-medium transition-all ${
+                            isActive
+                              ? "bg-teal-400/15 text-teal-200 ring-1 ring-teal-400/40"
+                              : "text-muted-foreground hover:bg-white/5 hover:text-foreground"
+                          }`}
+                        >
+                          <span className="flex items-center gap-2 truncate">
+                            <Icon
+                              className={`size-4 shrink-0 ${
+                                isActive ? "text-teal-300" : ""
+                              }`}
+                            />
+                            <span className="truncate">{t.label}</span>
+                          </span>
+                          {t.id === "enquiries" && newEnqCount > 0 && (
+                            <Badge className="px-1.5 py-0 text-[10px]">
+                              {newEnqCount}
+                            </Badge>
+                          )}
+                          {t.id === "media" && (
+                            <span className="font-mono text-[10px] opacity-70">
+                              {mediaList.length + videoList.length}
+                            </span>
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
+            </nav>
+          </aside>
+
+          <div className="min-w-0">
 
           {loadingData || !cms ? (
             <div className="flex items-center justify-center gap-2.5 py-16 text-sm text-muted-foreground">
@@ -383,8 +542,38 @@ export default function AdminDashboardPage() {
           ) : (
             <>
               <TabsContent value="overview" className="flex flex-col gap-5">
-                <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
-                  <Card className="border-white/12 bg-card/75">
+                <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-5">
+                  <Card className="border-emerald-200 bg-white shadow-xs">
+                    <CardHeader className="pb-1">
+                      <span className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-emerald-700">
+                        <Users className="size-3.5" /> Online Now
+                      </span>
+                    </CardHeader>
+                    <CardContent>
+                      <CardTitle className="flex items-baseline gap-2 text-3xl text-slate-900">
+                        <span>{onlineCount}</span>
+                        <span className="text-xs font-normal text-slate-500">
+                          live {onlineCount === 1 ? "visitor" : "visitors"}
+                        </span>
+                      </CardTitle>
+                      {Object.keys(onlinePages).length > 0 && (
+                        <div className="mt-2 flex flex-wrap gap-1">
+                          {Object.entries(onlinePages)
+                            .slice(0, 3)
+                            .map(([p, count]) => (
+                              <span
+                                key={p}
+                                className="rounded-md bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] text-slate-600"
+                              >
+                                {p}: {count}
+                              </span>
+                            ))}
+                        </div>
+                      )}
+                    </CardContent>
+                  </Card>
+
+                  <Card className="border-slate-200 bg-white shadow-xs">
                     <CardHeader className="pb-1">
                       <span className="font-mono text-[11px] uppercase tracking-wider text-teal-300">
                         Active Destinations
@@ -490,7 +679,17 @@ export default function AdminDashboardPage() {
                   cms={cms}
                   onChange={updateCms}
                   mediaList={mediaList}
-                  onMediaUploaded={(url) => setMediaList((prev) => [url, ...prev])}
+                  videoList={videoList}
+                  onMediaUploaded={(url) =>
+                    setMediaList((prev) =>
+                      prev.includes(url) ? prev : [url, ...prev]
+                    )
+                  }
+                  onVideoUploaded={(url) =>
+                    setVideoList((prev) =>
+                      prev.includes(url) ? prev : [url, ...prev]
+                    )
+                  }
                 />
               </TabsContent>
 
@@ -528,7 +727,24 @@ export default function AdminDashboardPage() {
               <TabsContent value="media">
                 <MediaLibraryPanel
                   mediaList={mediaList}
-                  onMediaUploaded={(url) => setMediaList((prev) => [url, ...prev])}
+                  videoList={videoList}
+                  onMediaUploaded={(url) =>
+                    setMediaList((prev) =>
+                      prev.includes(url) ? prev : [url, ...prev]
+                    )
+                  }
+                  onVideoUploaded={(url) =>
+                    setVideoList((prev) =>
+                      prev.includes(url) ? prev : [url, ...prev]
+                    )
+                  }
+                  onMediaDeleted={(url, kind) => {
+                    if (kind === "video") {
+                      setVideoList((prev) => prev.filter((u) => u !== url));
+                    } else {
+                      setMediaList((prev) => prev.filter((u) => u !== url));
+                    }
+                  }}
                 />
               </TabsContent>
 
@@ -545,6 +761,7 @@ export default function AdminDashboardPage() {
               </TabsContent>
             </>
           )}
+          </div>
         </Tabs>
       </div>
     </div>

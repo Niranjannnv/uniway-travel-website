@@ -1329,6 +1329,44 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
     "/images/destinations/maldives.jpg";
 
   useEffect(() => {
+    if (isAdminRoute) return;
+    let vid = "";
+    try {
+      vid = window.sessionStorage.getItem("uniway_vid") || "";
+      if (!vid) {
+        vid =
+          typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
+            ? crypto.randomUUID()
+            : `v-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+        window.sessionStorage.setItem("uniway_vid", vid);
+      }
+    } catch {
+      vid = `v-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+    }
+
+    const ping = () => {
+      if (document.visibilityState === "hidden") return;
+      fetch("/api/presence/", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: vid, path: pathname || "/" }),
+        keepalive: true,
+      }).catch(() => {});
+    };
+
+    ping();
+    const timer = window.setInterval(ping, 20_000);
+    const onVis = () => {
+      if (document.visibilityState === "visible") ping();
+    };
+    document.addEventListener("visibilitychange", onVis);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", onVis);
+    };
+  }, [isAdminRoute, pathname]);
+
+  useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     const sync = () => setReducedMotion(mq.matches);
     sync();

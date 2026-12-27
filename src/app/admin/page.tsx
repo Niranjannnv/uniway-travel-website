@@ -384,28 +384,28 @@ export default function AdminDashboardPage() {
     : 0;
 
   return (
-    <div className="admin-light-theme min-h-dvh bg-slate-50 pb-16 text-slate-900">
+    <div className="admin-light-theme min-h-dvh overflow-x-hidden bg-slate-50 pb-24 text-slate-900 lg:pb-16">
       {/* Top Sticky Admin Header */}
-      <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 px-4 py-3 shadow-xs backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <div className="flex size-9 items-center justify-center rounded-xl border border-slate-200 bg-white shadow-xs">
+      <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 px-3 py-2.5 shadow-xs backdrop-blur-xl sm:px-4 sm:py-3">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2.5 sm:gap-3">
+          <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
+            <div className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white shadow-xs">
               <img
                 src="/images/uniway-emblem.png"
                 alt="Uniway"
                 className="size-6 object-contain"
               />
             </div>
-            <div>
+            <div className="min-w-0">
               <div
-                className="text-lg font-semibold text-slate-900"
+                className="truncate text-base font-semibold text-slate-900 sm:text-lg"
                 style={{ fontFamily: "var(--font-heading)" }}
               >
                 Uniway Travel Admin CMS
               </div>
-              <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-slate-500">
-                <span>Signed in as {username}</span>
-                <span>•</span>
+              <div className="flex flex-wrap items-center gap-1.5 font-mono text-[10px] text-slate-500 sm:gap-2 sm:text-[11px]">
+                <span className="hidden sm:inline">Signed in as {username}</span>
+                <span className="hidden sm:inline">•</span>
                 <Badge
                   variant={
                     cms?.siteSettings.maintenanceMode ? "destructive" : "accent"
@@ -413,36 +413,45 @@ export default function AdminDashboardPage() {
                   className="px-2 py-0 text-[10px]"
                 >
                   {cms?.siteSettings.maintenanceMode
-                    ? "MAINTENANCE MODE"
-                    : "PUBLIC LIVE"}
+                    ? "MAINTENANCE"
+                    : "LIVE"}
                 </Badge>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700">
+                <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700">
                   <span className="size-1.5 animate-pulse rounded-full bg-emerald-500" />
-                  {onlineCount} Online Now
+                  {onlineCount} Online
                 </span>
               </div>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
             <Button
               variant={autoRefresh ? "accent" : "outline"}
               size="sm"
               onClick={() => setAutoRefresh((v) => !v)}
               title={lastSync ? `Last synced at ${lastSync}` : "Auto-refresh every 15s"}
+              className="h-8 px-2.5 text-xs"
             >
               <Radio className={`size-3.5 ${autoRefresh ? "animate-pulse" : ""}`} />
-              {autoRefresh ? "Auto 15s" : "Auto Off"}
+              <span className="hidden sm:inline">{autoRefresh ? "Auto 15s" : "Auto Off"}</span>
             </Button>
 
-            <Button variant="outline" size="sm" asChild>
-              <Link href="/" target="_blank">
-                <ExternalLink className="size-3.5" /> View Site
+            <Button variant="outline" size="sm" asChild className="h-8 px-2.5 text-xs">
+              <Link href="/" target="_blank" title="View Website">
+                <ExternalLink className="size-3.5" />
+                <span className="hidden sm:inline">View Site</span>
               </Link>
             </Button>
 
-            <Button variant="outline" size="sm" onClick={loadWorkspace}>
-              <RefreshCw className="size-3.5" /> Reload
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={loadWorkspace}
+              title="Reload"
+              className="h-8 px-2.5 text-xs"
+            >
+              <RefreshCw className="size-3.5" />
+              <span className="hidden sm:inline">Reload</span>
             </Button>
 
             <Button
@@ -450,40 +459,81 @@ export default function AdminDashboardPage() {
               variant={dirty ? "default" : "accent"}
               disabled={!cms || saving}
               onClick={() => handleSave()}
+              className="h-8 px-3 text-xs"
             >
               {saving ? (
                 <Loader2 className="size-3.5 animate-spin" />
               ) : (
                 <Save className="size-3.5" />
               )}
-              {saving
-                ? "Publishing..."
-                : dirty
-                ? "Save & Publish Live"
-                : "Saved Live"}
+              <span className="sm:hidden">{saving ? "..." : dirty ? "Publish" : "Saved"}</span>
+              <span className="hidden sm:inline">
+                {saving
+                  ? "Publishing..."
+                  : dirty
+                  ? "Save & Publish Live"
+                  : "Saved Live"}
+              </span>
             </Button>
 
-            <Button variant="destructive" size="sm" onClick={handleLogout}>
-              <LogOut className="size-3.5" /> Sign Out
+            <Button
+              variant="destructive"
+              size="sm"
+              onClick={handleLogout}
+              title="Sign Out"
+              className="h-8 px-2.5 text-xs"
+            >
+              <LogOut className="size-3.5" />
+              <span className="hidden sm:inline">Sign Out</span>
             </Button>
           </div>
         </div>
       </header>
 
-      <div className="mx-auto mt-5 flex max-w-7xl flex-col gap-5 px-4">
+      <div className="mx-auto mt-4 flex max-w-7xl flex-col gap-4 px-3 sm:mt-5 sm:gap-5 sm:px-4">
         {toast && (
           <Alert variant={toast.ok ? "success" : "destructive"}>
             <AlertDescription>{toast.msg}</AlertDescription>
           </Alert>
         )}
 
+        {/* Mobile Quick-Switch Section Bar */}
+        <div className="flex flex-col gap-2 lg:hidden">
+          <div className="flex items-center gap-2 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {TABS.map((t) => {
+              const Icon = t.icon;
+              const isActive = tab === t.id;
+              return (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => setTab(t.id)}
+                  className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-all ${
+                    isActive
+                      ? "border-teal-600 bg-teal-50 text-teal-800 shadow-xs"
+                      : "border-slate-200 bg-white text-slate-600"
+                  }`}
+                >
+                  <Icon className="size-3.5" />
+                  <span>{t.label}</span>
+                  {t.id === "enquiries" && newEnqCount > 0 && (
+                    <Badge className="ml-0.5 px-1.5 py-0 text-[10px]">
+                      {newEnqCount}
+                    </Badge>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
         <Tabs
           value={tab}
           onValueChange={(val) => setTab(val as AdminTab)}
           className="grid grid-cols-1 gap-6 lg:grid-cols-[240px_1fr] lg:items-start"
         >
-          {/* Grouped Sidebar Navigation (Desktop) & Compact Group Bar (Mobile) */}
-          <aside className="rounded-2xl border border-white/12 bg-card/80 p-3 lg:sticky lg:top-20">
+          {/* Grouped Sidebar Navigation (Desktop) */}
+          <aside className="hidden rounded-2xl border border-slate-200 bg-white p-3 shadow-xs lg:sticky lg:top-20 lg:block">
             <nav className="flex flex-col gap-4" aria-label="Admin sections">
               {NAV_GROUPS.map((group) => (
                 <div key={group.group} className="flex flex-col gap-1">
@@ -764,6 +814,30 @@ export default function AdminDashboardPage() {
           </div>
         </Tabs>
       </div>
+
+      {/* Mobile Sticky Bottom Publish Bar */}
+      {dirty && cms && (
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 px-4 py-3 shadow-[0_-8px_24px_rgba(15,23,42,0.08)] backdrop-blur-md lg:hidden">
+          <div className="mx-auto flex max-w-7xl items-center justify-between gap-3">
+            <span className="text-xs font-medium text-slate-700">
+              Unsaved changes ready
+            </span>
+            <Button
+              size="sm"
+              disabled={saving}
+              onClick={() => handleSave()}
+              className="bg-teal-700 text-white hover:bg-teal-800"
+            >
+              {saving ? (
+                <Loader2 className="size-3.5 animate-spin" />
+              ) : (
+                <Save className="size-3.5" />
+              )}
+              {saving ? "Publishing..." : "Save & Publish Live"}
+            </Button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

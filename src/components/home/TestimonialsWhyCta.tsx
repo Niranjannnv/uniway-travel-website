@@ -1,56 +1,189 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import Link from "next/link";
-import { ArrowRight, Star } from "lucide-react";
+import { ArrowRight, Quote, Star } from "lucide-react";
 import { useSiteContent } from "@/components/SiteContentContext";
+
+function getInitials(name: string): string {
+  const parts = name
+    .replace(/&/g, " ")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+  if (parts.length === 0) return "UT";
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+}
 
 export function TestimonialsSection() {
   const { homePage, uniwaytravel_testimonials } = useSiteContent();
   const { testimonials } = homePage;
-  const publishedTestimonials = uniwaytravel_testimonials.filter((t) => t.published !== false);
+  const publishedTestimonials = uniwaytravel_testimonials.filter(
+    (t) => t.published !== false
+  );
   const doubled = [...publishedTestimonials, ...publishedTestimonials];
+  const mobileTrackRef = useRef<HTMLDivElement | null>(null);
+  const activeIdxRef = useRef(0);
+  const pausedRef = useRef(false);
+
+  useEffect(() => {
+    activeIdxRef.current = 0;
+  }, [publishedTestimonials.length]);
+
+  useEffect(() => {
+    if (publishedTestimonials.length <= 1) return;
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) return;
+
+    const timer = window.setInterval(() => {
+      if (pausedRef.current || document.visibilityState === "hidden") return;
+      const el = mobileTrackRef.current;
+      if (!el || el.offsetParent === null) return;
+
+      const nextIdx = (activeIdxRef.current + 1) % publishedTestimonials.length;
+      activeIdxRef.current = nextIdx;
+      const child = el.children[nextIdx] as HTMLElement | undefined;
+      if (child) {
+        el.scrollTo({
+          left: Math.max(0, child.offsetLeft - 20),
+          behavior: "smooth",
+        });
+      }
+    }, 3500);
+
+    return () => window.clearInterval(timer);
+  }, [publishedTestimonials.length]);
 
   if (publishedTestimonials.length === 0) return null;
 
+  const handleMobileScroll = () => {
+    const el = mobileTrackRef.current;
+    if (!el) return;
+    const center = el.scrollLeft + el.clientWidth / 2;
+    let closest = 0;
+    let minDist = Infinity;
+    Array.from(el.children).forEach((child, idx) => {
+      const node = child as HTMLElement;
+      const nodeCenter = node.offsetLeft + node.offsetWidth / 2;
+      const dist = Math.abs(center - nodeCenter);
+      if (dist < minDist) {
+        minDist = dist;
+        closest = idx;
+      }
+    });
+    activeIdxRef.current = closest;
+  };
+
+  const renderCard = (
+    item: (typeof publishedTestimonials)[number],
+    key: string
+  ) => (
+    <article key={key} className="testimonial-card">
+      <div className="testimonial-card-top">
+        <div
+          className="testimonial-stars"
+          aria-label={`${item.rating} out of 5 stars`}
+        >
+          {Array.from({
+            length: Math.min(5, Math.max(1, item.rating || 5)),
+          }).map((_, sIdx) => (
+            <Star key={sIdx} size={13} fill="#E6C26D" stroke="#E6C26D" />
+          ))}
+        </div>
+        <span className="testimonial-quote-mark" aria-hidden="true">
+          <Quote size={18} />
+        </span>
+      </div>
+
+      <p className="testimonial-quote-text">&ldquo;{item.text}&rdquo;</p>
+
+      <div className="testimonial-author-row">
+        <div className="testimonial-avatar" aria-hidden="true">
+          {getInitials(item.name)}
+        </div>
+        <div className="testimonial-author-meta">
+          <div className="testimonial-author-name">{item.name}</div>
+          <div className="testimonial-author-sub">
+            {item.company}
+            {item.location ? ` · ${item.location}` : ""}
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+
   return (
     <section id="testimonials" className="testimonials-section">
-      <div className="testimonials-header-container" style={{ textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center", position: "relative", zIndex: 2 }}>
+      <div
+        className="testimonials-header-container"
+        style={{
+          textAlign: "center",
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          position: "relative",
+          zIndex: 2,
+          paddingInline: "20px",
+        }}
+      >
         <span className="editorial-badge" style={{ alignSelf: "center" }}>
           <span className="expertise-pill-dot" />
           {testimonials.badge}
         </span>
-        <h2 className="editorial-heading" style={{ alignItems: "center", textAlign: "center" }}>
+        <h2
+          className="editorial-heading"
+          style={{ alignItems: "center", textAlign: "center" }}
+        >
           <span>{testimonials.titlePrefix}</span>
-          <span className="journey-allura-text" style={{ marginLeft: 0 }}>{testimonials.titleScript}</span>
+          <span className="journey-allura-text" style={{ marginLeft: 0 }}>
+            {testimonials.titleScript}
+          </span>
         </h2>
-        <p style={{ maxWidth: "600px", color: "rgba(247, 245, 239, 0.72)", marginTop: "12px", fontSize: "0.96rem", lineHeight: 1.65 }}>
+        <p
+          style={{
+            maxWidth: "600px",
+            color: "rgba(247, 245, 239, 0.72)",
+            marginTop: "12px",
+            fontSize: "0.96rem",
+            lineHeight: 1.65,
+          }}
+        >
           {testimonials.subtitle}
         </p>
       </div>
 
-      <div className="testimonials-marquee-wrapper">
+      {/* Desktop: Smooth Infinite Marquee */}
+      <div className="testimonials-marquee-wrapper testimonials-desktop-only">
         <div className="testimonials-marquee-track">
           <div className="testimonials-marquee-content">
-            {doubled.map((item, idx) => (
-              <div key={`${item.id}-${idx}`} className="testimonial-card">
-                <div style={{ display: "flex", gap: "4px" }} aria-label={`${item.rating} out of 5 stars`}>
-                  {Array.from({ length: Math.min(5, Math.max(1, item.rating || 5)) }).map((_, sIdx) => (
-                    <Star key={sIdx} size={14} fill="#E6C26D" stroke="#E6C26D" />
-                  ))}
-                </div>
-                <p style={{ fontSize: "0.92rem", lineHeight: 1.68, color: "rgba(247,245,239,0.85)", margin: 0, flexGrow: 1 }}>
-                  &ldquo;{item.text}&rdquo;
-                </p>
-                <div>
-                  <div style={{ fontFamily: "var(--font-heading)", fontSize: "1.12rem", color: "#F7F5EF" }}>{item.name}</div>
-                  <div style={{ fontFamily: "var(--font-mono)", fontSize: "0.66rem", letterSpacing: "0.08em", color: "#F3D98B", marginTop: "4px" }}>
-                    {item.company.toUpperCase()} • {item.location.toUpperCase()}
-                  </div>
-                </div>
-              </div>
-            ))}
+            {doubled.map((item, idx) =>
+              renderCard(item, `desk-${item.id}-${idx}`)
+            )}
           </div>
+        </div>
+      </div>
+
+      {/* Mobile: Full-Width Auto-Scrolling Snap Carousel (No Buttons) */}
+      <div className="testimonials-mobile-only">
+        <div
+          ref={mobileTrackRef}
+          onScroll={handleMobileScroll}
+          onTouchStart={() => {
+            pausedRef.current = true;
+          }}
+          onTouchEnd={() => {
+            window.setTimeout(() => {
+              pausedRef.current = false;
+            }, 4000);
+          }}
+          className="testimonials-mobile-track"
+        >
+          {publishedTestimonials.map((item, idx) =>
+            renderCard(item, `mob-${item.id}-${idx}`)
+          )}
         </div>
       </div>
     </section>

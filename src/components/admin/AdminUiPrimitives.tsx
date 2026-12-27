@@ -213,59 +213,65 @@ function MediaPickerField({
   return (
     <div className="flex flex-col gap-2">
       <Label>{label}</Label>
-      <div className="flex flex-wrap items-center gap-2">
-        {value &&
-          (isVideo ? (
-            <video
-              src={value}
-              muted
-              playsInline
-              className="h-10 w-16 shrink-0 rounded-lg border border-white/20 bg-black object-cover"
-            />
-          ) : (
-            <img
-              src={value}
-              alt="Preview"
-              className="h-10 w-16 shrink-0 rounded-lg border border-white/20 object-cover"
-            />
-          ))}
-        <Input
-          type="text"
-          value={value}
-          onChange={(e) => onChange(e.target.value)}
-          placeholder={placeholder}
-          className="min-w-[180px] flex-1"
-        />
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          onClick={() => {
-            setSearch("");
-            setPickerOpen(true);
-          }}
-        >
-          {isVideo ? (
-            <Film className="size-4" />
-          ) : (
-            <ImageIcon className="size-4" />
-          )}{" "}
-          Library
-        </Button>
-        <Button
-          type="button"
-          variant="accent"
-          size="sm"
-          disabled={uploading}
-          onClick={() => fileRef.current?.click()}
-        >
-          {uploading ? (
-            <Loader2 className="size-4 animate-spin" />
-          ) : (
-            <Upload className="size-4" />
-          )}
-          {uploading ? "Uploading..." : "Upload"}
-        </Button>
+      <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
+        <div className="flex min-w-0 flex-1 items-center gap-2">
+          {value &&
+            (isVideo ? (
+              <video
+                src={value}
+                muted
+                playsInline
+                className="h-10 w-16 shrink-0 rounded-lg border border-slate-300 bg-black object-cover"
+              />
+            ) : (
+              <img
+                src={value}
+                alt="Preview"
+                className="h-10 w-16 shrink-0 rounded-lg border border-slate-300 bg-slate-100 object-cover"
+              />
+            ))}
+          <Input
+            type="text"
+            value={value}
+            onChange={(e) => onChange(e.target.value)}
+            placeholder={placeholder}
+            className="min-w-0 flex-1"
+          />
+        </div>
+        <div className="flex items-center gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            className="flex-1 sm:flex-none"
+            onClick={() => {
+              setSearch("");
+              setPickerOpen(true);
+            }}
+          >
+            {isVideo ? (
+              <Film className="size-4" />
+            ) : (
+              <ImageIcon className="size-4" />
+            )}{" "}
+            Library
+          </Button>
+          <Button
+            type="button"
+            variant="accent"
+            size="sm"
+            className="flex-1 sm:flex-none"
+            disabled={uploading}
+            onClick={() => fileRef.current?.click()}
+          >
+            {uploading ? (
+              <Loader2 className="size-4 animate-spin" />
+            ) : (
+              <Upload className="size-4" />
+            )}
+            {uploading ? "Uploading..." : "Upload"}
+          </Button>
+        </div>
         <input
           ref={fileRef}
           type="file"
@@ -278,24 +284,24 @@ function MediaPickerField({
           }}
         />
       </div>
-      {err && <span className="text-xs text-red-300">{err}</span>}
+      {err && <span className="text-xs text-red-600">{err}</span>}
 
       <Dialog open={pickerOpen} onOpenChange={setPickerOpen}>
-        <DialogContent className="max-w-3xl">
+        <DialogContent className="admin-light-theme max-w-3xl border-slate-200 bg-white p-4 text-slate-900 sm:p-6">
           <DialogHeader>
-            <DialogTitle>
+            <DialogTitle className="text-slate-900">
               {isVideo ? "Select Video Asset" : "Select Image Asset"} (
               {filteredList.length})
             </DialogTitle>
           </DialogHeader>
           <div className="flex flex-wrap items-center gap-2">
-            <div className="relative flex-1 min-w-[200px]">
-              <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+            <div className="relative min-w-[180px] flex-1">
+              <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-slate-400" />
               <Input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder={`Filter ${isVideo ? "videos" : "images"} by filename...`}
-                className="pl-9"
+                className="border-slate-300 bg-white pl-9 text-slate-900"
               />
             </div>
             <Button
@@ -315,13 +321,13 @@ function MediaPickerField({
           </div>
 
           {filteredList.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-white/15 bg-background/40 px-4 py-8 text-center text-sm text-muted-foreground">
+            <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50 px-4 py-8 text-center text-sm text-slate-500">
               {mediaList.length === 0
                 ? `No ${isVideo ? "videos" : "images"} found yet. Click "Upload New" to add one.`
                 : "No assets match your search."}
             </div>
           ) : (
-            <div className="grid max-h-[55vh] grid-cols-2 gap-3 overflow-y-auto pr-1 sm:grid-cols-3 md:grid-cols-4">
+            <div className="grid max-h-[58vh] auto-rows-max grid-cols-2 gap-3 overflow-y-auto pr-1 sm:grid-cols-3 md:grid-cols-4">
               {filteredList.map((assetUrl) => (
                 <button
                   key={assetUrl}
@@ -330,28 +336,34 @@ function MediaPickerField({
                     onChange(assetUrl);
                     setPickerOpen(false);
                   }}
-                  className={`overflow-hidden rounded-xl border bg-background text-left transition-all ${
+                  className={`flex flex-col overflow-hidden rounded-xl border bg-white text-left shadow-xs transition-all ${
                     value === assetUrl
-                      ? "border-2 border-teal-400 ring-2 ring-teal-400/30"
-                      : "border-white/12 hover:border-white/30"
+                      ? "border-2 border-teal-600 ring-2 ring-teal-500/25"
+                      : "border-slate-200 hover:border-slate-400"
                   }`}
                 >
-                  {isVideo ? (
-                    <video
-                      src={assetUrl}
-                      muted
-                      playsInline
-                      preload="metadata"
-                      className="h-24 w-full bg-black object-cover"
-                    />
-                  ) : (
-                    <img
-                      src={assetUrl}
-                      alt={assetUrl}
-                      className="h-24 w-full object-cover"
-                    />
-                  )}
-                  <div className="truncate px-2 py-1.5 text-[11px] text-muted-foreground">
+                  <div className="h-24 w-full shrink-0 overflow-hidden bg-slate-100">
+                    {isVideo ? (
+                      <video
+                        src={assetUrl}
+                        muted
+                        playsInline
+                        preload="metadata"
+                        className="block h-full w-full bg-black object-cover"
+                      />
+                    ) : (
+                      <img
+                        src={assetUrl}
+                        alt=""
+                        loading="lazy"
+                        className="block h-full w-full object-cover"
+                      />
+                    )}
+                  </div>
+                  <div
+                    className="w-full truncate border-t border-slate-100 px-2.5 py-2 text-[11px] font-medium text-slate-700"
+                    title={assetUrl}
+                  >
                     {assetUrl.replace(prefix, "")}
                   </div>
                 </button>

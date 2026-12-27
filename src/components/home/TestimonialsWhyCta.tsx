@@ -352,27 +352,6 @@ export function ContactCtaSection() {
           pointerEvents: "none",
         }}
       />
-      <div
-        aria-hidden="true"
-        style={{
-          position: "absolute",
-          bottom: "20px",
-          left: "50%",
-          transform: "translateX(-50%)",
-          width: "100%",
-          textAlign: "center",
-          fontFamily: "var(--font-heading)",
-          fontSize: "clamp(2rem, 8.2vw, 7.2rem)",
-          letterSpacing: "0.1em",
-          color: "transparent",
-          WebkitTextStroke: "1px rgba(255, 255, 255, 0.08)",
-          whiteSpace: "nowrap",
-          pointerEvents: "none",
-        }}
-      >
-        UNIWAY TRAVEL
-      </div>
-
       <div style={{ position: "relative", zIndex: 2, maxWidth: "860px", margin: "0 auto", display: "flex", flexDirection: "column", alignItems: "center" }}>
         <span className="editorial-badge" style={{ alignSelf: "center", marginBottom: "22px" }}>
           <span className="expertise-pill-dot" />

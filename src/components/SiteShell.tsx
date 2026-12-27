@@ -961,27 +961,6 @@ function Footer({ onOpenCookies }: { onOpenCookies: () => void }) {
           ))}
         </svg>
 
-        <div
-          style={{
-            position: "absolute",
-            bottom: "-45px",
-            left: "50%",
-            transform: "translateX(-50%)",
-            width: "100%",
-            textAlign: "center",
-            fontFamily: "var(--font-sans)",
-            fontSize: "clamp(1.9rem, 8.2vw, 7.4rem)",
-            fontWeight: 900,
-            letterSpacing: "0.12em",
-            color: "transparent",
-            WebkitTextStroke: "1px rgba(255, 255, 255, 0.07)",
-            whiteSpace: "nowrap",
-            userSelect: "none",
-            zIndex: 1,
-          }}
-        >
-          UNIWAY TRAVEL
-        </div>
       </div>
 
       {isDubaiDmc ? (
